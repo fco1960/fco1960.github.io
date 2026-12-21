@@ -1,8 +1,7 @@
 title: ФК «Орёл» by ОНТВФ
 remote_theme: mmistakes/minimal-mistakes
 logo: /FC_Orel_Logo.svg
+
 plugins:
   - jekyll-remote-theme
-# Подключение библиотеки анимаций
-minimal_mistakes_settings:
-  use_include_cache: false
+  - jekyll-include-cache
