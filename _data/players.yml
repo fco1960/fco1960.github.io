@@ -2,17 +2,20 @@
   position: "Нападающий"
   number: 31
   stats: "27 матчей, 8 голов"
-  image: "/assets/images/igor.jpg" # Сюда потом положишь фото, пока пусть будет заглушка
+  url: "/players/bugaenko/"
+  image: "/assets/images/bugaenko.jpg" 
 
 - name: "Максим Фатеев"
   position: "Нападающий"
   number: 17
   stats: "29 матчей, 1 гол"
-  image: "/assets/images/max.jpg"
+  url: "/players/fateev/"
+  image: "/assets/images/fateev.jpg"
 
 - name: "Алексей Киселёв"
   position: "Полузащитник"
   number: 99
   stats: "16 матчей, 0 голов"
-  image: "/assets/images/sidorov.jpg"
+  url: "/players/kiselev/"
+  image: "/assets/images/kiselev.jpg"
   
