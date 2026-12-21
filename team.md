@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: single
 title: "Состав команды"
 permalink: /team/
 ---
