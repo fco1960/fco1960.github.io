@@ -5,12 +5,13 @@
   url: "/players/bugaenko/"
   image: "/assets/images/bugaenko.jpg" 
 
-- name: "Максим Фатеев"
+- number: 17
+  name: "Максим Фатеев"
   position: "Нападающий"
-  number: 17
-  stats: "29 матчей, 1 гол"
+  position_group: "Нападающие"
   url: "/players/fateev/"
-  image: "/assets/images/fateev.jpg"
+  stats: "30 матчей · 1 гол · 3 ассиста"
+  # photo: "/images/players/fateev.png"
 
 - name: "Алексей Киселёв"
   position: "Полузащитник"
