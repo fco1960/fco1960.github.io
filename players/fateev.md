@@ -16,6 +16,34 @@ stats:
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
+  .fco-nav {
+    max-width: 900px;
+    margin: 0 auto 18px;
+    padding: 0 16px;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .fco-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1b5e20;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #c8e6c9;
+    background: #f4fbf4;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .fco-nav a:hover {
+    background: #1b5e20;
+    color: #fff;
+    border-color: #1b5e20;
+  }
+
   .fco-hero {
     position: relative;
     width: 100vw;
@@ -31,8 +59,6 @@ stats:
     color: #fff;
     font-family: 'Russo One', 'Anton', 'Impact', sans-serif;
     background:
-      /* Паттерн орлов: положи файл в images/ и раскомментируй строку ниже */
-      /* url('/images/orly-pattern.png') repeat, */
       radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%),
       radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%),
       linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%);
@@ -83,26 +109,6 @@ stats:
 
   .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; position: relative; z-index: 2; }
   .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; position: relative; z-index: 2; }
-
-  /* Зарезервированное место под фото игрока справа в hero */
-  .fco-hero-photo {
-    position: absolute;
-    right: 8vw;
-    bottom: 0;
-    height: 100%;
-    max-height: 340px;
-    z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    pointer-events: none;
-  }
-
-  .fco-hero-photo img {
-    height: 100%;
-    width: auto;
-    object-fit: contain;
-    object-position: bottom right;
-  }
 
   .fco-stats {
     display: flex;
@@ -183,12 +189,38 @@ stats:
     color: #333;
   }
 
+  .fco-links {
+    max-width: 900px;
+    margin: 24px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .fco-links a {
+    padding: 8px 18px;
+    border: 1px solid #c8e6c9;
+    border-radius: 999px;
+    color: #1b5e20;
+    text-decoration: none;
+    font-size: 0.88em;
+    font-weight: 600;
+    background: #fff;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .fco-links a:hover {
+    background: #1b5e20;
+    color: #fff;
+  }
+
   @media (max-width: 900px) {
     .fco-hero { padding: 55px 8vw; min-height: 300px; }
     .fco-num { font-size: 4.2em; }
     .fco-first { font-size: 1.2em; }
     .fco-last { font-size: 2.1em; }
-    .fco-hero-photo { display: none; }
   }
 
   @media (max-width: 600px) {
@@ -202,14 +234,11 @@ stats:
 
 {% assign s = page.stats %}
 
-<div class="fco-hero">
-  <!-- Фото игрока справа: раскомментируй блок и положи файл в images/players/fateev.png -->
-  <!--
-  <div class="fco-hero-photo">
-    <img src="/images/players/fateev.png" alt="Максим Фатеев">
-  </div>
-  -->
+<div class="fco-nav">
+  <a href="/team/">← Состав команды</a>
+</div>
 
+<div class="fco-hero">
   <div class="fco-top">
     <div class="fco-num">17</div>
     <div class="fco-name">
@@ -261,6 +290,14 @@ stats:
   </div>
 </div>
 
+<div class="fco-links">
+  <a href="/">Главная</a>
+  <a href="/team/">Состав</a>
+  <a href="/seasons/">Сезоны</a>
+  <a href="/opponents/">Соперники</a>
+  <a href="/records/">Рекорды</a>
+</div>
+
 <script>
   (function () {
     function plural(n, forms) {
@@ -287,4 +324,4 @@ stats:
       el.textContent = plural(n, forms);
     });
   })();
-</script>
+</script>щ
