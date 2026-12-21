@@ -5,3 +5,8 @@ logo: /FC_Orel_Logo.svg
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
+
+default:
+  layout: single  # Если забудешь указать layout в файле, тема сама поставит single
+  excerpt_separator: <!--more--> # Разделитель для анонсов
+  
