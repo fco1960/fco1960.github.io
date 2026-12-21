@@ -2,7 +2,7 @@
 layout: single
 title: "Максим Фатеев"
 permalink: /players/fateev/
-birthdate: 2004-03-21
+birthdate: 2008-10-22
 ---
 
 {% assign bd = page.birthdate | date: "%s" | plus: 0 %}
@@ -21,7 +21,7 @@ birthdate: 2004-03-21
 
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 15px; margin-bottom: 20px;">
   <div style="background: #e8f5e9; border-radius: 8px; padding: 15px 10px; text-align: center;">
-    <div style="font-size: 1.8em; font-weight: bold; color: #1b5e20;">29</div>
+    <div style="font-size: 1.8em; font-weight: bold; color: #1b5e20;">30</div>
     <div style="color: #555; font-size: 0.85em;">матчей</div>
   </div>
   <div style="background: #e8f5e9; border-radius: 8px; padding: 15px 10px; text-align: center;">
@@ -29,18 +29,17 @@ birthdate: 2004-03-21
     <div style="color: #555; font-size: 0.85em;">гол</div>
   </div>
   <div style="background: #e8f5e9; border-radius: 8px; padding: 15px 10px; text-align: center;">
-    <div style="font-size: 1.8em; font-weight: bold; color: #1b5e20;">0</div>
-    <div style="color: #555; font-size: 0.85em;">ассистов</div>
+    <div style="font-size: 1.8em; font-weight: bold; color: #1b5e20;">3</div>
+    <div style="color: #555; font-size: 0.85em;">ассиста</div>
   </div>
   <div style="background: #e8f5e9; border-radius: 8px; padding: 15px 10px; text-align: center;">
-    <div style="font-size: 1.8em; font-weight: bold; color: #1b5e20;">0</div>
+    <div style="font-size: 1.8em; font-weight: bold; color: #1b5e20;">3</div>
     <div style="color: #555; font-size: 0.85em;">жёлтых</div>
   </div>
 </div>
 
 <div style="border: 1px solid #c8e6c9; background: #fafcfa; border-radius: 10px; padding: 18px;">
-  <div style="margin-bottom: 10px;"><strong style="color: #1b5e20;">Дата рождения:</strong> 21 марта 2004</div>
-  <div style="margin-bottom: 10px;"><strong style="color: #1b5e20;">Академия:</strong> воспитанник «Академии футбола им. Ю.П. Сёмина»</div>
-  <div style="margin-bottom: 10px;"><strong style="color: #1b5e20;">В команде с:</strong> зима 2026 года</div>
-  <div><strong style="color: #1b5e20;">Сильные стороны:</strong> скорость, игра в отборе, удар с левой</div>
+  <div style="margin-bottom: 10px;"><strong style="color: #1b5e20;">Дата рождения:</strong> 22 октября 2008</div>
+  <div style="margin-bottom: 10px;"><strong style="color: #1b5e20;">Статус:</strong> воспитанник «Академии футбола им. Ю.П. Сёмина»</div>
+  <div style="margin-bottom: 10px;"><strong style="color: #1b5e20;">В команде:</strong> с зимы 2026 года</div>
 </div>
