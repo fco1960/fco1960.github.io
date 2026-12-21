@@ -32,7 +32,6 @@ stats:
       radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%),
       radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%),
       linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%);
-    /* background-size не задаём: градиенты растянутся на весь блок */
   }
 
   .fco-top {
@@ -42,11 +41,12 @@ stats:
   }
 
   .fco-num {
-    font-size: 5.4em;
-    line-height: 0.85;
+    font-size: 5.2em;
+    line-height: 0.72;
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    transform: translateY(-0.02em);
   }
 
   .fco-name {
@@ -59,7 +59,7 @@ stats:
 
   .fco-first {
     font-size: 1.4em;
-    line-height: 1;
+    line-height: 0.95;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin: 0;
@@ -67,8 +67,8 @@ stats:
   }
 
   .fco-last {
-    font-size: 2.8em;
-    line-height: 0.95;
+    font-size: 2.9em;
+    line-height: 0.92;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin: 0;
@@ -78,7 +78,6 @@ stats:
   .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
   .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
 
-  /* ===== Статистика: плоская строка ===== */
   .fco-stats {
     display: flex;
     flex-wrap: wrap;
@@ -113,7 +112,6 @@ stats:
     margin-top: 4px;
   }
 
-  /* ===== Данные игрока ===== */
   .fco-info {
     max-width: 900px;
     margin: 0 auto;
