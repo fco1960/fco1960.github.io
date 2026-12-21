@@ -5,29 +5,31 @@ permalink: /players/fateev/
 birthdate: 2008-10-22
 ---
 
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 
 <style>
   .page__title { display: none; }
   .fco-hero {
     width: 100vw;
     margin-left: calc(-50vw + 50%);
+    margin-bottom: 40px;
     padding: 45px 8vw;
     color: #fff;
-    font-family: 'Oswald', sans-serif;
+    font-family: 'Anton', 'Impact', sans-serif;
     background:
       radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%),
       radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%),
       linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%);
   }
-  .fco-first { font-size: 1.3em; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; opacity: 0.85; }
-  .fco-last { font-size: 4.2em; font-weight: 700; line-height: 1.05; letter-spacing: 1px; }
-  .fco-num { font-size: 1.6em; font-weight: 500; opacity: 0.9; }
+  .fco-num { font-size: 4.5em; line-height: 1; }
+  .fco-first { font-size: 2.2em; line-height: 1.1; text-transform: uppercase; letter-spacing: 2px; }
+  .fco-last { font-size: 3.8em; line-height: 1.05; text-transform: uppercase; letter-spacing: 1px; }
   .fco-photo {
     width: 150px; height: 150px; border-radius: 50%;
     background: rgba(255,255,255,0.15);
     display: flex; align-items: center; justify-content: center;
-    font-size: 2.6em; font-weight: 700; flex-shrink: 0;
+    font-family: 'Anton', 'Impact', sans-serif;
+    font-size: 2.6em; flex-shrink: 0;
     border: 3px solid rgba(255,255,255,0.4);
   }
 </style>
@@ -37,12 +39,12 @@ birthdate: 2008-10-22
 {% assign age = now | minus: bd | divided_by: 31557600 %}
 
 <div class="fco-hero">
-  <div style="display: flex; align-items: center; gap: 30px;">
+  <div style="display: flex; align-items: center; gap: 35px;">
+    <div class="fco-num">17</div>
     <div style="flex: 1;">
-      <div class="fco-num">#17</div>
       <div class="fco-first">Максим</div>
       <div class="fco-last">Фатеев</div>
-      <div style="font-size: 1.1em; opacity: 0.85; margin-top: 5px;">Нападающий · Возраст: {{ age }}</div>
+      <div style="font-family: sans-serif; font-size: 1.1em; opacity: 0.85; margin-top: 8px;">Нападающий · Возраст: {{ age }}</div>
     </div>
     <div class="fco-photo">17</div>
   </div>
