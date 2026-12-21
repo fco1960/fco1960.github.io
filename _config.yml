@@ -3,8 +3,6 @@ remote_theme: mmistakes/minimal-mistakes
 logo: /FC_Orel_Logo.svg
 plugins:
   - jekyll-remote-theme
-  - jekyll-include-cache
 # Подключение библиотеки анимаций
-aos_cdn: "https://unpkg.com/aos@2.3.1/dist/aos.js"
-aos_css: "https://unpkg.com/aos@2.3.1/dist/aos.css"
-aos_init: true
+minimal_mistakes_settings:
+  use_include_cache: false
