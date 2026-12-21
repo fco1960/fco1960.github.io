@@ -191,7 +191,7 @@ permalink: /team/
     {% endif %}
   {% endfor %}
 
-  {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == nil or p.position_group == ''" %}
+  {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == ''" %}
   {% if ungrouped.size > 0 %}
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>
