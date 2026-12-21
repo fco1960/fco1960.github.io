@@ -14,10 +14,13 @@ stats:
 
 <style>
   .page__title { display: none; }
-  body { overflow-x: hidden; }
+  html, body { overflow-x: hidden; }
 
   .fco-hero {
-    width: 100%;
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
     box-sizing: border-box;
     margin-bottom: 40px;
     padding: 55px 8vw;
@@ -31,14 +34,14 @@ stats:
 
   .fco-top {
     display: flex;
-    align-items: stretch;   /* все колонки одной высоты */
+    align-items: stretch;
     gap: 30px;
     min-height: 180px;
   }
 
   .fco-num {
     display: flex;
-    align-items: center;    /* номер по центру высоты имени+фамилии */
+    align-items: center;
     font-size: 3.6em;
     line-height: 1;
     flex-shrink: 0;
@@ -48,7 +51,8 @@ stats:
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; /* имя к верху, фамилия к низу */
+    justify-content: space-between;
+    min-width: 0;
   }
 
   .fco-first {
@@ -66,26 +70,20 @@ stats:
   }
 
   .fco-photo {
-    width: 180px; height: 180px; border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
     background: rgba(255,255,255,0.15);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 2.8em; flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8em;
+    flex-shrink: 0;
     border: 3px solid rgba(255,255,255,0.4);
   }
 
-  .fco-sub {
-    font-family: sans-serif;
-    font-size: 0.95em;
-    opacity: 0.85;
-    margin-top: 12px;
-  }
-
-  .fco-age {
-    font-family: sans-serif;
-    font-size: 0.95em;
-    opacity: 0.85;
-    margin-top: 4px;
-  }
+  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
+  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
 
   .fco-stats {
     display: grid;
@@ -94,49 +92,25 @@ stats:
     margin-bottom: 20px;
   }
 
-  .fco-stat {
-    background: #e8f5e9;
-    border-radius: 8px;
-    padding: 15px 10px;
-    text-align: center;
+  .fco-stat { background: #e8f5e9; border-radius: 8px; padding: 15px 10px; text-align: center; }
+  .fco-stat-num { font-size: 1.8em; font-weight: bold; color: #1b5e20; }
+  .fco-stat-label { color: #555; font-size: 0.85em; }
+
+  .fco-info { border: 1px solid #c8e6c9; background: #fafcfa; border-radius: 10px; padding: 22px; }
+  .fco-info-row { display: flex; gap: 50px; flex-wrap: wrap; }
+  .fco-label { font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; color: #777; margin-bottom: 4px; }
+  .fco-value { font-size: 1.15em; font-weight: bold; color: #222; }
+
+  @media (max-width: 900px) {
+    .fco-photo { width: 140px; height: 140px; font-size: 2.2em; }
+    .fco-num { font-size: 3em; }
+    .fco-first { font-size: 1.2em; }
+    .fco-last { font-size: 2.1em; }
   }
 
-  .fco-stat-num {
-    font-size: 1.8em;
-    font-weight: bold;
-    color: #1b5e20;
-  }
-
-  .fco-stat-label {
-    color: #555;
-    font-size: 0.85em;
-  }
-
-  .fco-info {
-    border: 1px solid #c8e6c9;
-    background: #fafcfa;
-    border-radius: 10px;
-    padding: 22px;
-  }
-
-  .fco-info-row {
-    display: flex;
-    gap: 50px;
-    flex-wrap: wrap;
-  }
-
-  .fco-label {
-    font-size: 0.75em;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #777;
-    margin-bottom: 4px;
-  }
-
-  .fco-value {
-    font-size: 1.15em;
-    font-weight: bold;
-    color: #222;
+  @media (max-width: 600px) {
+    .fco-top { flex-wrap: wrap; }
+    .fco-photo { width: 110px; height: 110px; font-size: 1.8em; }
   }
 </style>
 
@@ -206,7 +180,6 @@ stats:
       return forms[2];
     }
 
-    // --- возраст ---
     var bd = new Date({{ page.birthdate | date: "%Y" }}, {{ page.birthdate | date: "%-m" | minus: 1 }}, {{ page.birthdate | date: "%-d" }});
     var now = new Date();
     var age = now.getFullYear() - bd.getFullYear();
@@ -214,13 +187,9 @@ stats:
     if (m < 0 || (m === 0 && now.getDate() < bd.getDate())) age--;
 
     var ageEl = document.getElementById('fco-age');
-    if (ageEl) {
-      ageEl.textContent = age + ' ' + plural(age, ['год', 'года', 'лет']);
-    }
+    if (ageEl) ageEl.textContent = age + ' ' + plural(age, ['год', 'года', 'лет']);
 
-    // --- подписи статистики ---
-    var labels = document.querySelectorAll('.fco-stat-label');
-    labels.forEach(function (el) {
+    document.querySelectorAll('.fco-stat-label').forEach(function (el) {
       var n = parseInt(el.getAttribute('data-n'), 10) || 0;
       var forms = el.getAttribute('data-forms').split('|');
       el.textContent = plural(n, forms);
