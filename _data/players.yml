@@ -1,0 +1,18 @@
+- name: "Александр Иванов"
+  position: "Нападающий"
+  number: 10
+  stats: "12 матчей, 5 голов"
+  image: "/assets/images/ivan.jpg" # Сюда потом положишь фото, пока пусть будет заглушка
+
+- name: "Дмитрий Петров"
+  position: "Вратарь"
+  number: 1
+  stats: "12 матчей, 8 пропущенных"
+  image: "/assets/images/petrov.jpg"
+
+- name: "Сергей Сидоров"
+  position: "Защитник"
+  number: 3
+  stats: "10 матчей, 1 гол"
+  image: "/assets/images/sidorov.jpg"
+  
