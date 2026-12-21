@@ -27,12 +27,12 @@ stats:
     color: #fff;
     font-family: 'Russo One', 'Anton', 'Impact', sans-serif;
     background:
-      /* Когда появится паттерн орлов — положи файл в images/ и раскомментируй строку ниже: */
+      /* Паттерн орлов: положи файл в images/ и раскомментируй строку ниже */
       /* url('/images/orly-pattern.png') repeat, */
       radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%),
       radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%),
       linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%);
-    background-size: 180px 180px, auto, auto, auto; /* если паттерн включишь, подбери размер */
+    /* background-size не задаём: градиенты растянутся на весь блок */
   }
 
   .fco-top {
@@ -78,21 +78,86 @@ stats:
   .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
   .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
 
+  /* ===== Статистика: плоская строка ===== */
   .fco-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 15px;
-    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 0 auto 28px;
+    max-width: 900px;
+    border-top: 1px solid #d8e8d8;
+    border-bottom: 1px solid #d8e8d8;
   }
 
-  .fco-stat { background: #e8f5e9; border-radius: 8px; padding: 15px 10px; text-align: center; }
-  .fco-stat-num { font-size: 1.8em; font-weight: bold; color: #1b5e20; }
-  .fco-stat-label { color: #555; font-size: 0.85em; }
+  .fco-stat {
+    flex: 1 1 120px;
+    padding: 18px 12px;
+    text-align: center;
+    border-right: 1px solid #d8e8d8;
+  }
 
-  .fco-info { border: 1px solid #c8e6c9; background: #fafcfa; border-radius: 10px; padding: 22px; }
-  .fco-info-row { display: flex; gap: 50px; flex-wrap: wrap; }
-  .fco-label { font-size: 0.75em; letter-spacing: 2px; text-transform: uppercase; color: #777; margin-bottom: 4px; }
-  .fco-value { font-size: 1.15em; font-weight: bold; color: #222; }
+  .fco-stat:last-child { border-right: none; }
+
+  .fco-stat-num {
+    font-size: 2em;
+    font-weight: 700;
+    color: #1b5e20;
+    line-height: 1.1;
+  }
+
+  .fco-stat-label {
+    color: #666;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* ===== Данные игрока ===== */
+  .fco-info {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid #d8e8d8;
+    background: #fafcfa;
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+
+  .fco-info-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .fco-info-item {
+    flex: 1 1 140px;
+    padding-right: 20px;
+    border-right: 1px solid #e3efe3;
+  }
+
+  .fco-info-item:last-child { border-right: none; padding-right: 0; }
+
+  .fco-label {
+    font-size: 0.7em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 4px;
+  }
+
+  .fco-value {
+    font-size: 1.15em;
+    font-weight: bold;
+    color: #222;
+  }
+
+  .fco-status {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e3efe3;
+    font-size: 0.95em;
+    color: #333;
+  }
 
   @media (max-width: 900px) {
     .fco-num { font-size: 4.2em; }
@@ -103,6 +168,8 @@ stats:
   @media (max-width: 600px) {
     .fco-top { gap: 10px; }
     .fco-num { font-size: 3.6em; }
+    .fco-stat { flex: 1 1 45%; border-right: none; border-bottom: 1px solid #d8e8d8; }
+    .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
   }
 </style>
 
@@ -141,20 +208,20 @@ stats:
 
 <div class="fco-info">
   <div class="fco-info-row">
-    <div>
+    <div class="fco-info-item">
       <div class="fco-label">Дата рождения</div>
       <div class="fco-value">22.10.2008</div>
     </div>
-    <div>
+    <div class="fco-info-item">
       <div class="fco-label">Вес</div>
       <div class="fco-value">72 кг</div>
     </div>
-    <div>
+    <div class="fco-info-item">
       <div class="fco-label">Рост</div>
       <div class="fco-value">184 см</div>
     </div>
   </div>
-  <div style="margin-top: 15px;">
+  <div class="fco-status">
     <strong style="color: #1b5e20;">Статус:</strong>
     воспитанник «Академии футбола им. Ю.П. Сёмина» · в команде с зимы 2026 года
   </div>
