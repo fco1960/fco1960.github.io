@@ -27,72 +27,56 @@ stats:
     color: #fff;
     font-family: 'Russo One', 'Anton', 'Impact', sans-serif;
     background:
+      /* Когда появится паттерн орлов — положи файл в images/ и раскомментируй строку ниже: */
+      /* url('/images/orly-pattern.png') repeat, */
       radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%),
       radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%),
       linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%);
+    background-size: 180px 180px, auto, auto, auto; /* если паттерн включишь, подбери размер */
   }
 
   .fco-top {
     display: flex;
-    align-items: stretch;
-    gap: 18px;
-    min-height: 0;
+    align-items: center;
+    gap: 14px;
   }
 
   .fco-num {
+    font-size: 5.4em;
+    line-height: 0.85;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 5.2em;
-    line-height: 0.9;
-    flex-shrink: 0;
   }
 
   .fco-name {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 0;
     text-align: left;
-  }
-
-  .fco-first,
-  .fco-last {
-    margin: 0;
-    padding: 0;
-    text-align: left;
-    line-height: 1;
   }
 
   .fco-first {
-    font-size: 1.5em;
+    font-size: 1.4em;
+    line-height: 1;
     text-transform: uppercase;
     letter-spacing: 2px;
+    margin: 0;
+    padding: 0;
   }
 
   .fco-last {
-    font-size: 2.7em;
+    font-size: 2.8em;
+    line-height: 0.95;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin: 0;
+    padding: 0;
   }
 
   .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
   .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
-
-  .fco-photo {
-    position: absolute;
-    right: 8vw;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.8em;
-    border: 3px solid rgba(255,255,255,0.4);
-  }
 
   .fco-stats {
     display: grid;
@@ -111,14 +95,14 @@ stats:
   .fco-value { font-size: 1.15em; font-weight: bold; color: #222; }
 
   @media (max-width: 900px) {
-    .fco-photo { width: 140px; height: 140px; font-size: 2.2em; }
     .fco-num { font-size: 4.2em; }
     .fco-first { font-size: 1.2em; }
     .fco-last { font-size: 2.1em; }
   }
 
   @media (max-width: 600px) {
-    .fco-photo { display: none; }
+    .fco-top { gap: 10px; }
+    .fco-num { font-size: 3.6em; }
   }
 </style>
 
@@ -134,7 +118,6 @@ stats:
   </div>
   <div class="fco-sub">Нападающий</div>
   <div class="fco-age" id="fco-age"></div>
-  <div class="fco-photo">17</div>
 </div>
 
 <div class="fco-stats">
