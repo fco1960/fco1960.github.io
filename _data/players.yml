@@ -1,18 +1,18 @@
-- name: "Александр Иванов"
+- name: "Игорь Бугаенко"
   position: "Нападающий"
-  number: 10
-  stats: "12 матчей, 5 голов"
-  image: "/assets/images/ivan.jpg" # Сюда потом положишь фото, пока пусть будет заглушка
+  number: 31
+  stats: "27 матчей, 8 голов"
+  image: "/assets/images/igor.jpg" # Сюда потом положишь фото, пока пусть будет заглушка
 
-- name: "Дмитрий Петров"
-  position: "Вратарь"
-  number: 1
-  stats: "12 матчей, 8 пропущенных"
-  image: "/assets/images/petrov.jpg"
+- name: "Максим Фатеев"
+  position: "Нападающий"
+  number: 17
+  stats: "29 матчей, 1 гол"
+  image: "/assets/images/max.jpg"
 
-- name: "Сергей Сидоров"
-  position: "Защитник"
-  number: 3
-  stats: "10 матчей, 1 гол"
+- name: "Алексей Киселёв"
+  position: "Полузащитник"
+  number: 99
+  stats: "16 матчей, 0 голов"
   image: "/assets/images/sidorov.jpg"
   
