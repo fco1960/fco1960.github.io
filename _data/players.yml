@@ -1,5 +1,6 @@
 - name: "Игорь Бугаенко"
   position: "Нападающий"
+  position_group: "Нападающие"
   number: 31
   stats: "27 матчей, 8 голов"
   url: "/players/bugaenko/"
@@ -15,6 +16,7 @@
 
 - name: "Алексей Киселёв"
   position: "Полузащитник"
+  position_group: "Полузащитники"
   number: 99
   stats: "16 матчей, 0 голов"
   url: "/players/kiselev/"
