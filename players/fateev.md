@@ -324,4 +324,4 @@ stats:
       el.textContent = plural(n, forms);
     });
   })();
-</script>щ
+</script>
