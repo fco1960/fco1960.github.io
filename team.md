@@ -50,9 +50,17 @@ permalink: /team/
   .tsm-card {
     display: block;
     width: 190px;
-    text-decoration: none;
+    text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
+  }
+
+  .tsm-card:hover,
+  .tsm-card:focus,
+  .tsm-card:active,
+  .tsm-card:visited {
+    text-decoration: none !important;
+    color: inherit;
   }
 
   .tsm-card:hover { transform: translateY(-4px); }
@@ -60,7 +68,7 @@ permalink: /team/
   .tsm-shield {
     position: relative;
     width: 190px;
-    height: 210px;
+    height: 230px;
     background: #fff;
     border: 1px solid #e2e2e2;
     border-radius: 14px 14px 50% 50% / 14px 14px 35% 35%;
@@ -71,6 +79,7 @@ permalink: /team/
     align-items: center;
     padding-top: 14px;
     box-sizing: border-box;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
 
   .tsm-shield::before {
@@ -80,11 +89,18 @@ permalink: /team/
     height: 46%;
     background: linear-gradient(180deg, transparent 0%, #e8f5e9 40%, #c8e6c9 100%);
     z-index: 0;
+    transition: opacity 0.25s ease;
   }
 
   .tsm-card:hover .tsm-shield {
+    background: #f4fbf4;
     border-color: #1b5e20;
     box-shadow: 0 6px 20px rgba(27,94,32,0.18);
+  }
+
+  .tsm-card:active .tsm-shield {
+    background: #e8f5e9;
+    transform: scale(0.98);
   }
 
   .tsm-number {
@@ -124,8 +140,8 @@ permalink: /team/
   .tsm-photo-placeholder {
     position: relative;
     z-index: 1;
-    width: 80px;
-    height: 80px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     background: #e8f5e9;
     border: 2px solid #c8e6c9;
@@ -133,10 +149,9 @@ permalink: /team/
     align-items: center;
     justify-content: center;
     font-family: 'Russo One', sans-serif;
-    font-size: 1.6em;
+    font-size: 1.2em;
     color: #1b5e20;
-    margin-top: auto;
-    margin-bottom: 16px;
+    margin: auto auto 10px;
   }
 
   .tsm-position {
@@ -146,13 +161,14 @@ permalink: /team/
     text-transform: uppercase;
     letter-spacing: 1px;
     color: #666;
-    margin-top: 8px;
+    margin-top: 4px;
+    margin-bottom: 6px;
   }
 
   @media (max-width: 600px) {
     .tsm-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
     .tsm-card, .tsm-shield { width: 100%; }
-    .tsm-shield { height: 190px; }
+    .tsm-shield { height: 200px; }
     .tsm-number { font-size: 1.9em; left: 10px; bottom: 10px; }
     .tsm-group-title { font-size: 1.2em; }
   }
@@ -178,7 +194,7 @@ permalink: /team/
               {% if p.photo %}
                 <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}">
               {% else %}
-                <div class="tsm-photo-placeholder">{{ p.number }}</div>
+                <div class="tsm-photo-placeholder"></div>
               {% endif %}
               <div class="tsm-number">{{ p.number }}</div>
               <div class="tsm-position">{{ p.position }}</div>
@@ -200,7 +216,7 @@ permalink: /team/
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
           <div class="tsm-name">{{ p.name }}</div>
-          <div class="tsm-photo-placeholder">{{ p.number }}</div>
+          <div class="tsm-photo-placeholder"></div>
           <div class="tsm-number">{{ p.number }}</div>
           <div class="tsm-position">{{ p.position }}</div>
         </div>
