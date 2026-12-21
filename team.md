@@ -105,11 +105,11 @@ permalink: /team/
 
   .tsm-number {
     position: absolute;
-    left: 14px;
-    bottom: 14px;
+    left: 18px;
+    bottom: 26px;
     z-index: 2;
     font-family: 'Russo One', Impact, sans-serif;
-    font-size: 2.4em;
+    font-size: 2.1em;
     line-height: 1;
     color: #1b5e20;
     opacity: 0.9;
@@ -140,8 +140,8 @@ permalink: /team/
   .tsm-photo-placeholder {
     position: relative;
     z-index: 1;
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: #e8f5e9;
     border: 2px solid #c8e6c9;
@@ -149,27 +149,16 @@ permalink: /team/
     align-items: center;
     justify-content: center;
     font-family: 'Russo One', sans-serif;
-    font-size: 1.2em;
+    font-size: 1.1em;
     color: #1b5e20;
-    margin: auto auto 10px;
-  }
-
-  .tsm-position {
-    position: relative;
-    z-index: 2;
-    font-size: 0.72em;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #666;
-    margin-top: 4px;
-    margin-bottom: 6px;
+    margin: auto auto 22px;
   }
 
   @media (max-width: 600px) {
     .tsm-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
     .tsm-card, .tsm-shield { width: 100%; }
     .tsm-shield { height: 200px; }
-    .tsm-number { font-size: 1.9em; left: 10px; bottom: 10px; }
+    .tsm-number { font-size: 1.8em; left: 12px; bottom: 22px; }
     .tsm-group-title { font-size: 1.2em; }
   }
 </style>
@@ -197,7 +186,6 @@ permalink: /team/
                 <div class="tsm-photo-placeholder"></div>
               {% endif %}
               <div class="tsm-number">{{ p.number }}</div>
-              <div class="tsm-position">{{ p.position }}</div>
             </div>
           </a>
           {% endif %}
@@ -218,7 +206,6 @@ permalink: /team/
           <div class="tsm-name">{{ p.name }}</div>
           <div class="tsm-photo-placeholder"></div>
           <div class="tsm-number">{{ p.number }}</div>
-          <div class="tsm-position">{{ p.position }}</div>
         </div>
       </a>
       {% endfor %}
