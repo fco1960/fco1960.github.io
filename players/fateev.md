@@ -23,7 +23,11 @@ stats:
     transform: translateX(-50%);
     box-sizing: border-box;
     margin-bottom: 40px;
-    padding: 55px 8vw;
+    padding: 70px 8vw;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     color: #fff;
     font-family: 'Russo One', 'Anton', 'Impact', sans-serif;
     background:
@@ -38,6 +42,8 @@ stats:
     display: flex;
     align-items: center;
     gap: 14px;
+    position: relative;
+    z-index: 2;
   }
 
   .fco-num {
@@ -75,8 +81,28 @@ stats:
     padding: 0;
   }
 
-  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
-  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
+  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; position: relative; z-index: 2; }
+  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; position: relative; z-index: 2; }
+
+  /* Зарезервированное место под фото игрока справа в hero */
+  .fco-hero-photo {
+    position: absolute;
+    right: 8vw;
+    bottom: 0;
+    height: 100%;
+    max-height: 340px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+
+  .fco-hero-photo img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom right;
+  }
 
   .fco-stats {
     display: flex;
@@ -158,12 +184,15 @@ stats:
   }
 
   @media (max-width: 900px) {
+    .fco-hero { padding: 55px 8vw; min-height: 300px; }
     .fco-num { font-size: 4.2em; }
     .fco-first { font-size: 1.2em; }
     .fco-last { font-size: 2.1em; }
+    .fco-hero-photo { display: none; }
   }
 
   @media (max-width: 600px) {
+    .fco-hero { padding: 45px 8vw; min-height: 250px; }
     .fco-top { gap: 10px; }
     .fco-num { font-size: 3.6em; }
     .fco-stat { flex: 1 1 45%; border-right: none; border-bottom: 1px solid #d8e8d8; }
@@ -174,6 +203,13 @@ stats:
 {% assign s = page.stats %}
 
 <div class="fco-hero">
+  <!-- Фото игрока справа: раскомментируй блок и положи файл в images/players/fateev.png -->
+  <!--
+  <div class="fco-hero-photo">
+    <img src="/images/players/fateev.png" alt="Максим Фатеев">
+  </div>
+  -->
+
   <div class="fco-top">
     <div class="fco-num">17</div>
     <div class="fco-name">
