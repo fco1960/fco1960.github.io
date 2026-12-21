@@ -10,6 +10,34 @@ permalink: /team/
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
+  .tsm-nav {
+    max-width: 1200px;
+    margin: 0 auto 10px;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .tsm-nav a {
+    padding: 8px 18px;
+    border: 1px solid #c8e6c9;
+    border-radius: 999px;
+    color: #1b5e20;
+    text-decoration: none;
+    font-size: 0.88em;
+    font-weight: 600;
+    background: #fff;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .tsm-nav a:hover {
+    background: #1b5e20;
+    color: #fff;
+  }
+
   .tsm-wrap {
     max-width: 1200px;
     margin: 0 auto;
@@ -162,6 +190,13 @@ permalink: /team/
     .tsm-group-title { font-size: 1.2em; }
   }
 </style>
+
+<div class="tsm-nav">
+  <a href="/">Главная</a>
+  <a href="/seasons/">Сезоны</a>
+  <a href="/opponents/">Соперники</a>
+  <a href="/records/">Рекорды</a>
+</div>
 
 {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
 
