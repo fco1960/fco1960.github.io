@@ -35,41 +35,54 @@ stats:
   .fco-top {
     display: flex;
     align-items: stretch;
-    gap: 30px;
-    min-height: 180px;
+    gap: 18px;
+    min-height: 0;
   }
 
   .fco-num {
     display: flex;
     align-items: center;
-    font-size: 3.6em;
-    line-height: 1;
+    justify-content: center;
+    font-size: 5.2em;
+    line-height: 0.9;
     flex-shrink: 0;
   }
 
   .fco-name {
-    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-width: 0;
+    text-align: left;
+  }
+
+  .fco-first,
+  .fco-last {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    line-height: 1;
   }
 
   .fco-first {
     font-size: 1.5em;
-    line-height: 1.15;
     text-transform: uppercase;
     letter-spacing: 2px;
   }
 
   .fco-last {
     font-size: 2.7em;
-    line-height: 1.05;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
 
+  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
+  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
+
   .fco-photo {
+    position: absolute;
+    right: 8vw;
+    top: 50%;
+    transform: translateY(-50%);
     width: 180px;
     height: 180px;
     border-radius: 50%;
@@ -78,12 +91,8 @@ stats:
     align-items: center;
     justify-content: center;
     font-size: 2.8em;
-    flex-shrink: 0;
     border: 3px solid rgba(255,255,255,0.4);
   }
-
-  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; }
-  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
 
   .fco-stats {
     display: grid;
@@ -103,14 +112,13 @@ stats:
 
   @media (max-width: 900px) {
     .fco-photo { width: 140px; height: 140px; font-size: 2.2em; }
-    .fco-num { font-size: 3em; }
+    .fco-num { font-size: 4.2em; }
     .fco-first { font-size: 1.2em; }
     .fco-last { font-size: 2.1em; }
   }
 
   @media (max-width: 600px) {
-    .fco-top { flex-wrap: wrap; }
-    .fco-photo { width: 110px; height: 110px; font-size: 1.8em; }
+    .fco-photo { display: none; }
   }
 </style>
 
@@ -123,10 +131,10 @@ stats:
       <div class="fco-first">Максим</div>
       <div class="fco-last">Фатеев</div>
     </div>
-    <div class="fco-photo">17</div>
   </div>
   <div class="fco-sub">Нападающий</div>
   <div class="fco-age" id="fco-age"></div>
+  <div class="fco-photo">17</div>
 </div>
 
 <div class="fco-stats">
