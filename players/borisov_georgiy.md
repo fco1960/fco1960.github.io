@@ -2,7 +2,7 @@
 layout: player
 title: "Георгий Борисов"
 permalink: /players/borisov/
-player_id: borisov
+player_id: borisov_georgiy
 number: 19
 first_name: "Георгий"
 last_name: "Борисов"
