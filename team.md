@@ -97,16 +97,15 @@ permalink: /team/
     align-items: flex-start;
     gap: 12px 10px;
     width: 100%;
-    max-width: 1100px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 0 16px;
+    padding: 0;
     box-sizing: border-box;
   }
 
   /* 4 в ряд по умолчанию (планшет) */
   .tsm-card {
     flex: 0 0 calc((100% - 3 * 10px) / 4);
-    max-width: 120px;
     margin: 0;
     display: block;
     text-decoration: none !important;
@@ -116,6 +115,7 @@ permalink: /team/
 
   /* 8 в ряд на широком */
   @media (min-width: 1200px) {
+    .tsm-row { max-width: 1100px; }
     .tsm-card { flex: 0 0 calc((100% - 7 * 10px) / 8); }
   }
 
