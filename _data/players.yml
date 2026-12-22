@@ -244,7 +244,7 @@
   number_int: 61
   url: "/players/dryaev/"
 
-- id: borisov
+- id: borisov_georgiy
   name: "Георгий Борисов"
   first_name: "Георгий"
   last_name: "Борисов"
@@ -252,4 +252,4 @@
   position_group: "Нападающие"
   number: 19
   number_int: 19
-  url: "/players/borisov/"
+  url: "/players/borisov_georgiy/"
