@@ -43,7 +43,7 @@ permalink: /team/
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  /* Вратарская — сверху, фиксированная высота, не растягивается */
+  /* Вратарская — сверху */
   .tsm-pitch::before {
     content: "";
     position: absolute;
@@ -54,7 +54,7 @@ permalink: /team/
     max-width: 1100px;
     height: 240px;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 240' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%238fa88f' stroke-width='4' opacity='0.55'%3E%3Crect x='300' y='0' width='500' height='220'/%3E%3Crect x='380' y='0' width='340' height='110'/%3E%3Cpath d='M450 220 A100 100 0 0 0 650 220'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 240' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%238fa88f' stroke-width='4' opacity='0.55'%3E%3Crect x='300' y='0' width='500' height='220'/%3E%3Crect x='380' y='0' width='340' height='110'/%3E%3Cpath d='M380 220 A170 170 0 0 0 720 220'/%3E%3C/g%3E%3C/svg%3E");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center top;
@@ -111,9 +111,8 @@ permalink: /team/
 
   .tsm-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+    grid-template-columns: repeat(auto-fill, 104px);
     gap: 12px 8px;
-    justify-items: center;
     justify-content: center;
     width: 100%;
     max-width: 1040px;
@@ -123,7 +122,6 @@ permalink: /team/
   .tsm-card {
     display: block;
     width: 100%;
-    max-width: 104px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
