@@ -246,8 +246,35 @@ layout: single
     margin-top: 18px;
     padding-top: 14px;
     border-top: 1px solid #e3efe3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
     font-size: 0.95em;
     color: #333;
+  }
+
+  .fco-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #e8f5e9;
+    color: #1b5e20;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #c8e6c9;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .fco-badge:hover {
+    background: #1b5e20;
+    color: #fff;
+  }
+
+  .fco-joined {
+    font-size: 0.85em;
+    color: #555;
   }
 
   .fco-links {
@@ -389,10 +416,14 @@ layout: single
       <div class="fco-value">{{ page.height | default: "—" }} см</div>
     </div>
   </div>
-  {% if page.status %}
+  {% if page.academy or page.joined %}
   <div class="fco-status">
-    <strong style="color: #1b5e20;">Статус:</strong>
-    {{ page.status }}
+    {% if page.academy %}
+    <a class="fco-badge" href="/academy/" title="Академия им. Ю.П. Сёмина">Воспитанник академии</a>
+    {% endif %}
+    {% if page.joined %}
+    <span class="fco-joined">В клубе: {{ page.joined }}</span>
+    {% endif %}
   </div>
   {% endif %}
 </div>
