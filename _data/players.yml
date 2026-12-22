@@ -6,6 +6,7 @@
   position: "Вратарь"
   position_group: "Вратари"
   number: 57
+  number_int: 57
   url: "/players/averkiev/"
 
 - id: kotov
@@ -15,6 +16,7 @@
   position: "Вратарь"
   position_group: "Вратари"
   number: 33
+  number_int: 33
   url: "/players/kotov/"
 
 - id: zemskov
@@ -24,6 +26,7 @@
   position: "Вратарь"
   position_group: "Вратари"
   number: 75
+  number_int: 75
   url: "/players/zemskov/"
 
 # Защитники
@@ -34,6 +37,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 70
+  number_int: 70
   url: "/players/agakhanov/"
 
 - id: sokol
@@ -43,6 +47,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 97
+  number_int: 97
   url: "/players/sokol/"
 
 - id: khmelevskoy
@@ -52,6 +57,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 2
+  number_int: 2
   url: "/players/khmelevskoy/"
 
 - id: polyakov_dmitry
@@ -61,6 +67,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 15
+  number_int: 15
   url: "/players/polyakov/"
 
 - id: pyatin
@@ -70,6 +77,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 45
+  number_int: 45
   url: "/players/pyatin/"
 
 - id: kopylov
@@ -79,6 +87,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 55
+  number_int: 55
   url: "/players/kopylov/"
 
 - id: grezev
@@ -88,6 +97,7 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 77
+  number_int: 77
   url: "/players/grezev/"
 
 - id: gordienko
@@ -97,6 +107,7 @@
   position: "Фланговый защитник"
   position_group: "Защитники"
   number: 14
+  number_int: 14
   url: "/players/gordienko/"
 
 # Полузащитники
@@ -107,6 +118,7 @@
   position: "Опорный полузащитник"
   position_group: "Полузащитники"
   number: 5
+  number_int: 5
   url: "/players/ushakov/"
 
 - id: nabatov
@@ -116,6 +128,7 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 10
+  number_int: 10
   url: "/players/nabatov/"
 
 - id: kiselev_aleksey
@@ -125,6 +138,7 @@
   position: "Опорный полузащитник"
   position_group: "Полузащитники"
   number: 99
+  number_int: 99
   url: "/players/kiselev/"
   photo: "/assets/images/kiselev.jpg"
 
@@ -135,6 +149,7 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 24
+  number_int: 24
   url: "/players/tsygankov/"
 
 - id: merkulov
@@ -144,6 +159,7 @@
   position: "Атакующий полузащитник"
   position_group: "Полузащитники"
   number: 8
+  number_int: 8
   url: "/players/merkulov/"
 
 - id: leonov
@@ -153,6 +169,7 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 88
+  number_int: 88
   url: "/players/leonov/"
 
 - id: yakushin
@@ -162,6 +179,7 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 21
+  number_int: 21
   url: "/players/yakushin/"
 
 - id: bekoev
@@ -171,6 +189,7 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 66
+  number_int: 66
   url: "/players/bekoev/"
 
 - id: oshkin
@@ -180,6 +199,7 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 9
+  number_int: 9
   url: "/players/oshkin/"
 
 # Нападающие
@@ -190,6 +210,7 @@
   position: "Нападающий"
   position_group: "Нападающие"
   number: 17
+  number_int: 17
   url: "/players/fateev/"
 
 - id: bugaenko
@@ -199,6 +220,7 @@
   position: "Нападающий"
   position_group: "Нападающие"
   number: 31
+  number_int: 31
   url: "/players/bugaenko/"
   photo: "/assets/images/bugaenko.jpg"
 
@@ -209,6 +231,7 @@
   position: "Левый вингер"
   position_group: "Нападающие"
   number: 7
+  number_int: 7
   url: "/players/arsentjev/"
 
 - id: dryaev
@@ -218,6 +241,7 @@
   position: "Левый вингер"
   position_group: "Нападающие"
   number: 61
+  number_int: 61
   url: "/players/dryaev/"
 
 - id: borisov
@@ -227,5 +251,5 @@
   position: "Вингер"
   position_group: "Нападающие"
   number: 19
+  number_int: 19
   url: "/players/borisov/"
-
