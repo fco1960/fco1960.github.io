@@ -164,7 +164,9 @@ layout: single
     <a class="fco-badge" href="/academy/" title="Академия им. Ю.П. Сёмина">АФ Сёмина</a>
     {% endif %}
     {% if page.birthdate %}
-    <span class="fco-badge fco-badge--mf" id="mf-badge" style="display:none;" data-birthyear="{{ page.birthdate | slice: 0, 4 }}">МФ</span>
+    <span class="fco-badge fco-badge--mf" id="mf-badge" style="display:none;"
+          data-birthyear="{{ page.birthdate | slice: 0, 4 }}"
+          data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
     {% endif %}
     {% if page.joined %}
     <span class="fco-joined">В клубе: {{ page.joined }}</span>
@@ -175,7 +177,7 @@ layout: single
   {% if page.birthdate %}
   <details class="fco-regs" id="mf-regs" style="display:none;">
     <summary>Что такое «МФ» (молодой футболист)?</summary>
-    <p>В LEON-Второй лиге «Дивизион Б» (турнир под эгидой ФНЛ) действует лимит: на протяжении всего матча на поле обязан находиться минимум 1 молодой футболист. Молодым считается игрок не старше 2004 года рождения (2004 г.р. и моложе), имеющий право выступать за сборные России по регламенту ФИФА. Возрастной ценз сдвигается на один год каждый сезон.</p>
+    <p>Во Второй лиге «Дивизион Б» (турнир под эгидой ФНЛ) действует лимит: на протяжении всего матча на поле обязан находиться минимум 1 молодой футболист. Молодым считается игрок {{ site.data.site.season | minus: 22 }} года рождения и моложе, имеющий право выступать за сборные России по регламенту ФИФА. Возрастной ценз сдвигается на один год каждый сезон.</p>
   </details>
   {% endif %}
 </div>
@@ -195,12 +197,10 @@ layout: single
     var regs = document.getElementById('mf-regs');
     if (!badge) return;
 
-    var raw = badge.getAttribute('data-birthyear');
-    var birthYear = parseInt(raw, 10);
-    if (!birthYear) return;
+    var birthYear = parseInt(badge.getAttribute('data-birthyear'), 10);
+    var cutoff = parseInt(badge.getAttribute('data-cutoff'), 10);
+    if (!birthYear || !cutoff) return;
 
-    var currentYear = new Date().getFullYear();
-    var cutoff = currentYear - 2;
     if (birthYear >= cutoff) {
       badge.style.display = 'inline-block';
       if (regs) regs.style.display = 'block';
