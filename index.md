@@ -233,21 +233,21 @@ permalink: /
 
   <div class="hm-section">
     <h2 class="hm-section-title">Цифры клуба</h2>
-    <div class="hm-facts">
+    <div class="hm-facts" id="hm-facts">
       <div class="hm-fact">
-        <div class="hm-fact-num">—</div>
+        <div class="hm-fact-num" id="fact-seasons">—</div>
         <div class="hm-fact-label">Сезонов в архиве</div>
       </div>
       <div class="hm-fact">
-        <div class="hm-fact-num">—</div>
+        <div class="hm-fact-num" id="fact-matches">—</div>
         <div class="hm-fact-label">Матчей всего</div>
       </div>
       <div class="hm-fact">
-        <div class="hm-fact-num">—</div>
+        <div class="hm-fact-num" id="fact-wins">—</div>
         <div class="hm-fact-label">Побед</div>
       </div>
       <div class="hm-fact">
-        <div class="hm-fact-num">—</div>
+        <div class="hm-fact-num" id="fact-goals">—</div>
         <div class="hm-fact-label">Забитых голов</div>
       </div>
     </div>
@@ -286,3 +286,30 @@ permalink: /
   </div>
 
 </div>
+
+<script>
+  (function () {
+    fetch('/data/matches.json')
+      .then(function (r) { return r.json(); })
+      .then(function (matches) {
+        if (!Array.isArray(matches)) return;
+        var played = matches.filter(function (m) {
+          return m.status !== 'canceled' && m.status !== 'technical';
+        });
+        var seasons = {};
+        var wins = 0;
+        var goals = 0;
+        played.forEach(function (m) {
+          if (m.season) seasons[m.season] = true;
+          if (m.goals_for > m.goals_against) wins++;
+          goals += (m.goals_for || 0);
+        });
+        var seasonsCount = Object.keys(seasons).length;
+        document.getElementById('fact-seasons').textContent = seasonsCount || '—';
+        document.getElementById('fact-matches').textContent = played.length || '—';
+        document.getElementById('fact-wins').textContent = wins || '—';
+        document.getElementById('fact-goals').textContent = goals || '—';
+      })
+      .catch(function () { /* оставляем прочерки */ });
+  })();
+</script>
