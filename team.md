@@ -222,6 +222,7 @@ permalink: /team/
 
 <div class="tsm-nav">
   <a href="/">Главная</a>
+  <a href="/staff/">Персонал</a>
   <a href="/seasons/">Сезоны</a>
   <a href="/opponents/">Соперники</a>
   <a href="/records/">Рекорды</a>
@@ -280,26 +281,4 @@ permalink: /team/
   </div>
   {% endif %}
 
-  {% assign staff = site.data.players | where: "position_group", "Тренерский штаб" %}
-  {% if staff.size > 0 %}
-  <div class="tsm-group tsm-coach">
-    <h2 class="tsm-group-title">Главный тренер</h2>
-    <div class="tsm-row">
-      {% for p in staff %}
-      <a class="tsm-card" href="{{ p.url | default: '#' }}">
-        <div class="tsm-shield">
-          <div class="tsm-name">
-            <span class="tsm-first">{{ p.first_name }}</span>
-            <span class="tsm-last">{{ p.last_name }}</span>
-          </div>
-          {% if p.photo %}
-            <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
-          {% endif %}
-          <div class="tsm-number">{{ p.number }}</div>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
 </div>
