@@ -1,7 +1,7 @@
 ---
 layout: player
 title: "Георгий Борисов"
-permalink: /players/borisov/
+permalink: /players/borisov_georgiy/
 player_id: borisov_georgiy
 number: 19
 first_name: "Георгий"
