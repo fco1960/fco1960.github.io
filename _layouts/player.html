@@ -272,9 +272,44 @@ layout: single
     color: #fff;
   }
 
+  .fco-badge--mf {
+    background: #fff8e1;
+    color: #8a6d00;
+    border-color: #f0e0a0;
+    cursor: pointer;
+  }
+
+  .fco-badge--mf:hover {
+    background: #8a6d00;
+    color: #fff;
+  }
+
   .fco-joined {
     font-size: 0.85em;
     color: #555;
+  }
+
+  .fco-regs {
+    margin-top: 10px;
+    font-size: 0.85em;
+    color: #444;
+    background: #fff;
+    border: 1px solid #e3efe3;
+    border-radius: 8px;
+    padding: 10px 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .fco-regs summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #1b5e20;
+  }
+
+  .fco-regs p {
+    margin: 8px 0 0;
+    line-height: 1.45;
   }
 
   .fco-links {
@@ -416,15 +451,28 @@ layout: single
       <div class="fco-value">{{ page.height | default: "—" }} см</div>
     </div>
   </div>
-  {% if page.academy or page.joined %}
+
+  {% if page.academy or page.joined or page.birthdate %}
   <div class="fco-status">
     {% if page.academy %}
-    <a class="fco-badge" href="/academy/" title="Академия им. Ю.П. Сёмина">Воспитанник академии</a>
+    <a class="fco-badge" href="/academy/" title="Академия им. Ю.П. Сёмина">АФ Сёмина</a>
     {% endif %}
+
+    {% if page.birthdate %}
+    <span class="fco-badge fco-badge--mf" id="mf-badge" style="display:none;" data-birthyear="{{ page.birthdate | date: '%Y' }}">МФ</span>
+    {% endif %}
+
     {% if page.joined %}
     <span class="fco-joined">В клубе: {{ page.joined }}</span>
     {% endif %}
   </div>
+  {% endif %}
+
+  {% if page.birthdate %}
+  <details class="fco-regs" id="mf-regs" style="display:none;">
+    <summary>Что такое «МФ» (молодой футболист)?</summary>
+    <p>В LEON-Второй лиге «Дивизион Б» (турнир под эгидой ФНЛ) действует лимит: на протяжении всего матча на поле обязан находиться минимум 1 молодой футболист. Молодым считается игрок не старше 2004 года рождения (2004 г.р. и моложе), имеющий право выступать за сборные России по регламенту ФИФА. Возрастной ценз сдвигается на один год каждый сезон.</p>
+  </details>
   {% endif %}
 </div>
 
@@ -510,5 +558,26 @@ layout: single
         document.getElementById('avg-yellows').textContent = avg(yellows);
       })
       .catch(function () {});
+  })();
+</script>
+
+<script>
+  (function () {
+    var badge = document.getElementById('mf-badge');
+    var regs = document.getElementById('mf-regs');
+    if (!badge) return;
+
+    var birthYear = parseInt(badge.getAttribute('data-birthyear'), 10);
+    if (!birthYear) return;
+
+    var currentYear = new Date().getFullYear();
+
+    // Молодой футболист: 2004 г.р. и моложе в сезоне 2026.
+    // Возрастной ценз сдвигается на 1 год каждый сезон.
+    var cutoff = currentYear - 2; // для 2026 → 2004
+    if (birthYear >= cutoff) {
+      badge.style.display = 'inline-block';
+      if (regs) regs.style.display = 'block';
+    }
   })();
 </script>
