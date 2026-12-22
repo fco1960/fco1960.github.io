@@ -96,19 +96,19 @@ layout: single
 <div class="fco-stats">
   <div class="fco-stat">
     <div class="fco-stat-num" id="st-matches">—</div>
-    <div class="fco-stat-label" data-forms="матч|матча|матчей">матчей</div>
+    <div class="fco-stat-label">матчей</div>
   </div>
   <div class="fco-stat">
     <div class="fco-stat-num" id="st-goals">—</div>
-    <div class="fco-stat-label" data-forms="гол|гола|голов">голов</div>
+    <div class="fco-stat-label">голов</div>
   </div>
   <div class="fco-stat">
     <div class="fco-stat-num" id="st-assists">—</div>
-    <div class="fco-stat-label" data-forms="ассист|ассиста|ассистов">ассистов</div>
+    <div class="fco-stat-label">ассистов</div>
   </div>
   <div class="fco-stat">
     <div class="fco-stat-num" id="st-yellows">—</div>
-    <div class="fco-stat-label" data-forms="жёлтая|жёлтые|жёлтых">жёлтых</div>
+    <div class="fco-stat-label">жёлтых</div>
   </div>
 </div>
 
@@ -191,29 +191,46 @@ layout: single
 
 <script>
   (function () {
-    function plural(n, forms) {
-      n = Math.abs(n) % 100;
-      var n1 = n % 10;
-      if (n > 10 && n < 20) return forms[2];
-      if (n1 > 1 && n1 < 5) return forms[1];
-      if (n1 === 1) return forms[0];
-      return forms[2];
-    }
+    var badge = document.getElementById('mf-badge');
+    var regs = document.getElementById('mf-regs');
+    if (!badge) return;
 
-    var bd = new Date({{ page.birthdate | date: "%Y" }}, {{ page.birthdate | date: "%-m" | minus: 1 }}, {{ page.birthdate | date: "%-d" }});
+    var raw = badge.getAttribute('data-birthyear');
+    var birthYear = parseInt(raw, 10);
+    if (!birthYear) return;
+
+    var currentYear = new Date().getFullYear();
+    var cutoff = currentYear - 2;
+    if (birthYear >= cutoff) {
+      badge.style.display = 'inline-block';
+      if (regs) regs.style.display = 'block';
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    var bdStr = "{{ page.birthdate }}";
+    if (!bdStr) return;
+    var parts = bdStr.split('-');
+    if (parts.length < 3) return;
+    var bd = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
     var now = new Date();
     var age = now.getFullYear() - bd.getFullYear();
     var m = now.getMonth() - bd.getMonth();
     if (m < 0 || (m === 0 && now.getDate() < bd.getDate())) age--;
 
-    var ageEl = document.getElementById('fco-age');
-    if (ageEl) ageEl.textContent = age + ' ' + plural(age, ['год', 'года', 'лет']);
+    var forms = ['год', 'года', 'лет'];
+    var n = Math.abs(age) % 100;
+    var n1 = n % 10;
+    var label;
+    if (n > 10 && n < 20) label = forms[2];
+    else if (n1 > 1 && n1 < 5) label = forms[1];
+    else if (n1 === 1) label = forms[0];
+    else label = forms[2];
 
-    document.querySelectorAll('.fco-stat-label').forEach(function (el) {
-      var n = parseInt(el.getAttribute('data-n'), 10) || 0;
-      var forms = el.getAttribute('data-forms').split('|');
-      el.textContent = plural(n, forms);
-    });
+    var ageEl = document.getElementById('fco-age');
+    if (ageEl) ageEl.textContent = age + ' ' + label;
   })();
 </script>
 
@@ -287,23 +304,5 @@ layout: single
         }
       })
       .catch(function () {});
-  })();
-</script>
-
-<script>
-  (function () {
-    var badge = document.getElementById('mf-badge');
-    var regs = document.getElementById('mf-regs');
-    if (!badge) return;
-
-    var birthYear = parseInt(badge.getAttribute('data-birthyear'), 10);
-    if (!birthYear) return;
-
-    var currentYear = new Date().getFullYear();
-    var cutoff = currentYear - 2;
-    if (birthYear >= cutoff) {
-      badge.style.display = 'inline-block';
-      if (regs) regs.style.display = 'block';
-    }
   })();
 </script>
