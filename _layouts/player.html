@@ -12,13 +12,51 @@ layout: single
   .fco-nav a:hover { background: #1b5e20; color: #fff; border-color: #1b5e20; }
 
   .fco-hero { position: relative; width: 100vw; left: 50%; transform: translateX(-50%); box-sizing: border-box; margin-bottom: 40px; padding: 70px 8vw; min-height: 340px; display: flex; flex-direction: column; justify-content: center; color: #fff; font-family: 'Russo One', 'Anton', 'Impact', sans-serif; background: radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%), radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%), linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%); }
-  .fco-top { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; }
+
+  /* Верхняя строка hero: номер + имя/фамилия + метки справа */
+  .fco-top { display: flex; align-items: flex-start; gap: 14px; position: relative; z-index: 2; flex-wrap: wrap; }
   .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; display: flex; align-items: center; transform: translateY(-0.02em); }
   .fco-name { display: flex; flex-direction: column; justify-content: center; gap: 0; text-align: left; }
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; margin: 0; padding: 0; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; margin: 0; padding: 0; }
+
+  /* Метки справа от фамилии: академия сверху, МФ ниже, без фона */
+  .fco-marks { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-left: 18px; padding-top: 6px; }
+  .fco-mark { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.78em; font-weight: 600; letter-spacing: 0.5px; color: #d7f0d7; text-decoration: none; border: none; background: none; padding: 0; line-height: 1.2; cursor: default; }
+  .fco-mark:hover, .fco-mark:focus { color: #ffffff; }
+  .fco-mark--link { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(215,240,215,0.5); }
+  .fco-mark--link:hover { text-decoration-color: #ffffff; }
+
   .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; position: relative; z-index: 2; }
   .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; position: relative; z-index: 2; }
+
+  /* Тултип для МФ */
+  .fco-mf-wrap { position: relative; display: inline-block; }
+  .fco-mf-tip {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin-top: 8px;
+    width: 320px;
+    max-width: 80vw;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #222;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .fco-mf-tip strong { color: #1b5e20; }
+  .fco-mf-wrap:hover .fco-mf-tip,
+  .fco-mf-wrap:focus-within .fco-mf-tip { display: block; }
 
   .fco-stats { display: flex; flex-wrap: wrap; gap: 0; margin: 0 auto 20px; max-width: 900px; border-top: 1px solid #d8e8d8; border-bottom: 1px solid #d8e8d8; }
   .fco-stat { flex: 1 1 120px; padding: 18px 12px; text-align: center; border-right: 1px solid #d8e8d8; }
@@ -45,15 +83,7 @@ layout: single
   .fco-value { font-size: 1.15em; font-weight: bold; color: #222; }
 
   .fco-status { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e3efe3; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 0.95em; color: #333; }
-  .fco-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #e8f5e9; color: #1b5e20; font-size: 0.8em; font-weight: 600; text-decoration: none; border: 1px solid #c8e6c9; transition: background 0.2s, color 0.2s; }
-  .fco-badge:hover { background: #1b5e20; color: #fff; }
-  .fco-badge--mf { background: #fff8e1; color: #8a6d00; border-color: #f0e0a0; }
-  .fco-badge--mf:hover { background: #8a6d00; color: #fff; }
   .fco-joined { font-size: 0.85em; color: #555; }
-
-  .fco-regs { margin-top: 10px; font-size: 0.85em; color: #444; background: #fff; border: 1px solid #e3efe3; border-radius: 8px; padding: 10px 14px; width: 100%; box-sizing: border-box; }
-  .fco-regs summary { cursor: pointer; font-weight: 600; color: #1b5e20; }
-  .fco-regs p { margin: 8px 0 0; line-height: 1.45; }
 
   .fco-links { max-width: 900px; margin: 24px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   .fco-links a { padding: 8px 18px; border: 1px solid #c8e6c9; border-radius: 999px; color: #1b5e20; text-decoration: none; font-size: 0.88em; font-weight: 600; background: #fff; transition: background 0.2s, color 0.2s; }
@@ -70,6 +100,8 @@ layout: single
     .fco-hero { padding: 45px 8vw; min-height: 250px; }
     .fco-top { gap: 10px; }
     .fco-num { font-size: 3.6em; }
+    .fco-marks { margin-left: 8px; padding-top: 2px; }
+    .fco-mark { font-size: 0.72em; }
     .fco-stat { flex: 1 1 45%; border-right: none; border-bottom: 1px solid #d8e8d8; }
     .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
     .fco-tournaments-header,
@@ -88,6 +120,25 @@ layout: single
       <div class="fco-first">{{ page.first_name }}</div>
       <div class="fco-last">{{ page.last_name }}</div>
     </div>
+
+    {% if page.academy or page.birthdate %}
+    <div class="fco-marks">
+      {% if page.academy %}
+      <a class="fco-mark fco-mark--link" href="/academy/" title="Академия им. Ю.П. Сёмина">АФ им. Сёмина</a>
+      {% endif %}
+      {% if page.birthdate %}
+      <span class="fco-mf-wrap">
+        <span class="fco-mark" id="mf-badge" style="display:none;" tabindex="0"
+              data-birthyear="{{ page.birthdate | slice: 0, 4 }}"
+              data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
+        <span class="fco-mf-tip" role="tooltip">
+          <strong>Молодой футболист («лимитчик»)</strong> — игрок, которому в год проведения турнира исполняется не более 22 лет и который имеет право выступать за сборные команды России. В сезоне {{ site.data.site.season }} Второй лиги «Б» — футболист не старше {{ site.data.site.season | minus: 22 }} года рождения.<br><br>
+          На протяжении всего матча на поле в составе команды должно находиться не менее 2 игроков, обладающих данным статусом.
+        </span>
+      </span>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
   <div class="fco-sub">{{ page.position }}</div>
   <div class="fco-age" id="fco-age"></div>
@@ -158,27 +209,10 @@ layout: single
     </div>
   </div>
 
-  {% if page.academy or page.joined or page.birthdate %}
+  {% if page.joined %}
   <div class="fco-status">
-    {% if page.academy %}
-    <a class="fco-badge" href="/academy/" title="Академия им. Ю.П. Сёмина">АФ Сёмина</a>
-    {% endif %}
-    {% if page.birthdate %}
-    <span class="fco-badge fco-badge--mf" id="mf-badge" style="display:none;"
-          data-birthyear="{{ page.birthdate | slice: 0, 4 }}"
-          data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
-    {% endif %}
-    {% if page.joined %}
     <span class="fco-joined">В клубе: {{ page.joined }}</span>
-    {% endif %}
   </div>
-  {% endif %}
-
-  {% if page.birthdate %}
-  <details class="fco-regs" id="mf-regs" style="display:none;">
-    <summary>Что такое «МФ» (молодой футболист)?</summary>
-    <p>Во Второй лиге «Дивизион Б» (турнир под эгидой ФНЛ) действует лимит: на протяжении всего матча на поле обязан находиться минимум 1 молодой футболист. Молодым считается игрок {{ site.data.site.season | minus: 22 }} года рождения и моложе, имеющий право выступать за сборные России по регламенту ФИФА. Возрастной ценз сдвигается на один год каждый сезон.</p>
-  </details>
   {% endif %}
 </div>
 
@@ -194,7 +228,6 @@ layout: single
 <script>
   (function () {
     var badge = document.getElementById('mf-badge');
-    var regs = document.getElementById('mf-regs');
     if (!badge) return;
 
     var birthYear = parseInt(badge.getAttribute('data-birthyear'), 10);
@@ -203,7 +236,6 @@ layout: single
 
     if (birthYear >= cutoff) {
       badge.style.display = 'inline-block';
-      if (regs) regs.style.display = 'block';
     }
   })();
 </script>
