@@ -4,13 +4,13 @@ title: "Максим Фатеев"
 permalink: /players/fateev/
 birthdate: 2008-10-22
 stats:
-  matches: 31
+  matches: 30
   goals: 1
   assists: 3
   yellows: 3
 stats_by_tournament:
   - name: "Вторая лига «Б»"
-    matches: 30
+    matches: 29
     goals: 1
     assists: 3
     yellows: 3
@@ -364,6 +364,7 @@ stats_by_tournament:
 <div class="fco-links">
   <a href="/">Главная</a>
   <a href="/team/">Состав</a>
+  <a href="/matches/">Матчи</a>
   <a href="/seasons/">Сезоны</a>
   <a href="/opponents/">Соперники</a>
   <a href="/records/">Рекорды</a>
