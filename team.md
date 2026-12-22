@@ -105,15 +105,7 @@ permalink: /team/
     z-index: 2;
   }
 
-  .tsm-group-title::after {
-    content: "";
-    display: block;
-    width: 54px;
-    height: 3px;
-    background: #1b5e20;
-    margin: 8px auto 0;
-    border-radius: 2px;
-  }
+  /* Подчёркивание убрано */
 
   /* Флекс-раскладка: всегда по центру, разное число карточек */
   .tsm-row {
@@ -123,7 +115,7 @@ permalink: /team/
     align-items: flex-start;
     gap: 12px 10px;
     width: 100%;
-    max-width: 1040px;
+    max-width: 1100px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
@@ -132,8 +124,8 @@ permalink: /team/
 
   .tsm-card {
     display: block;
-    flex: 0 0 110px;
-    width: 110px;
+    flex: 0 0 104px;
+    width: 104px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
@@ -152,7 +144,7 @@ permalink: /team/
   .tsm-shield {
     position: relative;
     width: 100%;
-    height: 140px;
+    height: 135px;
     background: #fff;
     border: 1px solid #e2e2e2;
     border-radius: 10px 10px 50% 50% / 10px 10px 35% 35%;
@@ -228,7 +220,7 @@ permalink: /team/
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 64px;
+    height: 62px;
     object-fit: cover;
     object-position: top center;
     margin-top: auto;
@@ -236,15 +228,16 @@ permalink: /team/
 
   .tsm-coach { margin-top: 20px; }
 
+  /* На широком экране — карточки чуть уже, чтобы влезало больше */
   @media (min-width: 900px) {
-    .tsm-card { flex: 0 0 120px; width: 120px; }
-    .tsm-shield { height: 150px; }
+    .tsm-card { flex: 0 0 96px; width: 96px; }
+    .tsm-shield { height: 128px; }
   }
 
   @media (max-width: 600px) {
-    .tsm-card { flex: 0 0 100px; width: 100px; }
-    .tsm-shield { height: 130px; }
-    .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
+    .tsm-card { flex: 0 0 92px; width: 92px; }
+    .tsm-shield { height: 120px; }
+    .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
   }
 </style>
@@ -312,7 +305,7 @@ permalink: /team/
   {% assign staff = site.data.players | where: "position_group", "Тренерский штаб" %}
   {% if staff.size > 0 %}
   <div class="tsm-group tsm-coach">
-    <h2 class="tsm-group-title">Тренерский штаб</h2>
+    <h2 class="tsm-group-title">Главный тренер</h2>
     <div class="tsm-row">
       {% for p in staff %}
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
