@@ -1,24 +1,180 @@
-- name: "Игорь Бугаенко"
-  position: "Нападающий"
-  position_group: "Нападающие"
-  number: 31
-  stats: "27 матчей, 8 голов"
-  url: "/players/bugaenko/"
-  image: "/assets/images/bugaenko.jpg" 
+# Вратари
+- id: averkiev
+  name: "Вадим Аверкиев"
+  position: "Вратарь"
+  position_group: "Вратари"
+  number: 57
+  url: "/players/averkiev/"
 
-- number: 17
+- id: kotov
+  name: "Никита Котов"
+  position: "Вратарь"
+  position_group: "Вратари"
+  number: 33
+  url: "/players/kotov/"
+
+- id: zemskov
+  name: "Павел Земсков"
+  position: "Вратарь"
+  position_group: "Вратари"
+  number: 75
+  url: "/players/zemskov/"
+
+# Защитники
+- id: agakhanov
+  name: "Арсен Агаханов"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 70
+  url: "/players/agakhanov/"
+
+- id: sokol
+  name: "Данила Сокол"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 97
+  url: "/players/sokol/"
+
+- id: khmelevskoy
+  name: "Сергей Хмелевской"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 2
+  url: "/players/khmelevskoy/"
+
+- id: polyakov_dmitry
+  name: "Дмитрий Поляков"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 15
+  url: "/players/polyakov/"
+
+- id: pyatin
+  name: "Степан Пятин"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 45
+  url: "/players/pyatin/"
+
+- id: kopylov
+  name: "Дмитрий Копылов"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 55
+  url: "/players/kopylov/"
+
+- id: grezev
+  name: "Кирилл Грезев"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 77
+  url: "/players/grezev/"
+
+- id: gordienko
+  name: "Вячеслав Гордиенко"
+  position: "Фланговый защитник"
+  position_group: "Защитники"
+  number: 14
+  url: "/players/gordienko/"
+
+# Полузащитники
+- id: ushakov
+  name: "Евгений Ушаков"
+  position: "Опорный полузащитник"
+  position_group: "Полузащитники"
+  number: 5
+  url: "/players/ushakov/"
+
+- id: nabatov
+  name: "Эмрах Набатов"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 10
+  url: "/players/nabatov/"
+
+- id: kiselev_aleksey
+  name: "Алексей Киселёв"
+  position: "Опорный полузащитник"
+  position_group: "Полузащитники"
+  number: 99
+  url: "/players/kiselev/"
+  photo: "/assets/images/kiselev.jpg"
+
+- id: tsygankov
+  name: "Матвей Цыганков"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 24
+  url: "/players/tsygankov/"
+
+- id: merkulov
+  name: "Дмитрий Меркулов"
+  position: "Атакующий полузащитник"
+  position_group: "Полузащитники"
+  number: 8
+  url: "/players/merkulov/"
+
+- id: leonov
+  name: "Архип Леонов"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 88
+  url: "/players/leonov/"
+
+- id: yakushin
+  name: "Андрей Якушин"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 21
+  url: "/players/yakushin/"
+
+- id: bekoev
+  name: "Давид Бекоев"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 66
+  url: "/players/bekoev/"
+
+- id: oshkin
+  name: "Артём Ошкин"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 9
+  url: "/players/oshkin/"
+
+# Нападающие
+- id: fateev
   name: "Максим Фатеев"
   position: "Нападающий"
   position_group: "Нападающие"
+  number: 17
   url: "/players/fateev/"
-  stats: "30 матчей · 1 гол · 3 ассиста"
-  # photo: "/images/players/fateev.png"
 
-- name: "Алексей Киселёв"
-  position: "Полузащитник"
-  position_group: "Полузащитники"
-  number: 99
-  stats: "16 матчей, 0 голов"
-  url: "/players/kiselev/"
-  image: "/assets/images/kiselev.jpg"
-  
+- id: bugaenko
+  name: "Игорь Бугаенко"
+  position: "Нападающий"
+  position_group: "Нападающие"
+  number: 31
+  url: "/players/bugaenko/"
+  photo: "/assets/images/bugaenko.jpg"
+
+- id: arsentjev
+  name: "Даниил Арсентьев"
+  position: "Левый вингер"
+  position_group: "Нападающие"
+  number: 7
+  url: "/players/arsentjev/"
+
+- id: dryaev
+  name: "Арсен Дряев"
+  position: "Левый вингер"
+  position_group: "Нападающие"
+  number: 61
+  url: "/players/dryaev/"
+
+- id: borisov
+  name: "Георгий Борисов"
+  position: "Вингер"
+  position_group: "Нападающие"
+  number: 19
+  url: "/players/borisov/"
