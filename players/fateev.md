@@ -11,5 +11,5 @@ birthdate: 2008-10-22
 weight: 72
 height: 184
 academy: true
-joined: "с зимы 2026 года"
+joined: 2026-01-01
 ---
