@@ -37,8 +37,6 @@ permalink: /matches/
     border: 1px solid #d8e8d8;
     border-radius: 10px;
     background: #fafcfa;
-    text-decoration: none !important;
-    color: inherit;
     transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   }
 
@@ -46,6 +44,15 @@ permalink: /matches/
     border-color: #1b5e20;
     box-shadow: 0 4px 14px rgba(27,94,32,0.12);
     transform: translateY(-2px);
+  }
+
+  .ml-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    text-decoration: none !important;
+    color: inherit;
   }
 
   .ml-date {
@@ -58,7 +65,7 @@ permalink: /matches/
 
   .ml-opponent { flex: 1; font-weight: 600; color: #1b5e20; }
 
-  .ml-tournament { font-size: 0.8em; color: #666; margin-top: 2px; }
+  .ml-tournament { font-size: 0.8em; color: #666; margin-top: 2px; font-weight: 400; }
 
   .ml-score {
     font-family: 'Russo One', Impact, sans-serif;
@@ -90,17 +97,19 @@ permalink: /matches/
   {% if matches.size > 0 %}
   <div class="ml-list">
     {% for m in matches %}
-    <a class="ml-item" href="{{ m.url }}">
-      <div class="ml-date">{{ m.date | date: "%d.%m.%Y" }}</div>
-      <div class="ml-opponent">
-        {{ m.opponent_id }}
-        {% if m.tournament %}<div class="ml-tournament">{{ m.tournament }}{% if m.stage %} · {{ m.stage }}{% endif %}</div>{% endif %}
-      </div>
-      <div class="ml-score">{{ m.goals_for }} : {{ m.goals_against }}</div>
+    <div class="ml-item">
+      <a class="ml-main" href="{{ m.url }}">
+        <div class="ml-date">{{ m.date | date: "%d.%m.%Y" }}</div>
+        <div class="ml-opponent">
+          {{ m.opponent_id }}
+          {% if m.tournament %}<div class="ml-tournament">{{ m.tournament }}{% if m.stage %} · {{ m.stage }}{% endif %}</div>{% endif %}
+        </div>
+        <div class="ml-score">{{ m.goals_for }} : {{ m.goals_against }}</div>
+      </a>
       {% if m.protocol_url %}
       <a class="ml-protocol" href="{{ m.protocol_url }}" target="_blank" rel="noopener" title="Официальный протокол">↗</a>
       {% endif %}
-    </a>
+    </div>
     {% endfor %}
   </div>
   {% else %}
