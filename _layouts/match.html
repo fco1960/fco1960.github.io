@@ -25,15 +25,37 @@
     .m-event.yellow { border-left: 4px solid #f2c94c; }
     .m-event.red { border-left: 4px solid #d32f2f; }
     .m-event.sub { border-left: 4px solid #2d9cdb; }
+    .m-event.penalty { background: #fff8e1; }
+    .m-event.team-opponent { background: #f7f7f7; }
+    .m-event.team-orel { background: #f1f8f1; }
+    .m-event .team-tag { font-size: 0.78em; color: #777; margin-left: 6px; }
     .m-notes { margin-top: 24px; font-size: 0.92em; color: #444; background: #fff; border: 1px solid #d8e8d8; border-radius: 10px; padding: 16px; }
     .m-back { display: inline-block; margin-bottom: 16px; color: #1b5e20; text-decoration: none; font-weight: 600; }
     .m-back:hover { text-decoration: underline; }
+    .m-protocol {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 18px; padding: 10px 18px;
+      background: #fff; color: #1b5e20; border-radius: 999px;
+      text-decoration: none; font-weight: 600; font-size: 0.9em;
+      border: 1px solid #c8e6c9;
+    }
+    .m-protocol:hover { background: #1b5e20; color: #fff; }
+    .m-lineup { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .m-player { padding: 6px 12px; border: 1px solid #d8e8d8; border-radius: 999px; background: #fff; font-size: 0.88em; color: #333; }
+    .m-subs { list-style: none; margin: 0; padding: 0; border: 1px solid #d8e8d8; border-radius: 10px; overflow: hidden; background: #fff; }
+    .m-sub { display: flex; gap: 14px; padding: 10px 14px; border-top: 1px solid #e3efe3; font-size: 0.92em; }
+    .m-sub:first-child { border-top: none; }
+    .m-sub .min { width: 42px; color: #777; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
 
   <div class="m-hero">
-    <div class="m-date">{{ page.date | date: "%d.%m.%Y" }}{% if page.tournament %} · {{ page.tournament }}{% endif %}</div>
+    <div class="m-date">
+      {{ page.date | date: "%d.%m.%Y" }}
+      {% if page.tournament %} · {{ page.tournament }}{% endif %}
+      {% if page.stage %} · {{ page.stage }}{% endif %}
+    </div>
     <div class="m-score">
       <span>{% if page.home %}Дома{% else %}В гостях{% endif %}</span>
       <span class="sep">·</span>
@@ -52,11 +74,32 @@
   <div class="m-wrap">
     <a class="m-back" href="/matches/">← Все матчи</a>
 
+    {% if page.lineup and page.lineup.size > 0 %}
+    <h2 class="m-section-title">Состав «Орла»</h2>
+    <div class="m-lineup">
+      {% for p in page.lineup %}
+        <span class="m-player">{{ p }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if page.subs and page.subs.size > 0 %}
+    <h2 class="m-section-title">Замены</h2>
+    <ul class="m-subs">
+      {% for s in page.subs %}
+      <li class="m-sub">
+        <span class="min">{{ s.minute }}'</span>
+        <span>{{ s.player_out }} → {{ s.player }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
     {% if page.events and page.events.size > 0 %}
     <h2 class="m-section-title">События</h2>
     <ul class="m-events">
       {% for e in page.events %}
-      <li class="m-event {{ e.type }}">
+      <li class="m-event {{ e.type }} {% if e.team == 'opponent' %}team-opponent{% else %}team-orel{% endif %}">
         <span class="min">{{ e.minute }}'</span>
         <span>
           {% if e.type == "goal" %}
@@ -67,15 +110,24 @@
             Красная: {{ e.player }}{% if e.detail %} ({{ e.detail }}){% endif %}
           {% elsif e.type == "substitution" %}
             Замена: {{ e.player_out }} → {{ e.player_in }}
+          {% elsif e.type == "penalty_won" %}
+            Заработан пенальти: {{ e.player }}
           {% else %}
             {{ e.type }}: {{ e.player }}
           {% endif %}
+          {% if e.team == "opponent" %}<span class="team-tag">(соперник)</span>{% endif %}
         </span>
       </li>
       {% endfor %}
     </ul>
     {% else %}
     <p>Протокол матча пока не заполнен — известен только результат.</p>
+    {% endif %}
+
+    {% if page.protocol_url %}
+    <a class="m-protocol" href="{{ page.protocol_url }}" target="_blank" rel="noopener">
+      Официальный протокол ↗
+    </a>
     {% endif %}
 
     {% if page.notes %}
