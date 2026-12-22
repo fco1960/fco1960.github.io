@@ -10,7 +10,8 @@ position: "Нападающий"
 birthdate: 2008-10-22
 weight: 72
 height: 184
-status: "воспитанник «Академии футбола им. Ю.П. Сёмина» · в команде с зимы 2026 года"
+academy: true
+joined: "с зимы 2026 года"
 stats:
   matches: 30
   goals: 1
