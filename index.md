@@ -146,6 +146,52 @@ permalink: /
     color: #555;
     margin-top: 6px;
   }
+
+  .hm-about {
+    background: #fafcfa;
+    border: 1px solid #d8e8d8;
+    border-radius: 12px;
+    padding: 22px 24px;
+    font-size: 0.95em;
+    line-height: 1.55;
+    color: #333;
+  }
+
+  .hm-about p { margin: 0 0 10px; }
+  .hm-about p:last-child { margin-bottom: 0; }
+
+  .hm-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .hm-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid #1b5e20;
+    background: #1b5e20;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .hm-social a:hover {
+    background: #fff;
+    color: #1b5e20;
+  }
+
+  .hm-social svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
 </style>
 
 <div class="hm-hero">
@@ -214,6 +260,20 @@ permalink: /
         <div class="hm-card-title">Академия им. Сёмина</div>
         <div class="hm-card-desc">ЮФЛ Центр и воспитанники академии</div>
       </a>
+    </div>
+  </div>
+
+  <div class="hm-section">
+    <h2 class="hm-section-title">О проекте</h2>
+    <div class="hm-about">
+      <p>Сайт-архив футбольного клуба «Орёл» и команды «Орёл-М», а также связанных с ними коллективов — студенческой команды ОрёлГУ и академии им. Ю.П. Сёмина.</p>
+      <p>Здесь собраны результаты, таблицы, составы и статистика. Архив ведёт канал ОНТВФ — по возможности фиксируем протоколы матчей, включая авторов голов и голевых передач.</p>
+      <div class="hm-social">
+        <a href="https://t.me/ontvf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.04 15.47l-.38 5.38c.54 0 .78-.23 1.06-.5l2.55-2.44 5.29 3.88c.97.53 1.67.25 1.93-.9L22.94 4.6c.31-1.41-.51-1.96-1.45-1.61L1.9 10.14c-1.34.53-1.32 1.29-.23 1.63l5.01 1.56 11.64-7.33c.55-.35 1.05-.16.64.19l-9.92 9.28z"/></svg>
+          Telegram-канал ОНТВФ
+        </a>
+      </div>
     </div>
   </div>
 
