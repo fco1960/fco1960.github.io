@@ -46,7 +46,7 @@ permalink: /team/
     align-items: center;
   }
 
-  /* ===== Разметка поля (фон) ===== */
+  /* ===== Разметка поля: настоящие SVG-линии ===== */
   .tsm-pitch::before {
     content: "";
     position: absolute;
@@ -58,57 +58,9 @@ permalink: /team/
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    background:
-      /* штрафная (верх) */
-      linear-gradient(#8fa88f, #8fa88f) top 40px center / 340px 3px no-repeat,
-      linear-gradient(#8fa88f, #8fa88f) top 40px center / 3px 180px no-repeat;
-    opacity: 0.5;
-  }
-
-  /* Вратарская сверху: прямоугольник + дуга */
-  .tsm-group--gk {
-    position: relative;
-    z-index: 1;
-    padding: 26px 18px 30px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-radius: 6px;
-    margin-bottom: 50px;
-    max-width: 460px;
-    width: 100%;
-  }
-
-  .tsm-group--gk::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -26px;
-    transform: translateX(-50%);
-    width: 160px;
-    height: 26px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-top: none;
-    border-radius: 0 0 160px 160px / 0 0 60px 60px;
-    pointer-events: none;
-  }
-
-  /* Центральный круг — вокруг полузащитников */
-  .tsm-group--mid {
-    position: relative;
-    z-index: 1;
-    margin-bottom: 50px;
-  }
-
-  .tsm-group--mid::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 340px;
-    height: 340px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-radius: 50%;
-    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 1600' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23c9dcc9' stroke-width='3' opacity='0.9'%3E%3C!-- Штрафная --%3E%3Crect x='350' y='0' width='400' height='280'/%3E%3C!-- Вратарская --%3E%3Crect x='430' y='0' width='240' height='110'/%3E%3C!-- Дуга --%3E%3Cpath d='M 420 280 A 120 120 0 0 0 680 280'/%3E%3C!-- Центральный круг --%3E%3Ccircle cx='550' cy='950' r='260'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     z-index: 0;
   }
 
@@ -120,6 +72,9 @@ permalink: /team/
     align-items: center;
     margin-bottom: 44px;
   }
+
+  .tsm-group--gk { margin-bottom: 50px; }
+  .tsm-group--mid { margin-bottom: 50px; }
 
   .tsm-group-title {
     text-align: center;
@@ -143,7 +98,7 @@ permalink: /team/
     border-radius: 2px;
   }
 
-  /* Ряд карточек: на планшете 4, на широком до 9 */
+  /* Ряд карточек: по 4 на планшете, больше на широком */
   .tsm-row {
     display: flex;
     flex-wrap: wrap;
@@ -158,8 +113,9 @@ permalink: /team/
 
   .tsm-card {
     display: block;
-    flex: 0 0 104px;
-    width: 104px;
+    flex: 0 1 calc(25% - 8px);
+    min-width: 0;
+    max-width: 150px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
@@ -177,8 +133,8 @@ permalink: /team/
 
   .tsm-shield {
     position: relative;
-    width: 104px;
-    height: 135px;
+    width: 100%;
+    aspect-ratio: 104 / 135;
     background: #fff;
     border: 1px solid #e2e2e2;
     border-radius: 10px 10px 50% 50% / 10px 10px 35% 35%;
@@ -246,17 +202,16 @@ permalink: /team/
     margin-top: auto;
   }
 
-  @media (max-width: 900px) {
-    .tsm-row { gap: 10px 6px; }
+  @media (min-width: 900px) {
+    .tsm-card { flex: 0 1 calc(16.66% - 8px); }
   }
 
   @media (max-width: 600px) {
-    .tsm-card { flex: 0 0 96px; width: 96px; }
-    .tsm-shield { width: 96px; height: 125px; }
+    .tsm-row { gap: 10px 6px; }
+    .tsm-card { flex: 0 1 calc(25% - 8px); }
+    .tsm-shield { min-height: 125px; }
     .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
-    .tsm-group--gk { padding: 18px 10px 22px; }
-    .tsm-group--mid::before { width: 240px; height: 240px; }
   }
 </style>
 
