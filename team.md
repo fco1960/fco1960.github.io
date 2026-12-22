@@ -225,6 +225,7 @@ sidebar: false
 
 <div class="tsm-nav">
   <a href="/">Главная</a>
+  <a href="/staff/">Персонал</a>
   <a href="/seasons/">Сезоны</a>
   <a href="/opponents/">Соперники</a>
   <a href="/records/">Рекорды</a>
@@ -234,16 +235,12 @@ sidebar: false
 
   {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
-    {% assign has_players = false %}
-    {% for p in site.data.players %}
-      {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
-    {% endfor %}
-    {% if has_players %}
+    {% assign group_players = site.data.players | where: "position_group", group | sort: "number_int" %}
+    {% if group_players.size > 0 %}
     <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
-        {% for p in site.data.players %}
-          {% if p.position_group == group %}
+        {% for p in group_players %}
           <a class="tsm-card" href="{{ p.url | default: '#' }}">
             <div class="tsm-shield">
               <div class="tsm-name">
@@ -256,7 +253,6 @@ sidebar: false
               <div class="tsm-number">{{ p.number }}</div>
             </div>
           </a>
-          {% endif %}
         {% endfor %}
       </div>
     </div>
@@ -268,36 +264,14 @@ sidebar: false
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>
     <div class="tsm-row">
-      {% for p in ungrouped %}
+      {% assign ungrouped_sorted = ungrouped | sort: "number_int" %}
+      {% for p in ungrouped_sorted %}
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
           <div class="tsm-name">
             <span class="tsm-first">{{ p.first_name }}</span>
             <span class="tsm-last">{{ p.last_name }}</span>
           </div>
-          <div class="tsm-number">{{ p.number }}</div>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-  {% endif %}
-
-  {% assign staff = site.data.players | where: "position_group", "Тренерский штаб" %}
-  {% if staff.size > 0 %}
-  <div class="tsm-group tsm-coach">
-    <h2 class="tsm-group-title">Главный тренер</h2>
-    <div class="tsm-row">
-      {% for p in staff %}
-      <a class="tsm-card" href="{{ p.url | default: '#' }}">
-        <div class="tsm-shield">
-          <div class="tsm-name">
-            <span class="tsm-first">{{ p.first_name }}</span>
-            <span class="tsm-last">{{ p.last_name }}</span>
-          </div>
-          {% if p.photo %}
-            <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
-          {% endif %}
           <div class="tsm-number">{{ p.number }}</div>
         </div>
       </a>
