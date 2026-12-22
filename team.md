@@ -43,15 +43,30 @@ permalink: /team/
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  /* Полупрозрачная разметка: вратарская вверху, половина центрального круга внизу */
+  /* Разметка: два SVG-слоя, не растягиваются */
   .tsm-pitch::before {
     content: "";
     position: absolute;
-    inset: 0;
+    left: 0; right: 0; top: 0;
+    height: 260px;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23b8ccb8' stroke-width='2' opacity='0.55'%3E%3Crect x='350' y='0' width='500' height='240'/%3E%3Crect x='430' y='0' width='340' height='120'/%3E%3Cpath d='M500 240 A100 100 0 0 0 700 240'/%3E%3Ccircle cx='600' cy='1400' r='180'/%3E%3Cline x1='0' y1='1400' x2='1200' y2='1400'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 100% 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.6'%3E%3Crect x='350' y='0' width='500' height='240'/%3E%3Crect x='430' y='0' width='340' height='120'/%3E%3Cpath d='M500 240 A100 100 0 0 0 700 240'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
     background-repeat: no-repeat;
+    background-position: center top;
+    z-index: 0;
+  }
+
+  .tsm-pitch::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 260px;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.6'%3E%3Ccircle cx='600' cy='260' r='180'/%3E%3Cline x1='0' y1='260' x2='1200' y2='260'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center bottom;
     z-index: 0;
   }
 
@@ -90,8 +105,10 @@ permalink: /team/
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
     gap: 14px 10px;
     justify-items: center;
+    justify-content: center;
     width: 100%;
     max-width: 1100px;
+    margin: 0 auto;
   }
 
   .tsm-card {
