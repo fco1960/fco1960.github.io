@@ -2,6 +2,7 @@
 layout: single
 title: "Состав команды"
 permalink: /team/
+sidebar: false
 ---
 
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
@@ -10,7 +11,7 @@ permalink: /team/
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
-  /* Убиваем полоски/подчёркивания темы у заголовков */
+  /* Убиваем полоски/подчёркивания темы */
   .tsm-pitch h2,
   .tsm-pitch h2::before,
   .tsm-pitch h2::after,
@@ -24,7 +25,6 @@ permalink: /team/
     background: none !important;
     box-shadow: none !important;
     content: none !important;
-    text-decoration: none !important;
   }
   .tsm-pitch h2 { padding-bottom: 0 !important; }
 
@@ -53,17 +53,21 @@ permalink: /team/
 
   .tsm-nav a:hover { background: #1b5e20; color: #fff; }
 
+  /* Выходим на всю ширину экрана, как hero в карточке игрока */
   .tsm-pitch {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px 16px 60px;
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 20px 0 60px;
     box-sizing: border-box;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    overflow-x: hidden;
   }
 
   .tsm-group {
@@ -89,7 +93,56 @@ permalink: /team/
     z-index: 2;
   }
 
-  /* Flex-сетка: неполный ряд центрируется */
+  /* ===== Разметка поля: отдельные SVG на своих группах ===== */
+
+  .tsm-group--gk {
+    padding-bottom: 90px;
+  }
+
+  .tsm-group--gk::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='50' y='0' width='400' height='250' rx='8'/%3E%3Crect x='140' y='0' width='220' height='100' rx='6'/%3E%3Cpath d='M 120 250 A 130 130 0 0 0 380 250'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+  }
+
+  .tsm-group--mid {
+    padding: 20px 0;
+  }
+
+  .tsm-group--mid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 320px;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' preserveAspectRatio='xMidYMid meet'%3E%3Ccircle cx='160' cy='160' r='150' fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .tsm-coach::before,
+  .tsm-coach::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* ===== Сетка карточек ===== */
   .tsm-row {
     display: flex;
     flex-wrap: wrap;
@@ -97,32 +150,21 @@ permalink: /team/
     align-items: flex-start;
     gap: 12px 10px;
     width: 100%;
-    max-width: 520px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0;
+    padding: 0 16px;
     box-sizing: border-box;
+    position: relative;
+    z-index: 1;
   }
 
-  /* 4 в ряд по умолчанию (планшет) */
   .tsm-card {
-    flex: 0 0 calc((100% - 3 * 10px) / 4);
-    margin: 0;
     display: block;
+    flex: 0 0 104px;
+    width: 104px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
-  }
-
-  /* 8 в ряд на широком */
-  @media (min-width: 1200px) {
-    .tsm-row { max-width: 1040px; }
-    .tsm-card { flex: 0 0 calc((100% - 7 * 10px) / 8); }
-  }
-
-  /* 3 в ряд на мобиле */
-  @media (max-width: 600px) {
-    .tsm-row { max-width: 360px; gap: 10px 6px; }
-    .tsm-card { flex: 0 0 calc((100% - 2 * 6px) / 3); }
   }
 
   .tsm-card:hover,
@@ -214,15 +256,17 @@ permalink: /team/
   }
 
   @media (max-width: 600px) {
+    .tsm-card { flex: 0 0 92px; width: 92px; }
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
+    .tsm-group--gk::before { max-width: 340px; height: 260px; }
+    .tsm-group--mid::before { width: 220px; height: 220px; }
   }
 </style>
 
 <div class="tsm-nav">
   <a href="/">Главная</a>
-  <a href="/staff/">Персонал</a>
   <a href="/seasons/">Сезоны</a>
   <a href="/opponents/">Соперники</a>
   <a href="/records/">Рекорды</a>
@@ -237,7 +281,10 @@ permalink: /team/
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group">
+    <div class="tsm-group
+      {% if group == 'Вратари' %}tsm-group--gk{% endif %}
+      {% if group == 'Полузащитники' %}tsm-group--mid{% endif %}
+    ">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
@@ -281,4 +328,26 @@ permalink: /team/
   </div>
   {% endif %}
 
+  {% assign staff = site.data.players | where: "position_group", "Тренерский штаб" %}
+  {% if staff.size > 0 %}
+  <div class="tsm-group tsm-coach">
+    <h2 class="tsm-group-title">Главный тренер</h2>
+    <div class="tsm-row">
+      {% for p in staff %}
+      <a class="tsm-card" href="{{ p.url | default: '#' }}">
+        <div class="tsm-shield">
+          <div class="tsm-name">
+            <span class="tsm-first">{{ p.first_name }}</span>
+            <span class="tsm-last">{{ p.last_name }}</span>
+          </div>
+          {% if p.photo %}
+            <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
+          {% endif %}
+          <div class="tsm-number">{{ p.number }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
 </div>
