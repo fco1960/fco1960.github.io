@@ -46,7 +46,7 @@ permalink: /team/
     align-items: center;
   }
 
-  /* ===== Разметка поля: отдельные SVG, не растягиваются ===== */
+  /* Серая разметка: вратарская сверху, центральный круг снизу */
   .tsm-pitch::before {
     content: "";
     position: absolute;
@@ -58,7 +58,7 @@ permalink: /team/
     height: 280px;
     pointer-events: none;
     z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 280' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%23c9dcc9' stroke-width='3' opacity='0.9'%3E%3Crect x='350' y='0' width='400' height='260'/%3E%3Crect x='430' y='0' width='240' height='110'/%3E%3Cpath d='M 420 260 A 130 130 0 0 0 680 260'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 280' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='350' y='0' width='400' height='260'/%3E%3Crect x='430' y='0' width='240' height='110'/%3E%3Cpath d='M 420 260 A 130 130 0 0 0 680 260'/%3E%3C/g%3E%3C/svg%3E");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center top;
@@ -75,7 +75,7 @@ permalink: /team/
     height: 280px;
     pointer-events: none;
     z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 280' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%23c9dcc9' stroke-width='3' opacity='0.9'%3E%3Ccircle cx='550' cy='280' r='260'/%3E%3Cline x1='0' y1='280' x2='1100' y2='280'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 280' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Ccircle cx='550' cy='280' r='260'/%3E%3Cline x1='0' y1='280' x2='1100' y2='280'/%3E%3C/g%3E%3C/svg%3E");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center bottom;
@@ -113,7 +113,6 @@ permalink: /team/
     border-radius: 2px;
   }
 
-  /* Сетка: строго 4 в ряд на планшете, до 6–8 на широком */
   .tsm-row {
     display: grid;
     grid-template-columns: repeat(auto-fill, 110px);
@@ -197,12 +196,24 @@ permalink: /team/
     position: relative;
     z-index: 2;
     font-size: 0.72em;
-    font-weight: 700;
     text-align: center;
     line-height: 1.12;
     color: #222;
     padding: 0 4px;
-    min-height: 2em;
+    min-height: 2.2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tsm-first {
+    font-weight: 400;
+    display: block;
+  }
+
+  .tsm-last {
+    font-weight: 700;
+    display: block;
   }
 
   .tsm-photo {
@@ -214,6 +225,8 @@ permalink: /team/
     object-position: top center;
     margin-top: auto;
   }
+
+  .tsm-coach { margin-top: 20px; }
 
   @media (min-width: 900px) {
     .tsm-row { grid-template-columns: repeat(auto-fill, 120px); }
@@ -253,7 +266,10 @@ permalink: /team/
           {% if p.position_group == group %}
           <a class="tsm-card" href="{{ p.url | default: '#' }}">
             <div class="tsm-shield">
-              <div class="tsm-name">{{ p.name }}</div>
+              <div class="tsm-name">
+                <span class="tsm-first">{{ p.first_name }}</span>
+                <span class="tsm-last">{{ p.last_name }}</span>
+              </div>
               {% if p.photo %}
                 <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
               {% endif %}
@@ -275,7 +291,33 @@ permalink: /team/
       {% for p in ungrouped %}
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
-          <div class="tsm-name">{{ p.name }}</div>
+          <div class="tsm-name">
+            <span class="tsm-first">{{ p.first_name }}</span>
+            <span class="tsm-last">{{ p.last_name }}</span>
+          </div>
+          <div class="tsm-number">{{ p.number }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% assign staff = site.data.players | where: "position_group", "Тренерский штаб" %}
+  {% if staff.size > 0 %}
+  <div class="tsm-group tsm-coach">
+    <h2 class="tsm-group-title">Тренерский штаб</h2>
+    <div class="tsm-row">
+      {% for p in staff %}
+      <a class="tsm-card" href="{{ p.url | default: '#' }}">
+        <div class="tsm-shield">
+          <div class="tsm-name">
+            <span class="tsm-first">{{ p.first_name }}</span>
+            <span class="tsm-last">{{ p.last_name }}</span>
+          </div>
+          {% if p.photo %}
+            <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
+          {% endif %}
           <div class="tsm-number">{{ p.number }}</div>
         </div>
       </a>
