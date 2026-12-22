@@ -97,7 +97,7 @@ permalink: /team/
     align-items: flex-start;
     gap: 12px 10px;
     width: 100%;
-    max-width: 960px;
+    max-width: 520px;
     margin: 0 auto;
     padding: 0;
     box-sizing: border-box;
@@ -115,13 +115,13 @@ permalink: /team/
 
   /* 8 в ряд на широком */
   @media (min-width: 1200px) {
-    .tsm-row { max-width: 1100px; }
+    .tsm-row { max-width: 1040px; }
     .tsm-card { flex: 0 0 calc((100% - 7 * 10px) / 8); }
   }
 
   /* 3 в ряд на мобиле */
   @media (max-width: 600px) {
-    .tsm-row { gap: 10px 6px; }
+    .tsm-row { max-width: 360px; gap: 10px 6px; }
     .tsm-card { flex: 0 0 calc((100% - 2 * 6px) / 3); }
   }
 
