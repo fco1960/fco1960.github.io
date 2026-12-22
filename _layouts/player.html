@@ -13,32 +13,46 @@ layout: single
 
   .fco-hero { position: relative; width: 100vw; left: 50%; transform: translateX(-50%); box-sizing: border-box; margin-bottom: 40px; padding: 70px 8vw; min-height: 340px; display: flex; flex-direction: column; justify-content: center; color: #fff; font-family: 'Russo One', 'Anton', 'Impact', sans-serif; background: radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%), radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%), linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%); }
 
-  /* Верхняя строка hero: номер + имя/фамилия + метки справа */
   .fco-top { display: flex; align-items: flex-start; gap: 14px; position: relative; z-index: 2; flex-wrap: wrap; }
   .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; display: flex; align-items: center; transform: translateY(-0.02em); }
   .fco-name { display: flex; flex-direction: column; justify-content: center; gap: 0; text-align: left; }
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; margin: 0; padding: 0; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; margin: 0; padding: 0; }
 
-  /* Метки справа от фамилии: академия сверху, МФ ниже, без фона */
-  .fco-marks { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-left: 18px; padding-top: 6px; }
-  .fco-mark { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 0.78em; font-weight: 600; letter-spacing: 0.5px; color: #d7f0d7; text-decoration: none; border: none; background: none; padding: 0; line-height: 1.2; cursor: default; }
-  .fco-mark:hover, .fco-mark:focus { color: #ffffff; }
-  .fco-mark--link { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(215,240,215,0.5); }
-  .fco-mark--link:hover { text-decoration-color: #ffffff; }
+  /* Метки справа от фамилии */
+  .fco-marks {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: 20px;
+    padding-top: 4px;
+  }
 
-  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; position: relative; z-index: 2; }
-  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; position: relative; z-index: 2; }
-
-  /* Тултип для МФ */
+  /* МФ — сверху, жирный, мятный, Russo One */
   .fco-mf-wrap { position: relative; display: inline-block; }
+  .fco-mf {
+    font-family: 'Russo One', 'Anton', Impact, sans-serif;
+    font-weight: 700;
+    font-size: 1.05em;
+    letter-spacing: 1px;
+    color: #9ff0c8;
+    line-height: 1;
+    cursor: default;
+    outline: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .fco-mf:hover,
+  .fco-mf:focus { color: #ffffff; }
+
+  /* Тултип */
   .fco-mf-tip {
     display: none;
     position: absolute;
     left: 0;
     top: 100%;
-    margin-top: 8px;
-    width: 320px;
+    margin-top: 10px;
+    width: 330px;
     max-width: 80vw;
     padding: 12px 14px;
     background: #ffffff;
@@ -57,6 +71,21 @@ layout: single
   .fco-mf-tip strong { color: #1b5e20; }
   .fco-mf-wrap:hover .fco-mf-tip,
   .fco-mf-wrap:focus-within .fco-mf-tip { display: block; }
+
+  /* Логотип академии — под МФ, по размеру сопоставим */
+  .fco-academy-logo {
+    display: block;
+    height: 26px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+    transition: opacity 0.2s ease;
+  }
+  .fco-academy-logo:hover { opacity: 1; }
+
+  .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; position: relative; z-index: 2; }
+  .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; position: relative; z-index: 2; }
 
   .fco-stats { display: flex; flex-wrap: wrap; gap: 0; margin: 0 auto 20px; max-width: 900px; border-top: 1px solid #d8e8d8; border-bottom: 1px solid #d8e8d8; }
   .fco-stat { flex: 1 1 120px; padding: 18px 12px; text-align: center; border-right: 1px solid #d8e8d8; }
@@ -100,8 +129,9 @@ layout: single
     .fco-hero { padding: 45px 8vw; min-height: 250px; }
     .fco-top { gap: 10px; }
     .fco-num { font-size: 3.6em; }
-    .fco-marks { margin-left: 8px; padding-top: 2px; }
-    .fco-mark { font-size: 0.72em; }
+    .fco-marks { margin-left: 10px; padding-top: 2px; gap: 6px; }
+    .fco-mf { font-size: 0.9em; }
+    .fco-academy-logo { height: 22px; }
     .fco-stat { flex: 1 1 45%; border-right: none; border-bottom: 1px solid #d8e8d8; }
     .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
     .fco-tournaments-header,
@@ -123,12 +153,9 @@ layout: single
 
     {% if page.academy or page.birthdate %}
     <div class="fco-marks">
-      {% if page.academy %}
-      <a class="fco-mark fco-mark--link" href="/academy/" title="Академия им. Ю.П. Сёмина">АФ им. Сёмина</a>
-      {% endif %}
       {% if page.birthdate %}
       <span class="fco-mf-wrap">
-        <span class="fco-mark" id="mf-badge" style="display:none;" tabindex="0"
+        <span class="fco-mf" id="mf-badge" style="display:none;" tabindex="0"
               data-birthyear="{{ page.birthdate | slice: 0, 4 }}"
               data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
         <span class="fco-mf-tip" role="tooltip">
@@ -136,6 +163,11 @@ layout: single
           На протяжении всего матча на поле в составе команды должно находиться не менее 2 игроков, обладающих данным статусом.
         </span>
       </span>
+      {% endif %}
+      {% if page.academy %}
+      <a href="/academy/" title="Академия им. Ю.П. Сёмина">
+        <img class="fco-academy-logo" src="/assets/images/afs.png" alt="Академия им. Ю.П. Сёмина" onerror="this.style.display='none';">
+      </a>
       {% endif %}
     </div>
     {% endif %}
