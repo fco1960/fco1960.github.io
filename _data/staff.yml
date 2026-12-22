@@ -1,0 +1,65 @@
+# Тренерский штаб
+- id: nemov
+  first_name: "Пётр"
+  last_name: "Немов"
+  role: "Главный тренер"
+  category: "coaching"
+  since: "2025"
+
+- id: panin
+  first_name: "Максим"
+  last_name: "Панин"
+  role: "Помощник главного тренера"
+  category: "coaching"
+  since: "2025"
+
+- id: akimov
+  first_name: "Руслан"
+  last_name: "Акимов"
+  role: "Помощник главного тренера"
+  category: "coaching"
+  since: "2025"
+
+# Администрация
+- id: chernobylova
+  first_name: "Марина"
+  last_name: "Чернобылова"
+  role: "И.о. директора"
+  category: "admin"
+
+- id: sennikov
+  first_name: "Дмитрий"
+  last_name: "Сенников"
+  role: "Зам. директора по спортивной работе"
+  category: "admin"
+
+- id: polosin
+  first_name: "Сергей"
+  last_name: "Полосин"
+  role: "Начальник команды"
+  category: "admin"
+
+- id: troshin
+  first_name: "Дмитрий"
+  last_name: "Трошин"
+  role: "Работа с болельщиками"
+  category: "admin"
+
+- id: zhilyaev
+  first_name: "Андрей"
+  last_name: "Жиляев"
+  role: "СМИ и послематчевые интервью"
+  category: "admin"
+
+# Медицинский штаб
+- id: kharin
+  first_name: "Евгений"
+  last_name: "Харин"
+  role: "Врач / массажист"
+  category: "medical"
+
+- id: korobov
+  first_name: "Александр"
+  last_name: "Коробов"
+  role: "Массажист / врач"
+  category: "medical"
