@@ -85,27 +85,16 @@ permalink: /
     background: #fafcfa;
     text-decoration: none !important;
     color: inherit;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .hm-card:hover {
+  .hm-card:hover,
+  .hm-card:active {
     transform: translateY(-3px);
-    border-color: #1b5e20;
-    box-shadow: 0 6px 18px rgba(27,94,32,0.12);
-  }
-
-  /* Акцентная карточка «Сезоны» */
-  .hm-card--accent {
     background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
     border-color: #1b5e20;
     color: #fff;
-  }
-
-  .hm-card--accent .hm-card-title { color: #fff; }
-  .hm-card--accent .hm-card-desc { color: rgba(255,255,255,0.85); }
-
-  .hm-card--accent:hover {
-    box-shadow: 0 8px 24px rgba(27,94,32,0.35);
+    box-shadow: 0 6px 18px rgba(27,94,32,0.18);
   }
 
   .hm-card-title {
@@ -113,13 +102,21 @@ permalink: /
     font-size: 1.05em;
     color: #1b5e20;
     margin-bottom: 6px;
+    transition: color 0.2s ease;
   }
 
   .hm-card-desc {
     font-size: 0.85em;
     color: #666;
     line-height: 1.35;
+    transition: color 0.2s ease;
   }
+
+  .hm-card:hover .hm-card-title,
+  .hm-card:active .hm-card-title { color: #fff; }
+
+  .hm-card:hover .hm-card-desc,
+  .hm-card:active .hm-card-desc { color: rgba(255,255,255,0.85); }
 
   .hm-facts {
     display: grid;
@@ -149,30 +146,6 @@ permalink: /
     color: #555;
     margin-top: 6px;
   }
-
-  .hm-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 8px;
-  }
-
-  .hm-links a {
-    padding: 8px 18px;
-    border: 1px solid #c8e6c9;
-    border-radius: 999px;
-    color: #1b5e20;
-    text-decoration: none;
-    font-size: 0.88em;
-    font-weight: 600;
-    background: #fff;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .hm-links a:hover {
-    background: #1b5e20;
-    color: #fff;
-  }
 </style>
 
 <div class="hm-hero">
@@ -185,7 +158,7 @@ permalink: /
   <div class="hm-section">
     <h2 class="hm-section-title">Разделы</h2>
     <div class="hm-cards">
-      <a class="hm-card hm-card--accent" href="/seasons/">
+      <a class="hm-card" href="/seasons/">
         <div class="hm-card-title">Сезоны</div>
         <div class="hm-card-desc">Таблицы, результаты и итоги по каждому году</div>
       </a>
@@ -234,7 +207,7 @@ permalink: /
         <div class="hm-card-desc">Молодёжная команда: сезоны и результаты</div>
       </a>
       <a class="hm-card" href="/ogu/">
-        <div class="hm-card-title">ОГУ</div>
+        <div class="hm-card-title">ОрёлГУ</div>
         <div class="hm-card-desc">Студенческая команда: история и результаты</div>
       </a>
       <a class="hm-card" href="/academy/">
