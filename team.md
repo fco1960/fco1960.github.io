@@ -43,40 +43,51 @@ permalink: /team/
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  /* Вратарская — сверху */
-  .tsm-pitch::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 1100px;
-    height: 240px;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 240' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%238fa88f' stroke-width='4' opacity='0.55'%3E%3Crect x='300' y='0' width='500' height='220'/%3E%3Crect x='380' y='0' width='340' height='110'/%3E%3Cpath d='M380 220 A170 170 0 0 0 720 220'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center top;
-    z-index: 0;
+  /* Настоящая HTML-разметка поля */
+  .tsm-field-top {
+    position: relative;
+    height: 60px;
+    margin: 0 auto 10px;
+    max-width: 720px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
   }
 
-  /* Центральный круг — снизу */
-  .tsm-pitch::after {
+  .tsm-field-top::after {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 0;
+    bottom: -28px;
     transform: translateX(-50%);
-    width: 100%;
-    max-width: 1100px;
-    height: 220px;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 220' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%238fa88f' stroke-width='4' opacity='0.55'%3E%3Ccircle cx='550' cy='220' r='160'/%3E%3Cline x1='0' y1='220' x2='1100' y2='220'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center bottom;
-    z-index: 0;
+    width: 180px;
+    height: 28px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-top: none;
+    border-radius: 0 0 90px 90px;
+  }
+
+  .tsm-field-bottom {
+    position: relative;
+    height: 60px;
+    margin: 20px auto 0;
+    max-width: 720px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .tsm-field-bottom::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -90px;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 90px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-bottom: none;
+    border-radius: 180px 180px 0 0;
   }
 
   .tsm-group {
@@ -109,11 +120,11 @@ permalink: /team/
     border-radius: 2px;
   }
 
-  .tsm-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 104px);
-    gap: 12px 8px;
+  .tsm-row {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 12px 8px;
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
@@ -121,7 +132,8 @@ permalink: /team/
 
   .tsm-card {
     display: block;
-    width: 100%;
+    flex: 0 0 104px;
+    width: 104px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
@@ -139,7 +151,7 @@ permalink: /team/
 
   .tsm-shield {
     position: relative;
-    width: 100%;
+    width: 104px;
     height: 135px;
     background: #fff;
     border: 1px solid #e2e2e2;
@@ -209,9 +221,9 @@ permalink: /team/
   }
 
   @media (max-width: 600px) {
-    .tsm-grid { grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
-    .tsm-card { max-width: none; }
-    .tsm-shield { height: 130px; }
+    .tsm-row { gap: 10px 6px; }
+    .tsm-card { flex: 0 0 96px; width: 96px; }
+    .tsm-shield { width: 96px; height: 125px; }
     .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
   }
@@ -224,9 +236,11 @@ permalink: /team/
   <a href="/records/">Рекорды</a>
 </div>
 
-{% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
-
 <div class="tsm-pitch">
+
+  <div class="tsm-field-top"></div>
+
+  {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
     {% assign has_players = false %}
     {% for p in site.data.players %}
@@ -235,7 +249,7 @@ permalink: /team/
     {% if has_players %}
     <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
-      <div class="tsm-grid">
+      <div class="tsm-row">
         {% for p in site.data.players %}
           {% if p.position_group == group %}
           <a class="tsm-card" href="{{ p.url | default: '#' }}">
@@ -254,11 +268,13 @@ permalink: /team/
     {% endif %}
   {% endfor %}
 
+  <div class="tsm-field-bottom"></div>
+
   {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == ''" %}
   {% if ungrouped.size > 0 %}
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>
-    <div class="tsm-grid">
+    <div class="tsm-row">
       {% for p in ungrouped %}
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
