@@ -91,7 +91,6 @@ sidebar: false
     z-index: 2;
   }
 
-  /* Сетка: flex + ограничение ширины с учётом padding (32px) */
   .tsm-row {
     display: flex;
     flex-wrap: wrap;
@@ -99,7 +98,6 @@ sidebar: false
     align-items: flex-start;
     gap: 12px 10px;
     width: 100%;
-    /* планшет: 4 в ряд (4*104 + 3*10 + 32) */
     max-width: 478px;
     margin: 0 auto;
     padding: 0 16px;
@@ -108,12 +106,10 @@ sidebar: false
     z-index: 1;
   }
 
-  /* комп: 8 в ряд (8*104 + 7*10 + 32) */
   @media (min-width: 1024px) {
     .tsm-row { max-width: 934px; }
   }
 
-  /* мобильный: 2 в ряд (2*92 + 6 + 32) */
   @media (max-width: 600px) {
     .tsm-row { max-width: 222px; gap: 10px 6px; }
   }
@@ -215,6 +211,59 @@ sidebar: false
     margin-top: auto;
   }
 
+  .tsm-status-wrap {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tsm-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 0.72em;
+    font-weight: 700;
+    line-height: 1;
+    cursor: help;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .tsm-status--yellow_risk { background: #fff3c4; color: #8a6d00; }
+  .tsm-status--suspended   { background: #ffd6d6; color: #b71c1c; }
+  .tsm-status--injury      { background: #dbeafe; color: #1e40af; }
+  .tsm-status--doubtful    { background: #ede9fe; color: #5b21b6; }
+
+  .tsm-status-tip {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-top: 6px;
+    width: 180px;
+    padding: 8px 10px;
+    background: #fff;
+    color: #222;
+    border: 1px solid #d8e8d8;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    font-size: 0.72rem;
+    line-height: 1.35;
+    text-align: left;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .tsm-status-wrap:hover .tsm-status-tip,
+  .tsm-status-wrap:focus-within .tsm-status-tip { display: block; }
+
   @media (max-width: 600px) {
     .tsm-card { flex: 0 0 92px; width: 92px; }
     .tsm-shield { height: 120px; }
@@ -241,7 +290,7 @@ sidebar: false
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in group_players %}
-          <a class="tsm-card" href="{{ p.url | default: '#' }}">
+          <a class="tsm-card" href="{{ p.url | default: '#' }}" data-player-id="{{ p.id }}">
             <div class="tsm-shield">
               <div class="tsm-name">
                 <span class="tsm-first">{{ p.first_name }}</span>
@@ -251,6 +300,18 @@ sidebar: false
                 <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
               {% endif %}
               <div class="tsm-number">{{ p.number }}</div>
+
+              {% if p.status_manual %}
+                {% assign st = site.data.statuses[p.status_manual] %}
+                {% if st %}
+                <span class="tsm-status-wrap">
+                  <span class="tsm-status tsm-status--{{ st.class }}" tabindex="0">{{ st.icon }}</span>
+                  <span class="tsm-status-tip">{% if p.status_note %}{{ p.status_note }}{% else %}{{ st.label }}{% endif %}</span>
+                </span>
+                {% endif %}
+              {% endif %}
+
+              <span class="tsm-status-auto" data-player-id="{{ p.id }}" style="display:none;"></span>
             </div>
           </a>
         {% endfor %}
@@ -266,13 +327,23 @@ sidebar: false
     <div class="tsm-row">
       {% assign ungrouped_sorted = ungrouped | sort: "number_int" %}
       {% for p in ungrouped_sorted %}
-      <a class="tsm-card" href="{{ p.url | default: '#' }}">
+      <a class="tsm-card" href="{{ p.url | default: '#' }}" data-player-id="{{ p.id }}">
         <div class="tsm-shield">
           <div class="tsm-name">
             <span class="tsm-first">{{ p.first_name }}</span>
             <span class="tsm-last">{{ p.last_name }}</span>
           </div>
           <div class="tsm-number">{{ p.number }}</div>
+          {% if p.status_manual %}
+            {% assign st = site.data.statuses[p.status_manual] %}
+            {% if st %}
+            <span class="tsm-status-wrap">
+              <span class="tsm-status tsm-status--{{ st.class }}" tabindex="0">{{ st.icon }}</span>
+              <span class="tsm-status-tip">{% if p.status_note %}{{ p.status_note }}{% else %}{{ st.label }}{% endif %}</span>
+            </span>
+            {% endif %}
+          {% endif %}
+          <span class="tsm-status-auto" data-player-id="{{ p.id }}" style="display:none;"></span>
         </div>
       </a>
       {% endfor %}
@@ -280,3 +351,53 @@ sidebar: false
   </div>
   {% endif %}
 </div>
+
+<script>
+  (function () {
+    var SEASON = "{{ site.data.site.season }}";
+    var STATUSES = {
+      yellow_risk: { icon: '!', cls: 'yellow_risk', label: 'Риск дисквалификации за перебор жёлтых карточек' },
+      suspended: { icon: '×', cls: 'suspended', label: 'Дисквалификация' }
+    };
+
+    fetch('/data/matches.json')
+      .then(function (r) { return r.json(); })
+      .then(function (matches) {
+        if (!Array.isArray(matches)) return;
+        matches = matches.filter(function (m) {
+          return String(m.season) === String(SEASON) && m.status !== 'canceled' && m.status !== 'technical';
+        });
+
+        var yellowCount = {};
+        matches.forEach(function (m) {
+          if (!Array.isArray(m.events)) return;
+          m.events.forEach(function (e) {
+            if (e.type === 'yellow' && e.player) {
+              yellowCount[e.player] = (yellowCount[e.player] || 0) + 1;
+            }
+          });
+        });
+
+        document.querySelectorAll('.tsm-status-auto').forEach(function (el) {
+          var id = el.getAttribute('data-player-id');
+          var y = yellowCount[id] || 0;
+          if (y > 0 && y % 4 === 3) {
+            el.innerHTML = '<span class="tsm-status-wrap"><span class="tsm-status tsm-status--' + STATUSES.yellow_risk.cls + '" tabindex="0">' + STATUSES.yellow_risk.icon + '</span><span class="tsm-status-tip">' + STATUSES.yellow_risk.label + '</span></span>';
+            el.style.display = 'inline';
+          } else if (y > 0 && y % 4 === 0) {
+            el.innerHTML = '<span class="tsm-status-wrap"><span class="tsm-status tsm-status--' + STATUSES.suspended.cls + '" tabindex="0">' + STATUSES.suspended.icon + '</span><span class="tsm-status-tip">' + STATUSES.suspended.label + '</span></span>';
+            el.style.display = 'inline';
+          }
+        });
+      })
+      .catch(function () {});
+
+    document.querySelectorAll('.tsm-status').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        el.blur();
+        el.focus();
+      });
+    });
+  })();
+</script>
