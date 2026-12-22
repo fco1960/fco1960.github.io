@@ -25,7 +25,6 @@ permalink: /team/
     box-shadow: none !important;
     content: none !important;
     text-decoration: none !important;
-    outline: none !important;
   }
   .tsm-pitch h2 { padding-bottom: 0 !important; }
 
@@ -55,7 +54,6 @@ permalink: /team/
   .tsm-nav a:hover { background: #1b5e20; color: #fff; }
 
   .tsm-pitch {
-    position: relative;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
@@ -89,50 +87,6 @@ permalink: /team/
     margin: 0 0 18px;
     position: relative;
     z-index: 2;
-  }
-
-  /* ===== Разметка: отдельные SVG только на своих группах ===== */
-
-  /* Вратарская */
-  .tsm-group--gk::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -10px;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 520px;
-    height: 260px;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 260' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='60' y='0' width='400' height='220' rx='8'/%3E%3Crect x='140' y='0' width='240' height='100' rx='6'/%3E%3Cpath d='M 120 220 A 140 140 0 0 0 400 220'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center top;
-  }
-
-  /* Центральный круг */
-  .tsm-group--mid::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 300px;
-    height: 300px;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' preserveAspectRatio='xMidYMid meet'%3E%3Ccircle cx='150' cy='150' r='140' fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'/%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-
-  /* Тренер — без разметки */
-  .tsm-coach::before,
-  .tsm-coach::after {
-    display: none !important;
-    content: none !important;
   }
 
   /* Сетка: auto-fill → адаптивное количество карточек */
@@ -253,8 +207,6 @@ permalink: /team/
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
-    .tsm-group--gk::before { max-width: 360px; height: 200px; }
-    .tsm-group--mid::before { width: 220px; height: 220px; }
   }
 </style>
 
@@ -274,10 +226,7 @@ permalink: /team/
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group
-      {% if group == 'Вратари' %}tsm-group--gk{% endif %}
-      {% if group == 'Полузащитники' %}tsm-group--mid{% endif %}
-    ">
+    <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
