@@ -164,7 +164,7 @@ layout: single
     <a class="fco-badge" href="/academy/" title="Академия им. Ю.П. Сёмина">АФ Сёмина</a>
     {% endif %}
     {% if page.birthdate %}
-    <span class="fco-badge fco-badge--mf" id="mf-badge" style="display:none;" data-birthyear="{{ page.birthdate | date: '%Y' }}">МФ</span>
+    <span class="fco-badge fco-badge--mf" id="mf-badge" style="display:none;" data-birthyear="{{ page.birthdate | slice: 0, 4 }}">МФ</span>
     {% endif %}
     {% if page.joined %}
     <span class="fco-joined">В клубе: {{ page.joined }}</span>
