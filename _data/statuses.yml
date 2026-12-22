@@ -1,0 +1,19 @@
+yellow_risk:
+  icon: "!"
+  class: "yellow_risk"
+  label: "Риск дисквалификации за перебор жёлтых карточек"
+
+suspended:
+  icon: "×"
+  class: "suspended"
+  label: "Дисквалификация"
+
+injury:
+  icon: "+"
+  class: "injury"
+  label: "Травма"
+
+doubtful:
+  icon: "?"
+  class: "doubtful"
+  label: "Под вопросом"
