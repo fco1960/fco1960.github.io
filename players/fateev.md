@@ -5,7 +5,7 @@ permalink: /players/fateev/
 player_id: fateev
 number: 17
 first_name: "Максим"
-last_name: "Фатеев"
+last_name: "Фатееееееееев"
 position: "Нападающий"
 birthdate: 2008-10-22
 weight: 72
