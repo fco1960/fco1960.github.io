@@ -43,30 +43,7 @@ permalink: /team/
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  /* Настоящая HTML-разметка поля */
-  .tsm-field-top {
-    position: relative;
-    height: 60px;
-    margin: 0 auto 10px;
-    max-width: 720px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-top: none;
-    border-radius: 0 0 6px 6px;
-  }
-
-  .tsm-field-top::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -28px;
-    transform: translateX(-50%);
-    width: 180px;
-    height: 28px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-top: none;
-    border-radius: 0 0 90px 90px;
-  }
-
+  /* Центральный круг — снизу, под нападающими */
   .tsm-field-bottom {
     position: relative;
     height: 60px;
@@ -97,6 +74,13 @@ permalink: /team/
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  /* Вратарская — рамка вокруг группы вратарей с дугой снизу */
+  .tsm-group--gk {
+    padding: 26px 18px 34px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-radius: 10px 10px 90px 90px / 10px 10px 70px 70px;
   }
 
   .tsm-group-title {
@@ -226,6 +210,7 @@ permalink: /team/
     .tsm-shield { width: 96px; height: 125px; }
     .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
+    .tsm-group--gk { padding: 18px 10px 24px; }
   }
 </style>
 
@@ -238,8 +223,6 @@ permalink: /team/
 
 <div class="tsm-pitch">
 
-  <div class="tsm-field-top"></div>
-
   {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
     {% assign has_players = false %}
@@ -247,7 +230,7 @@ permalink: /team/
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group">
+    <div class="tsm-group {% if group == 'Вратари' %}tsm-group--gk{% endif %}">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
