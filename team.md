@@ -11,7 +11,7 @@ sidebar: false
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
-  /* Убиваем полоски/подчёркивания темы */
+  /* Убиваем полоски темы под заголовками */
   .tsm-pitch h2,
   .tsm-pitch h2::before,
   .tsm-pitch h2::after,
@@ -53,7 +53,7 @@ sidebar: false
 
   .tsm-nav a:hover { background: #1b5e20; color: #fff; }
 
-  /* Выходим на всю ширину экрана, как hero в карточке игрока */
+  /* Выходим на всю ширину экрана */
   .tsm-pitch {
     position: relative;
     width: 100vw;
@@ -93,62 +93,11 @@ sidebar: false
     z-index: 2;
   }
 
-  /* ===== Разметка поля: отдельные SVG на своих группах ===== */
-
-  .tsm-group--gk {
-    padding-bottom: 90px;
-  }
-
-  .tsm-group--gk::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 500px;
-    height: 300px;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 300' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='50' y='0' width='400' height='250' rx='8'/%3E%3Crect x='140' y='0' width='220' height='100' rx='6'/%3E%3Cpath d='M 120 250 A 130 130 0 0 0 380 250'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center top;
-  }
-
-  .tsm-group--mid {
-    padding: 20px 0;
-  }
-
-  .tsm-group--mid::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 320px;
-    height: 320px;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' preserveAspectRatio='xMidYMid meet'%3E%3Ccircle cx='160' cy='160' r='150' fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'/%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-
-  .tsm-coach::before,
-  .tsm-coach::after {
-    display: none !important;
-    content: none !important;
-  }
-
-  /* ===== Сетка карточек ===== */
+  /* ===== Сетка: жёсткое число колонок по брейкпоинтам ===== */
   .tsm-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
+    display: grid;
     gap: 12px 10px;
+    justify-content: center;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -158,9 +107,31 @@ sidebar: false
     z-index: 1;
   }
 
+  /* Мобильный: 2 в ряд */
+  .tsm-row { grid-template-columns: repeat(2, 104px); }
+
+  /* Большой телефон / маленький планшет: 3 */
+  @media (min-width: 480px) {
+    .tsm-row { grid-template-columns: repeat(3, 104px); }
+  }
+
+  /* Планшет: 4 */
+  @media (min-width: 768px) {
+    .tsm-row { grid-template-columns: repeat(4, 104px); }
+  }
+
+  /* Небольшой десктоп: 5 */
+  @media (min-width: 1024px) {
+    .tsm-row { grid-template-columns: repeat(5, 104px); }
+  }
+
+  /* Широкий десктоп: 8 */
+  @media (min-width: 1280px) {
+    .tsm-row { grid-template-columns: repeat(8, 104px); }
+  }
+
   .tsm-card {
     display: block;
-    flex: 0 0 104px;
     width: 104px;
     text-decoration: none !important;
     color: inherit;
@@ -256,12 +227,11 @@ sidebar: false
   }
 
   @media (max-width: 600px) {
-    .tsm-card { flex: 0 0 92px; width: 92px; }
+    .tsm-row { grid-template-columns: repeat(2, 92px); gap: 10px 6px; }
+    .tsm-card { width: 92px; }
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
-    .tsm-group--gk::before { max-width: 340px; height: 260px; }
-    .tsm-group--mid::before { width: 220px; height: 220px; }
   }
 </style>
 
@@ -281,10 +251,7 @@ sidebar: false
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group
-      {% if group == 'Вратари' %}tsm-group--gk{% endif %}
-      {% if group == 'Полузащитники' %}tsm-group--mid{% endif %}
-    ">
+    <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
