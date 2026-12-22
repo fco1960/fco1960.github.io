@@ -89,29 +89,40 @@ permalink: /team/
     z-index: 2;
   }
 
-  /* Сетка: auto-fill → адаптивное количество карточек */
+  /* Flex-сетка: неполный ряд центрируется */
   .tsm-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 12px 10px;
-    justify-items: center;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    align-items: flex-start;
+    gap: 12px 10px;
     width: 100%;
+    max-width: 1100px;
     margin: 0 auto;
-    position: relative;
-    z-index: 1;
-    padding: 0;
+    padding: 0 16px;
     box-sizing: border-box;
   }
 
+  /* 4 в ряд по умолчанию (планшет) */
   .tsm-card {
-    display: block;
-    width: 100%;
+    flex: 0 0 calc((100% - 3 * 10px) / 4);
     max-width: 120px;
+    margin: 0;
+    display: block;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
-    margin: 0 auto;
+  }
+
+  /* 8 в ряд на широком */
+  @media (min-width: 1200px) {
+    .tsm-card { flex: 0 0 calc((100% - 7 * 10px) / 8); }
+  }
+
+  /* 3 в ряд на мобиле */
+  @media (max-width: 600px) {
+    .tsm-row { gap: 10px 6px; }
+    .tsm-card { flex: 0 0 calc((100% - 2 * 6px) / 3); }
   }
 
   .tsm-card:hover,
@@ -203,7 +214,6 @@ permalink: /team/
   }
 
   @media (max-width: 600px) {
-    .tsm-row { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px 6px; }
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
