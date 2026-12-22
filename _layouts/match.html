@@ -1,1 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.date | date: "%d.%m.%Y" }} · {{ page.opponent_id }} — {{ site.title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f7faf7; color: #222; }
+    .m-hero {
+      background: linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%);
+      color: #fff; padding: 50px 8vw; font-family: 'Russo One', Impact, sans-serif;
+    }
+    .m-hero .m-date { font-family: system-ui, sans-serif; font-size: 0.9em; opacity: 0.85; margin-bottom: 10px; }
+    .m-hero .m-score { font-size: 2.4em; display: flex; align-items: center; gap: 16px; }
+    .m-hero .m-score span.sep { opacity: 0.6; }
+    .m-hero .m-meta { margin-top: 14px; font-family: system-ui, sans-serif; font-size: 0.9em; opacity: 0.9; }
+    .m-wrap { max-width: 900px; margin: 0 auto; padding: 30px 16px 60px; }
+    .m-section-title { font-family: 'Russo One', Impact, sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 1.1em; color: #333; margin: 30px 0 14px; }
+    .m-events { list-style: none; margin: 0; padding: 0; border: 1px solid #d8e8d8; border-radius: 10px; overflow: hidden; background: #fff; }
+    .m-event { display: flex; gap: 14px; padding: 10px 14px; border-top: 1px solid #e3efe3; font-size: 0.92em; }
+    .m-event:first-child { border-top: none; }
+    .m-event .min { width: 42px; color: #777; font-variant-numeric: tabular-nums; }
+    .m-event.goal { background: #f1f8f1; }
+    .m-event.yellow { border-left: 4px solid #f2c94c; }
+    .m-event.red { border-left: 4px solid #d32f2f; }
+    .m-event.sub { border-left: 4px solid #2d9cdb; }
+    .m-notes { margin-top: 24px; font-size: 0.92em; color: #444; background: #fff; border: 1px solid #d8e8d8; border-radius: 10px; padding: 16px; }
+    .m-back { display: inline-block; margin-bottom: 16px; color: #1b5e20; text-decoration: none; font-weight: 600; }
+    .m-back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
 
+  <div class="m-hero">
+    <div class="m-date">{{ page.date | date: "%d.%m.%Y" }}{% if page.tournament %} · {{ page.tournament }}{% endif %}</div>
+    <div class="m-score">
+      <span>{{ page.home | default: true | if: page.home, "Дома", "В гостях" }}</span>
+      <span class="sep">·</span>
+      <span>{{ page.goals_for }} : {{ page.goals_against }}</span>
+      <span class="sep">·</span>
+      <span>{{ page.opponent_id }}</span>
+    </div>
+    {% if page.attendance or page.notes %}
+    <div class="m-meta">
+      {% if page.attendance %}Зрителей: {{ page.attendance }}{% endif %}
+      {% if page.notes %} · {{ page.notes }}{% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="m-wrap">
+    <a class="m-back" href="/matches/">← Все матчи</a>
+
+    {% if page.events and page.events.size > 0 %}
+    <h2 class="m-section-title">События</h2>
+    <ul class="m-events">
+      {% for e in page.events %}
+      <li class="m-event {{ e.type }}">
+        <span class="min">{{ e.minute }}'</span>
+        <span>
+          {% if e.type == "goal" %}
+            Гол: {{ e.player }}{% if e.assist %} (ассист: {{ e.assist }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}
+          {% elsif e.type == "yellow" %}
+            Жёлтая: {{ e.player }}
+          {% elsif e.type == "red" %}
+            Красная: {{ e.player }}{% if e.detail %} ({{ e.detail }}){% endif %}
+          {% elsif e.type == "substitution" %}
+            Замена: {{ e.player_out }} → {{ e.player_in }}
+          {% else %}
+            {{ e.type }}: {{ e.player }}
+          {% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Протокол матча пока не заполнен — известен только результат.</p>
+    {% endif %}
+
+    {% if page.notes %}
+    <div class="m-notes">
+      <strong>Примечание:</strong> {{ page.notes }}
+    </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
