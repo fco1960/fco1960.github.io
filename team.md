@@ -41,78 +41,96 @@ permalink: /team/
     margin: 0 auto;
     padding: 20px 16px 60px;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  /* ===== Центральный круг снизу (полукруг вверх) ===== */
-  .tsm-field-bottom {
-    position: relative;
-    height: 40px;
-    margin: 30px auto 0;
-    max-width: 720px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-bottom: none;
-    border-radius: 6px 6px 0 0;
-  }
-
-  .tsm-field-bottom::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -80px;
-    transform: translateX(-50%);
-    width: 160px;
-    height: 80px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-bottom: none;
-    border-radius: 160px 160px 0 0 / 80px 80px 0 0;
-    background: transparent;
-    pointer-events: none;
-  }
-
-  .tsm-group {
-    position: relative;
-    z-index: 1;
-    margin-bottom: 44px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  /* ===== Штрафная + вратарская + дуга ===== */
-  .tsm-group--gk {
-    position: relative;
-    padding: 26px 18px 34px;
-    border: 3px solid rgba(143,168,143,0.55);
-    border-radius: 6px; /* прямоугольник, чуть скруглённые углы */
-    margin-bottom: 60px;
+  /* ===== Разметка поля (фон) ===== */
+  .tsm-pitch::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1100px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      /* штрафная (верх) */
+      linear-gradient(#8fa88f, #8fa88f) top 40px center / 340px 3px no-repeat,
+      linear-gradient(#8fa88f, #8fa88f) top 40px center / 3px 180px no-repeat;
+    opacity: 0.5;
   }
 
-  /* дуга перед штрафной (снаружи, вниз) */
+  /* Вратарская сверху: прямоугольник + дуга */
+  .tsm-group--gk {
+    position: relative;
+    z-index: 1;
+    padding: 26px 18px 30px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-radius: 6px;
+    margin-bottom: 50px;
+    max-width: 460px;
+    width: 100%;
+  }
+
   .tsm-group--gk::after {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -28px;
+    bottom: -26px;
     transform: translateX(-50%);
     width: 160px;
-    height: 28px;
+    height: 26px;
     border: 3px solid rgba(143,168,143,0.55);
     border-top: none;
     border-radius: 0 0 160px 160px / 0 0 60px 60px;
-    background: transparent;
     pointer-events: none;
+  }
+
+  /* Центральный круг — вокруг полузащитников */
+  .tsm-group--mid {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 50px;
+  }
+
+  .tsm-group--mid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    height: 340px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .tsm-group {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 44px;
   }
 
   .tsm-group-title {
     text-align: center;
     font-family: 'Russo One', 'Anton', Impact, sans-serif;
-    font-size: 1.3em;
+    font-size: 1.25em;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: #333;
-    margin: 0 0 20px;
+    margin: 0 0 18px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   .tsm-group-title::after {
@@ -125,6 +143,7 @@ permalink: /team/
     border-radius: 2px;
   }
 
+  /* Ряд карточек: на планшете 4, на широком до 9 */
   .tsm-row {
     display: flex;
     flex-wrap: wrap;
@@ -227,13 +246,17 @@ permalink: /team/
     margin-top: auto;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     .tsm-row { gap: 10px 6px; }
+  }
+
+  @media (max-width: 600px) {
     .tsm-card { flex: 0 0 96px; width: 96px; }
     .tsm-shield { width: 96px; height: 125px; }
     .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
-    .tsm-group--gk { padding: 18px 10px 24px; }
+    .tsm-group--gk { padding: 18px 10px 22px; }
+    .tsm-group--mid::before { width: 240px; height: 240px; }
   }
 </style>
 
@@ -253,7 +276,10 @@ permalink: /team/
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group {% if group == 'Вратари' %}tsm-group--gk{% endif %}">
+    <div class="tsm-group
+      {% if group == 'Вратари' %}tsm-group--gk{% endif %}
+      {% if group == 'Полузащитники' %}tsm-group--mid{% endif %}
+    ">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
@@ -273,8 +299,6 @@ permalink: /team/
     </div>
     {% endif %}
   {% endfor %}
-
-  <div class="tsm-field-bottom"></div>
 
   {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == ''" %}
   {% if ungrouped.size > 0 %}
