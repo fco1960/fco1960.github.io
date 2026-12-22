@@ -40,13 +40,14 @@ permalink: /team/
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px 16px 60px;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Russo One', 'Anton', Impact, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
   }
 
-  /* Серая разметка: вратарская сверху, центральный круг снизу */
+  /* Серая разметка поля */
   .tsm-pitch::before {
     content: "";
     position: absolute;
@@ -89,6 +90,7 @@ permalink: /team/
     align-items: center;
     margin-bottom: 44px;
     width: 100%;
+    text-align: center;
   }
 
   .tsm-group-title {
@@ -113,24 +115,29 @@ permalink: /team/
     border-radius: 2px;
   }
 
+  /* Сетка: тянется по ширине, больше колонок на широких экранах */
   .tsm-row {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 110px);
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: 12px 8px;
     justify-content: center;
+    justify-items: center;
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
+    text-align: center;
   }
 
   .tsm-card {
     display: block;
-    width: 110px;
+    width: 100%;
+    max-width: 140px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
+    margin: 0 auto;
   }
 
   .tsm-card:hover,
@@ -145,7 +152,7 @@ permalink: /team/
 
   .tsm-shield {
     position: relative;
-    width: 110px;
+    width: 100%;
     height: 140px;
     background: #fff;
     border: 1px solid #e2e2e2;
@@ -195,15 +202,17 @@ permalink: /team/
   .tsm-name {
     position: relative;
     z-index: 2;
+    font-family: 'Russo One', 'Anton', Impact, sans-serif;
     font-size: 0.72em;
     text-align: center;
-    line-height: 1.12;
+    line-height: 1.15;
     color: #222;
     padding: 0 4px;
     min-height: 2.2em;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    width: 100%;
   }
 
   .tsm-first {
@@ -229,14 +238,12 @@ permalink: /team/
   .tsm-coach { margin-top: 20px; }
 
   @media (min-width: 900px) {
-    .tsm-row { grid-template-columns: repeat(auto-fill, 120px); }
-    .tsm-card, .tsm-shield { width: 120px; }
+    .tsm-row { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
     .tsm-shield { height: 150px; }
   }
 
   @media (max-width: 600px) {
-    .tsm-row { grid-template-columns: repeat(3, 100px); }
-    .tsm-card, .tsm-shield { width: 100px; }
+    .tsm-row { grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
     .tsm-shield { height: 130px; }
     .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
