@@ -19,7 +19,19 @@ layout: single
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; margin: 0; padding: 0; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; margin: 0; padding: 0; }
 
-  .fco-marks { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-left: 14px; flex-shrink: 0; align-self: stretch; }
+  /* Метки справа — прижаты к верху, МФ и лого ближе друг к другу */
+  .fco-marks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    margin-left: 14px;
+    flex-shrink: 0;
+    align-self: stretch;
+    padding-top: 2px;
+  }
+
   .fco-mf-wrap { position: relative; display: flex; justify-content: center; }
   .fco-mf { font-family: 'Russo One', 'Anton', Impact, sans-serif; font-weight: 700; font-size: 1.05em; letter-spacing: 1px; color: #9ff0c8; line-height: 1; cursor: default; outline: none; text-shadow: 0 1px 2px rgba(0,0,0,0.15); display: inline-block; }
   .fco-mf:hover, .fco-mf:focus { color: #ffffff; }
@@ -28,7 +40,7 @@ layout: single
   .fco-mf-tip strong { color: #1b5e20; }
   .fco-mf-wrap:hover .fco-mf-tip, .fco-mf-wrap:focus-within .fco-mf-tip { display: block; }
 
-  .fco-academy-logo { display: block; height: 30px; width: auto; object-fit: contain; opacity: 0.95; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15)); transition: opacity 0.2s ease; }
+  .fco-academy-logo { display: block; height: 28px; width: auto; object-fit: contain; opacity: 0.95; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15)); transition: opacity 0.2s ease; margin-top: -2px; }
   .fco-academy-logo:hover { opacity: 1; }
 
   .fco-sub { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 12px; position: relative; z-index: 2; }
@@ -138,9 +150,9 @@ layout: single
     .fco-hero { padding: 45px 8vw; min-height: 250px; }
     .fco-top { gap: 10px; }
     .fco-num { font-size: 3.6em; }
-    .fco-marks { margin-left: 8px; gap: 4px; }
+    .fco-marks { margin-left: 8px; gap: 0; padding-top: 0; }
     .fco-mf { font-size: 0.9em; }
-    .fco-academy-logo { height: 24px; }
+    .fco-academy-logo { height: 22px; margin-top: -1px; }
     .fco-stats-group { grid-template-columns: repeat(2, 1fr); }
     .fco-stat-tile { min-height: 68px; padding: 10px 6px; }
     .fco-stat-tile-num { font-size: 1.5em; }
@@ -424,4 +436,4 @@ layout: single
       })
       .catch(function () {});
   })();
-</script>
+      </script>
