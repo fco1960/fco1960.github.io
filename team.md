@@ -40,7 +40,7 @@ permalink: /team/
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px 16px 60px;
-    font-family: 'Russo One', 'Anton', Impact, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -115,29 +115,28 @@ permalink: /team/
     border-radius: 2px;
   }
 
-  /* Сетка: тянется по ширине, больше колонок на широких экранах */
+  /* Флекс-раскладка: всегда по центру, разное число карточек */
   .tsm-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-    gap: 12px 8px;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    justify-items: center;
+    align-items: flex-start;
+    gap: 12px 10px;
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
-    text-align: center;
+    padding: 0;
   }
 
   .tsm-card {
     display: block;
-    width: 100%;
-    max-width: 140px;
+    flex: 0 0 110px;
+    width: 110px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
-    margin: 0 auto;
   }
 
   .tsm-card:hover,
@@ -202,7 +201,7 @@ permalink: /team/
   .tsm-name {
     position: relative;
     z-index: 2;
-    font-family: 'Russo One', 'Anton', Impact, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     font-size: 0.72em;
     text-align: center;
     line-height: 1.15;
@@ -238,12 +237,12 @@ permalink: /team/
   .tsm-coach { margin-top: 20px; }
 
   @media (min-width: 900px) {
-    .tsm-row { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+    .tsm-card { flex: 0 0 120px; width: 120px; }
     .tsm-shield { height: 150px; }
   }
 
   @media (max-width: 600px) {
-    .tsm-row { grid-template-columns: repeat(3, 1fr); gap: 10px 6px; }
+    .tsm-card { flex: 0 0 100px; width: 100px; }
     .tsm-shield { height: 130px; }
     .tsm-number { font-size: 1.3em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
