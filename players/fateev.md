@@ -4,10 +4,21 @@ title: "Максим Фатеев"
 permalink: /players/fateev/
 birthdate: 2008-10-22
 stats:
-  matches: 30
+  matches: 31
   goals: 1
   assists: 3
   yellows: 3
+stats_by_tournament:
+  - name: "Вторая лига «Б»"
+    matches: 30
+    goals: 1
+    assists: 3
+    yellows: 3
+  - name: "Кубок России"
+    matches: 1
+    goals: 0
+    assists: 0
+    yellows: 0
 ---
 
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
@@ -114,7 +125,7 @@ stats:
     display: flex;
     flex-wrap: wrap;
     gap: 0;
-    margin: 0 auto 28px;
+    margin: 0 auto 20px;
     max-width: 900px;
     border-top: 1px solid #d8e8d8;
     border-bottom: 1px solid #d8e8d8;
@@ -142,6 +153,43 @@ stats:
     text-transform: uppercase;
     letter-spacing: 1.5px;
     margin-top: 4px;
+  }
+
+  .fco-tournaments {
+    max-width: 900px;
+    margin: 0 auto 28px;
+    border: 1px solid #d8e8d8;
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .fco-tournaments-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    background: #e8f5e9;
+    padding: 10px 14px;
+    font-size: 0.72em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #555;
+    font-weight: 600;
+  }
+
+  .fco-tournaments-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    padding: 10px 14px;
+    border-top: 1px solid #e3efe3;
+    font-size: 0.9em;
+    color: #333;
+  }
+
+  .fco-tournaments-row:first-of-type { border-top: none; }
+
+  .fco-tournaments-name {
+    font-weight: 600;
+    color: #1b5e20;
   }
 
   .fco-info {
@@ -229,6 +277,8 @@ stats:
     .fco-num { font-size: 3.6em; }
     .fco-stat { flex: 1 1 45%; border-right: none; border-bottom: 1px solid #d8e8d8; }
     .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
+    .fco-tournaments-header,
+    .fco-tournaments-row { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; font-size: 0.75em; padding: 8px 8px; }
   }
 </style>
 
@@ -268,6 +318,27 @@ stats:
     <div class="fco-stat-label" data-n="{{ s.yellows }}" data-forms="жёлтая|жёлтые|жёлтых"></div>
   </div>
 </div>
+
+{% if page.stats_by_tournament %}
+<div class="fco-tournaments">
+  <div class="fco-tournaments-header">
+    <div>Турнир</div>
+    <div>М</div>
+    <div>Г</div>
+    <div>А</div>
+    <div>Ж</div>
+  </div>
+  {% for t in page.stats_by_tournament %}
+  <div class="fco-tournaments-row">
+    <div class="fco-tournaments-name">{{ t.name }}</div>
+    <div>{{ t.matches }}</div>
+    <div>{{ t.goals }}</div>
+    <div>{{ t.assists }}</div>
+    <div>{{ t.yellows }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
 
 <div class="fco-info">
   <div class="fco-info-row">
