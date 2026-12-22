@@ -10,6 +10,20 @@ permalink: /team/
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
+  /* Убиваем полоски темы под заголовками */
+  .tsm-pitch h2,
+  .tsm-pitch h2::before,
+  .tsm-pitch h2::after,
+  .tsm-group-title,
+  .tsm-group-title::before,
+  .tsm-group-title::after {
+    border: none !important;
+    border-bottom: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    content: none !important;
+  }
+
   .tsm-nav {
     max-width: 1200px;
     margin: 0 auto 14px;
@@ -45,19 +59,22 @@ permalink: /team/
     flex-direction: column;
     align-items: center;
     text-align: center;
+    background: #f4f5f6;
+    border-radius: 12px;
   }
 
-  /* Убиваем любые полоски/подчёркивания темы у заголовков */
-  .tsm-pitch h2,
-  .tsm-pitch h2::before,
-  .tsm-pitch h2::after,
-  .tsm-group-title,
-  .tsm-group-title::before,
-  .tsm-group-title::after {
-    border: none !important;
-    background: none !important;
-    box-shadow: none !important;
-    content: none !important;
+  /* Фон поля: один SVG, без растяжения */
+  .tsm-pitch::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 1500' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23c9dcc9' stroke-width='3' opacity='0.7'%3E%3Crect x='280' y='40' width='540' height='280' rx='12'/%3E%3Crect x='380' y='40' width='340' height='120' rx='8'/%3E%3Cpath d='M 360 320 A 190 190 0 0 0 740 320'/%3E%3Ccircle cx='550' cy='880' r='260'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
   }
 
   .tsm-group {
@@ -83,73 +100,21 @@ permalink: /team/
     z-index: 2;
   }
 
-  /* ===== Разметка: отдельные SVG-слои ===== */
-  .tsm-group--gk {
-    position: relative;
-    padding: 18px 0 34px;
-  }
-
-  .tsm-group--gk::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 520px;
-    height: 240px;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='60' y='0' width='400' height='220' rx='8'/%3E%3Crect x='140' y='0' width='240' height='110' rx='6'/%3E%3Cpath d='M 120 220 A 140 140 0 0 0 400 220'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center top;
-  }
-
-  .tsm-group--mid {
-    position: relative;
-  }
-
-  .tsm-group--mid::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 340px;
-    height: 340px;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 340' preserveAspectRatio='xMidYMid meet'%3E%3Ccircle cx='170' cy='170' r='160' fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'/%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-
-  .tsm-coach::before,
-  .tsm-coach::after {
-    display: none !important;
-    content: none !important;
-  }
-
-  /* Сетка карточек */
+  /* Сетка: 4 в ряд на планшете, 8 на широком, 3 на мобильном */
   .tsm-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: repeat(4, 104px);
     gap: 12px 10px;
+    justify-content: center;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
     position: relative;
     z-index: 1;
-    padding: 0;
   }
 
   .tsm-card {
     display: block;
-    flex: 0 0 104px;
     width: 104px;
     text-decoration: none !important;
     color: inherit;
@@ -231,15 +196,8 @@ permalink: /team/
     width: 100%;
   }
 
-  .tsm-first {
-    font-weight: 400;
-    display: block;
-  }
-
-  .tsm-last {
-    font-weight: 700;
-    display: block;
-  }
+  .tsm-first { font-weight: 400; display: block; }
+  .tsm-last { font-weight: 700; display: block; }
 
   .tsm-photo {
     position: relative;
@@ -252,17 +210,15 @@ permalink: /team/
   }
 
   @media (min-width: 900px) {
-    .tsm-card { flex: 0 0 96px; width: 96px; }
-    .tsm-shield { height: 128px; }
+    .tsm-row { grid-template-columns: repeat(8, 104px); }
   }
 
   @media (max-width: 600px) {
-    .tsm-card { flex: 0 0 92px; width: 92px; }
+    .tsm-row { grid-template-columns: repeat(3, 92px); gap: 10px 6px; }
+    .tsm-card, .tsm-shield { width: 92px; }
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
-    .tsm-group--gk::before { max-width: 360px; height: 200px; }
-    .tsm-group--mid::before { width: 240px; height: 240px; }
   }
 </style>
 
@@ -282,10 +238,7 @@ permalink: /team/
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group
-      {% if group == 'Вратари' %}tsm-group--gk{% endif %}
-      {% if group == 'Полузащитники' %}tsm-group--mid{% endif %}
-    ">
+    <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
