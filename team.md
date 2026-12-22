@@ -53,7 +53,6 @@ sidebar: false
 
   .tsm-nav a:hover { background: #1b5e20; color: #fff; }
 
-  /* Выходим на всю ширину экрана */
   .tsm-pitch {
     position: relative;
     width: 100vw;
@@ -93,13 +92,16 @@ sidebar: false
     z-index: 2;
   }
 
-  /* ===== Сетка: жёсткое число колонок по брейкпоинтам ===== */
+  /* ===== Сетка: flex + ограничение ширины, чтобы влезало ровно N ===== */
   .tsm-row {
-    display: grid;
-    gap: 12px 10px;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    align-items: flex-start;
+    gap: 12px 10px;
     width: 100%;
-    max-width: 1200px;
+    /* по умолчанию — 4 в ряд */
+    max-width: 446px; /* 4*104 + 3*10 */
     margin: 0 auto;
     padding: 0 16px;
     box-sizing: border-box;
@@ -107,31 +109,19 @@ sidebar: false
     z-index: 1;
   }
 
-  /* Мобильный: 2 в ряд */
-  .tsm-row { grid-template-columns: repeat(2, 104px); }
-
-  /* Большой телефон / маленький планшет: 3 */
-  @media (min-width: 480px) {
-    .tsm-row { grid-template-columns: repeat(3, 104px); }
-  }
-
-  /* Планшет: 4 */
-  @media (min-width: 768px) {
-    .tsm-row { grid-template-columns: repeat(4, 104px); }
-  }
-
-  /* Небольшой десктоп: 5 */
+  /* Комп: 8 в ряд */
   @media (min-width: 1024px) {
-    .tsm-row { grid-template-columns: repeat(5, 104px); }
+    .tsm-row { max-width: 902px; } /* 8*104 + 7*10 */
   }
 
-  /* Широкий десктоп: 8 */
-  @media (min-width: 1280px) {
-    .tsm-row { grid-template-columns: repeat(8, 104px); }
+  /* Мобильный: 2 в ряд */
+  @media (max-width: 600px) {
+    .tsm-row { max-width: 194px; gap: 10px 6px; } /* 2*92 + 6 */
   }
 
   .tsm-card {
     display: block;
+    flex: 0 0 104px;
     width: 104px;
     text-decoration: none !important;
     color: inherit;
@@ -227,8 +217,7 @@ sidebar: false
   }
 
   @media (max-width: 600px) {
-    .tsm-row { grid-template-columns: repeat(2, 92px); gap: 10px 6px; }
-    .tsm-card { width: 92px; }
+    .tsm-card { flex: 0 0 92px; width: 92px; }
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
