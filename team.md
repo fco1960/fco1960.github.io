@@ -10,19 +10,22 @@ permalink: /team/
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
-  /* Убиваем полоски темы под заголовками */
+  /* Убиваем любые полоски/подчёркивания темы у заголовков и hr */
   .tsm-pitch h2,
   .tsm-pitch h2::before,
   .tsm-pitch h2::after,
+  .tsm-pitch hr,
   .tsm-group-title,
   .tsm-group-title::before,
   .tsm-group-title::after {
-    border: none !important;
-    border-bottom: none !important;
+    border: 0 !important;
+    border-bottom: 0 !important;
+    border-top: 0 !important;
     background: none !important;
     box-shadow: none !important;
     content: none !important;
   }
+  .tsm-pitch h2 { padding-bottom: 0 !important; }
 
   .tsm-nav {
     max-width: 1200px;
@@ -51,30 +54,15 @@ permalink: /team/
 
   .tsm-pitch {
     position: relative;
-    max-width: 1200px;
+    width: 100%;
     margin: 0 auto;
     padding: 20px 16px 60px;
+    box-sizing: border-box;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: #f4f5f6;
-    border-radius: 12px;
-  }
-
-  /* Фон поля: один SVG, без растяжения */
-  .tsm-pitch::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 1500' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23c9dcc9' stroke-width='3' opacity='0.7'%3E%3Crect x='280' y='40' width='540' height='280' rx='12'/%3E%3Crect x='380' y='40' width='340' height='120' rx='8'/%3E%3Cpath d='M 360 320 A 190 190 0 0 0 740 320'/%3E%3Ccircle cx='550' cy='880' r='260'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 12px;
   }
 
   .tsm-group {
@@ -100,12 +88,65 @@ permalink: /team/
     z-index: 2;
   }
 
-  /* Сетка: 4 в ряд на планшете, 8 на широком, 3 на мобильном */
+  /* ===== Разметка поля — отдельные SVG на своих группах ===== */
+
+  /* Вратари: штрафная + вратарская + дуга */
+  .tsm-group--gk {
+    padding-bottom: 90px;
+  }
+
+  .tsm-group--gk::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 320' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='50' y='0' width='400' height='260' rx='8'/%3E%3Crect x='140' y='0' width='220' height='100' rx='6'/%3E%3Cpath d='M 120 260 A 130 130 0 0 0 380 260'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
+  }
+
+  /* Полузащитники: центральный круг */
+  .tsm-group--mid {
+    padding: 20px 0 20px;
+  }
+
+  .tsm-group--mid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 320px;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320' preserveAspectRatio='xMidYMid meet'%3E%3Ccircle cx='160' cy='160' r='150' fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* Тренер: никакой разметки */
+  .tsm-coach::before,
+  .tsm-coach::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* ===== Сетка карточек: flex + центр, фиксированная ширина ===== */
   .tsm-row {
-    display: grid;
-    grid-template-columns: repeat(4, 104px);
-    gap: 12px 10px;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    align-items: flex-start;
+    gap: 12px 10px;
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
@@ -115,6 +156,7 @@ permalink: /team/
 
   .tsm-card {
     display: block;
+    flex: 0 0 104px;
     width: 104px;
     text-decoration: none !important;
     color: inherit;
@@ -209,16 +251,13 @@ permalink: /team/
     margin-top: auto;
   }
 
-  @media (min-width: 900px) {
-    .tsm-row { grid-template-columns: repeat(8, 104px); }
-  }
-
   @media (max-width: 600px) {
-    .tsm-row { grid-template-columns: repeat(3, 92px); gap: 10px 6px; }
-    .tsm-card, .tsm-shield { width: 92px; }
+    .tsm-card { flex: 0 0 92px; width: 92px; }
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
+    .tsm-group--gk::before { max-width: 340px; }
+    .tsm-group--mid::before { width: 220px; height: 220px; }
   }
 </style>
 
@@ -238,7 +277,10 @@ permalink: /team/
       {% if p.position_group == group %}{% assign has_players = true %}{% endif %}
     {% endfor %}
     {% if has_players %}
-    <div class="tsm-group">
+    <div class="tsm-group
+      {% if group == 'Вратари' %}tsm-group--gk{% endif %}
+      {% if group == 'Полузащитники' %}tsm-group--mid{% endif %}
+    ">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in site.data.players %}
