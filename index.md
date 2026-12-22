@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "История ФК Орёл"
+title: "ФК «Орёл» by ОНТВФ"
 permalink: /
 ---
 
@@ -94,6 +94,20 @@ permalink: /
     box-shadow: 0 6px 18px rgba(27,94,32,0.12);
   }
 
+  /* Акцентная карточка «Сезоны» */
+  .hm-card--accent {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    border-color: #1b5e20;
+    color: #fff;
+  }
+
+  .hm-card--accent .hm-card-title { color: #fff; }
+  .hm-card--accent .hm-card-desc { color: rgba(255,255,255,0.85); }
+
+  .hm-card--accent:hover {
+    box-shadow: 0 8px 24px rgba(27,94,32,0.35);
+  }
+
   .hm-card-title {
     font-weight: 700;
     font-size: 1.05em;
@@ -162,16 +176,16 @@ permalink: /
 </style>
 
 <div class="hm-hero">
-  <h1>История ФК «Орёл»</h1>
-  <p>Полный архив: сезоны, результаты, таблицы, соперники и рекорды команды от основания до наших дней.</p>
+  <h1>ФК «Орёл» by ОНТВФ</h1>
+  <p>История, состав и статистика: сезоны, результаты, соперники и рекорды команды.</p>
 </div>
 
 <div class="hm-wrap">
 
   <div class="hm-section">
-    <h2 class="hm-section-title">Разделы архива</h2>
+    <h2 class="hm-section-title">Разделы</h2>
     <div class="hm-cards">
-      <a class="hm-card" href="/seasons/">
+      <a class="hm-card hm-card--accent" href="/seasons/">
         <div class="hm-card-title">Сезоны</div>
         <div class="hm-card-desc">Таблицы, результаты и итоги по каждому году</div>
       </a>
@@ -213,12 +227,20 @@ permalink: /
   </div>
 
   <div class="hm-section">
-    <h2 class="hm-section-title">Быстрые переходы</h2>
-    <div class="hm-links">
-      <a href="/seasons/">Сезоны</a>
-      <a href="/opponents/">Соперники</a>
-      <a href="/records/">Рекорды</a>
-      <a href="/team/">Состав</a>
+    <h2 class="hm-section-title">Команды и партнёры</h2>
+    <div class="hm-cards">
+      <a class="hm-card" href="/orel-m/">
+        <div class="hm-card-title">«Орёл-М»</div>
+        <div class="hm-card-desc">Молодёжная команда: сезоны и результаты</div>
+      </a>
+      <a class="hm-card" href="/ogu/">
+        <div class="hm-card-title">ОГУ</div>
+        <div class="hm-card-desc">Студенческая команда: история и результаты</div>
+      </a>
+      <a class="hm-card" href="/academy/">
+        <div class="hm-card-title">Академия им. Сёмина</div>
+        <div class="hm-card-desc">ЮФЛ Центр и воспитанники академии</div>
+      </a>
     </div>
   </div>
 
