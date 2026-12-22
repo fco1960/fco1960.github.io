@@ -12,7 +12,7 @@
       color: #fff; padding: 50px 8vw; font-family: 'Russo One', Impact, sans-serif;
     }
     .m-hero .m-date { font-family: system-ui, sans-serif; font-size: 0.9em; opacity: 0.85; margin-bottom: 10px; }
-    .m-hero .m-score { font-size: 2.4em; display: flex; align-items: center; gap: 16px; }
+    .m-hero .m-score { font-size: 2.4em; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .m-hero .m-score span.sep { opacity: 0.6; }
     .m-hero .m-meta { margin-top: 14px; font-family: system-ui, sans-serif; font-size: 0.9em; opacity: 0.9; }
     .m-wrap { max-width: 900px; margin: 0 auto; padding: 30px 16px 60px; }
@@ -35,7 +35,7 @@
   <div class="m-hero">
     <div class="m-date">{{ page.date | date: "%d.%m.%Y" }}{% if page.tournament %} · {{ page.tournament }}{% endif %}</div>
     <div class="m-score">
-      <span>{{ page.home | default: true | if: page.home, "Дома", "В гостях" }}</span>
+      <span>{% if page.home %}Дома{% else %}В гостях{% endif %}</span>
       <span class="sep">·</span>
       <span>{{ page.goals_for }} : {{ page.goals_against }}</span>
       <span class="sep">·</span>
