@@ -43,11 +43,11 @@ permalink: /team/
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  /* Центральный круг — снизу, под нападающими */
+  /* ===== Центральный круг снизу (полукруг вверх) ===== */
   .tsm-field-bottom {
     position: relative;
-    height: 60px;
-    margin: 20px auto 0;
+    height: 40px;
+    margin: 30px auto 0;
     max-width: 720px;
     border: 3px solid rgba(143,168,143,0.55);
     border-bottom: none;
@@ -58,13 +58,15 @@ permalink: /team/
     content: "";
     position: absolute;
     left: 50%;
-    top: -90px;
+    top: -80px;
     transform: translateX(-50%);
-    width: 180px;
-    height: 90px;
+    width: 160px;
+    height: 80px;
     border: 3px solid rgba(143,168,143,0.55);
     border-bottom: none;
-    border-radius: 180px 180px 0 0;
+    border-radius: 160px 160px 0 0 / 80px 80px 0 0;
+    background: transparent;
+    pointer-events: none;
   }
 
   .tsm-group {
@@ -76,11 +78,29 @@ permalink: /team/
     align-items: center;
   }
 
-  /* Вратарская — рамка вокруг группы вратарей с дугой снизу */
+  /* ===== Штрафная + вратарская + дуга ===== */
   .tsm-group--gk {
+    position: relative;
     padding: 26px 18px 34px;
     border: 3px solid rgba(143,168,143,0.55);
-    border-radius: 10px 10px 90px 90px / 10px 10px 70px 70px;
+    border-radius: 6px; /* прямоугольник, чуть скруглённые углы */
+    margin-bottom: 60px;
+  }
+
+  /* дуга перед штрафной (снаружи, вниз) */
+  .tsm-group--gk::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -28px;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 28px;
+    border: 3px solid rgba(143,168,143,0.55);
+    border-top: none;
+    border-radius: 0 0 160px 160px / 0 0 60px 60px;
+    background: transparent;
+    pointer-events: none;
   }
 
   .tsm-group-title {
@@ -92,6 +112,7 @@ permalink: /team/
     color: #333;
     margin: 0 0 20px;
     position: relative;
+    z-index: 1;
   }
 
   .tsm-group-title::after {
@@ -112,6 +133,8 @@ permalink: /team/
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
   }
 
   .tsm-card {
