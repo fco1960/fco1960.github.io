@@ -155,6 +155,39 @@ stats_by_tournament:
     margin-top: 4px;
   }
 
+  .fco-averages {
+    max-width: 900px;
+    margin: 0 auto 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .fco-avg-item {
+    background: #fafcfa;
+    border: 1px solid #d8e8d8;
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .fco-avg-value {
+    display: block;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #1b5e20;
+    line-height: 1.1;
+  }
+
+  .fco-avg-label {
+    display: block;
+    font-size: 0.72em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-top: 4px;
+  }
+
   .fco-tournaments {
     max-width: 900px;
     margin: 0 auto 28px;
@@ -319,6 +352,25 @@ stats_by_tournament:
   </div>
 </div>
 
+<div class="fco-averages" id="fco-averages">
+  <div class="fco-avg-item">
+    <span class="fco-avg-value" id="avg-goals">—</span>
+    <span class="fco-avg-label">голов / матч</span>
+  </div>
+  <div class="fco-avg-item">
+    <span class="fco-avg-value" id="avg-assists">—</span>
+    <span class="fco-avg-label">ассистов / матч</span>
+  </div>
+  <div class="fco-avg-item">
+    <span class="fco-avg-value" id="avg-gp">—</span>
+    <span class="fco-avg-label">Г+П / матч</span>
+  </div>
+  <div class="fco-avg-item">
+    <span class="fco-avg-value" id="avg-yellows">—</span>
+    <span class="fco-avg-label">жёлтых / матч</span>
+  </div>
+</div>
+
 {% if page.stats_by_tournament %}
 <div class="fco-tournaments">
   <div class="fco-tournaments-header">
@@ -395,5 +447,53 @@ stats_by_tournament:
       var forms = el.getAttribute('data-forms').split('|');
       el.textContent = plural(n, forms);
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var PLAYER_ID = "fateev";
+    fetch('/data/matches.json')
+      .then(function (r) { return r.json(); })
+      .then(function (matches) {
+        if (!Array.isArray(matches)) return;
+        var played = 0, goals = 0, assists = 0, yellows = 0;
+
+        matches.forEach(function (m) {
+          if (m.status === 'canceled' || m.status === 'technical') return;
+          var participated = false;
+
+          if (Array.isArray(m.lineup)) {
+            participated = m.lineup.indexOf(PLAYER_ID) !== -1;
+          }
+          if (!participated && Array.isArray(m.subs)) {
+            participated = m.subs.some(function (s) {
+              return s.player === PLAYER_ID;
+            });
+          }
+          if (!participated) return;
+
+          played++;
+
+          if (Array.isArray(m.events)) {
+            m.events.forEach(function (e) {
+              if (e.player === PLAYER_ID) {
+                if (e.type === 'goal' && e.team !== 'opponent') goals++;
+                if (e.type === 'yellow') yellows++;
+              }
+              if (e.type === 'goal' && e.assist === PLAYER_ID) assists++;
+            });
+          }
+        });
+
+        function avg(n) {
+          return played > 0 ? (n / played).toFixed(2) : '—';
+        }
+        document.getElementById('avg-goals').textContent = avg(goals);
+        document.getElementById('avg-assists').textContent = avg(assists);
+        document.getElementById('avg-gp').textContent = avg(goals + assists);
+        document.getElementById('avg-yellows').textContent = avg(yellows);
+      })
+      .catch(function () {});
   })();
 </script>
