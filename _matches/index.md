@@ -27,10 +27,7 @@ permalink: /matches/
     margin-bottom: 28px;
   }
 
-  .ml-list {
-    display: grid;
-    gap: 10px;
-  }
+  .ml-list { display: grid; gap: 10px; }
 
   .ml-item {
     display: flex;
@@ -59,17 +56,9 @@ permalink: /matches/
     font-variant-numeric: tabular-nums;
   }
 
-  .ml-opponent {
-    flex: 1;
-    font-weight: 600;
-    color: #1b5e20;
-  }
+  .ml-opponent { flex: 1; font-weight: 600; color: #1b5e20; }
 
-  .ml-tournament {
-    font-size: 0.8em;
-    color: #666;
-    margin-top: 2px;
-  }
+  .ml-tournament { font-size: 0.8em; color: #666; margin-top: 2px; }
 
   .ml-score {
     font-family: 'Russo One', Impact, sans-serif;
@@ -78,11 +67,20 @@ permalink: /matches/
     flex-shrink: 0;
   }
 
-  .ml-empty {
-    text-align: center;
-    color: #777;
-    padding: 40px 0;
+  .ml-protocol {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #e8f5e9;
+    color: #1b5e20;
+    text-decoration: none;
+    font-size: 0.85em;
+    margin-left: 8px;
+    flex-shrink: 0;
   }
+  .ml-protocol:hover { background: #1b5e20; color: #fff; }
+
+  .ml-empty { text-align: center; color: #777; padding: 40px 0; }
 </style>
 
 <div class="ml-wrap">
@@ -96,9 +94,12 @@ permalink: /matches/
       <div class="ml-date">{{ m.date | date: "%d.%m.%Y" }}</div>
       <div class="ml-opponent">
         {{ m.opponent_id }}
-        {% if m.tournament %}<div class="ml-tournament">{{ m.tournament }}</div>{% endif %}
+        {% if m.tournament %}<div class="ml-tournament">{{ m.tournament }}{% if m.stage %} · {{ m.stage }}{% endif %}</div>{% endif %}
       </div>
       <div class="ml-score">{{ m.goals_for }} : {{ m.goals_against }}</div>
+      {% if m.protocol_url %}
+      <a class="ml-protocol" href="{{ m.protocol_url }}" target="_blank" rel="noopener" title="Официальный протокол">↗</a>
+      {% endif %}
     </a>
     {% endfor %}
   </div>
