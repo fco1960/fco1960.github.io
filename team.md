@@ -47,18 +47,30 @@ permalink: /team/
     text-align: center;
   }
 
+  /* Убиваем любые полоски/подчёркивания темы у заголовков */
+  .tsm-pitch h2,
+  .tsm-pitch h2::before,
+  .tsm-pitch h2::after,
+  .tsm-group-title,
+  .tsm-group-title::before,
+  .tsm-group-title::after {
+    border: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    content: none !important;
+  }
+
   .tsm-group {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 44px;
+    margin-bottom: 48px;
     width: 100%;
     text-align: center;
   }
 
-  /* Заголовки групп — без подчёркивания */
   .tsm-group-title {
     text-align: center;
     font-family: 'Russo One', 'Anton', Impact, sans-serif;
@@ -71,30 +83,29 @@ permalink: /team/
     z-index: 2;
   }
 
-  /* Вратарская: штрафная вокруг блока вратарей */
+  /* ===== Разметка: отдельные SVG-слои ===== */
   .tsm-group--gk {
     position: relative;
-    padding: 22px 18px 30px;
-    border: 3px solid rgba(153,169,153,0.55);
-    border-radius: 8px;
-    max-width: 520px;
+    padding: 18px 0 34px;
   }
 
-  .tsm-group--gk::after {
+  .tsm-group--gk::before {
     content: "";
     position: absolute;
     left: 50%;
-    bottom: -24px;
+    top: 0;
     transform: translateX(-50%);
-    width: 140px;
-    height: 24px;
-    border: 3px solid rgba(153,169,153,0.55);
-    border-top: none;
-    border-radius: 0 0 140px 140px / 0 0 50px 50px;
+    width: 100%;
+    max-width: 520px;
+    height: 240px;
     pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240' preserveAspectRatio='xMidYMid meet'%3E%3Cg fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'%3E%3Crect x='60' y='0' width='400' height='220' rx='8'/%3E%3Crect x='140' y='0' width='240' height='110' rx='6'/%3E%3Cpath d='M 120 220 A 140 140 0 0 0 400 220'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center top;
   }
 
-  /* Полузащитники: центральный круг вокруг блока */
   .tsm-group--mid {
     position: relative;
   }
@@ -105,15 +116,16 @@ permalink: /team/
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 300px;
-    height: 300px;
-    border: 3px solid rgba(153,169,153,0.55);
-    border-radius: 50%;
+    width: 340px;
+    height: 340px;
     pointer-events: none;
     z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 340' preserveAspectRatio='xMidYMid meet'%3E%3Ccircle cx='170' cy='170' r='160' fill='none' stroke='%2399a999' stroke-width='3' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
   }
 
-  /* Тренер — без разметки */
   .tsm-coach::before,
   .tsm-coach::after {
     display: none !important;
@@ -239,7 +251,6 @@ permalink: /team/
     margin-top: auto;
   }
 
-  /* Адаптив: на широком больше в ряд */
   @media (min-width: 900px) {
     .tsm-card { flex: 0 0 96px; width: 96px; }
     .tsm-shield { height: 128px; }
@@ -250,8 +261,8 @@ permalink: /team/
     .tsm-shield { height: 120px; }
     .tsm-number { font-size: 1.25em; left: 6px; bottom: 10px; }
     .tsm-group-title { font-size: 1.05em; }
-    .tsm-group--gk { padding: 14px 10px 20px; }
-    .tsm-group--mid::before { width: 220px; height: 220px; }
+    .tsm-group--gk::before { max-width: 360px; height: 200px; }
+    .tsm-group--mid::before { width: 240px; height: 240px; }
   }
 </style>
 
