@@ -1,4 +1,7 @@
 title: ФК «Орёл» by ОНТВФ
+description: "История, состав и статистика футбольного клуба «Орёл»"
+locale: ru-RU
+
 remote_theme: mmistakes/minimal-mistakes
 logo: /FC_Orel_Logo.svg
 
@@ -6,7 +9,20 @@ plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
 
-default:
-  layout: single  # Если забудешь указать layout в файле, тема сама поставит single
-  excerpt_separator: <!--more--> # Разделитель для анонсов
-  
+collections:
+  matches:
+    output: true
+    permalink: /matches/:year/:month/:day/:slug/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: single
+      excerpt_separator: <!--more-->
+  - scope:
+      path: ""
+      type: matches
+    values:
+      layout: match
+      sidebar: false
