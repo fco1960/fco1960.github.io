@@ -220,6 +220,10 @@ permalink: /
         <div class="hm-card-title">Состав</div>
         <div class="hm-card-desc">Текущие игроки команды и их карточки</div>
       </a>
+      <a class="hm-card" href="/history/">
+        <div class="hm-card-title">История и статистика</div>
+        <div class="hm-card-desc">Эпохи, очки по системам лет, рекордные серии и сводные цифры</div>
+      </a>
     </div>
   </div>
 
