@@ -11,5 +11,5 @@ birthdate: 1994-08-05
 weight: 83
 height: 184
 academy: false
-joined: "с 21 августа 2025 года"
+joined: 2025-08-21
 ---
