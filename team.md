@@ -12,7 +12,7 @@ permalink: /team/
 
   .tsm-nav {
     max-width: 1200px;
-    margin: 0 auto 10px;
+    margin: 0 auto 14px;
     padding: 0 16px;
     display: flex;
     flex-wrap: wrap;
@@ -33,40 +33,36 @@ permalink: /team/
     transition: background 0.2s, color 0.2s;
   }
 
-  .tsm-nav a:hover {
-    background: #1b5e20;
-    color: #fff;
-  }
+  .tsm-nav a:hover { background: #1b5e20; color: #fff; }
 
-  /* ===== Поле на фоне ===== */
   .tsm-pitch {
     position: relative;
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px 16px 60px;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background:
-      /* штрафная площадь сверху */
-      linear-gradient(#ffffff00, #ffffff00) padding-box,
-      /* линии поля (упрощённо, через SVG-фон) */ none;
-    background-color: transparent;
   }
 
+  /* Полупрозрачная разметка: вратарская вверху, половина центрального круга внизу */
   .tsm-pitch::before {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background-image:
-      radial-gradient(circle at 50% 50%, #e8f5e9 0%, transparent 60%),
-      linear-gradient(#e3efe3 1px, transparent 1px),
-      linear-gradient(90deg, #e3efe3 1px, transparent 1px);
-    background-size: 100% 100%, 40px 40px, 40px 40px;
-    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23b8ccb8' stroke-width='2' opacity='0.55'%3E%3Crect x='350' y='0' width='500' height='240'/%3E%3Crect x='430' y='0' width='340' height='120'/%3E%3Cpath d='M500 240 A100 100 0 0 0 700 240'/%3E%3Ccircle cx='600' cy='1400' r='180'/%3E%3Cline x1='0' y1='1400' x2='1200' y2='1400'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     z-index: 0;
   }
 
-  .tsm-group { position: relative; z-index: 1; margin-bottom: 48px; }
+  .tsm-group {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
   .tsm-group-title {
     text-align: center;
@@ -91,15 +87,17 @@ permalink: /team/
 
   .tsm-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
     gap: 14px 10px;
     justify-items: center;
+    width: 100%;
+    max-width: 1100px;
   }
 
   .tsm-card {
     display: block;
     width: 100%;
-    max-width: 140px;
+    max-width: 120px;
     text-decoration: none !important;
     color: inherit;
     transition: transform 0.2s ease;
@@ -118,7 +116,7 @@ permalink: /team/
   .tsm-shield {
     position: relative;
     width: 100%;
-    height: 175px;
+    height: 155px;
     background: #fff;
     border: 1px solid #e2e2e2;
     border-radius: 12px 12px 50% 50% / 12px 12px 35% 35%;
@@ -156,7 +154,7 @@ permalink: /team/
   .tsm-number {
     position: absolute;
     left: 10px;
-    bottom: 18px;
+    bottom: 16px;
     z-index: 2;
     font-family: 'Russo One', Impact, sans-serif;
     font-size: 1.6em;
@@ -181,34 +179,17 @@ permalink: /team/
     position: relative;
     z-index: 1;
     width: 100%;
-    height: 82px;
+    height: 72px;
     object-fit: cover;
     object-position: top center;
     margin-top: auto;
   }
 
-  .tsm-photo-placeholder {
-    position: relative;
-    z-index: 1;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #e8f5e9;
-    border: 2px solid #c8e6c9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Russo One', sans-serif;
-    font-size: 0.95em;
-    color: #1b5e20;
-    margin: auto auto 14px;
-  }
-
   @media (max-width: 600px) {
     .tsm-grid { grid-template-columns: repeat(3, 1fr); gap: 12px 8px; }
     .tsm-card { max-width: none; }
-    .tsm-shield { height: 160px; }
-    .tsm-number { font-size: 1.4em; left: 8px; bottom: 14px; }
+    .tsm-shield { height: 145px; }
+    .tsm-number { font-size: 1.4em; left: 8px; bottom: 12px; }
     .tsm-group-title { font-size: 1.15em; }
   }
 </style>
@@ -238,10 +219,7 @@ permalink: /team/
             <div class="tsm-shield">
               <div class="tsm-name">{{ p.name }}</div>
               {% if p.photo %}
-                <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="tsm-photo-placeholder" style="display:none;">{{ p.number }}</div>
-              {% else %}
-                <div class="tsm-photo-placeholder">{{ p.number }}</div>
+                <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
               {% endif %}
               <div class="tsm-number">{{ p.number }}</div>
             </div>
@@ -262,7 +240,6 @@ permalink: /team/
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
           <div class="tsm-name">{{ p.name }}</div>
-          <div class="tsm-photo-placeholder">{{ p.number }}</div>
           <div class="tsm-number">{{ p.number }}</div>
         </div>
       </a>
