@@ -11,7 +11,6 @@ sidebar: false
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
 
-  /* Убиваем полоски темы под заголовками */
   .tsm-pitch h2,
   .tsm-pitch h2::before,
   .tsm-pitch h2::after,
@@ -92,7 +91,7 @@ sidebar: false
     z-index: 2;
   }
 
-  /* ===== Сетка: flex + ограничение ширины, чтобы влезало ровно N ===== */
+  /* Сетка: flex + ограничение ширины с учётом padding (32px) */
   .tsm-row {
     display: flex;
     flex-wrap: wrap;
@@ -100,8 +99,8 @@ sidebar: false
     align-items: flex-start;
     gap: 12px 10px;
     width: 100%;
-    /* по умолчанию — 4 в ряд */
-    max-width: 446px; /* 4*104 + 3*10 */
+    /* планшет: 4 в ряд (4*104 + 3*10 + 32) */
+    max-width: 478px;
     margin: 0 auto;
     padding: 0 16px;
     box-sizing: border-box;
@@ -109,14 +108,14 @@ sidebar: false
     z-index: 1;
   }
 
-  /* Комп: 8 в ряд */
+  /* комп: 8 в ряд (8*104 + 7*10 + 32) */
   @media (min-width: 1024px) {
-    .tsm-row { max-width: 902px; } /* 8*104 + 7*10 */
+    .tsm-row { max-width: 934px; }
   }
 
-  /* Мобильный: 2 в ряд */
+  /* мобильный: 2 в ряд (2*92 + 6 + 32) */
   @media (max-width: 600px) {
-    .tsm-row { max-width: 194px; gap: 10px 6px; } /* 2*92 + 6 */
+    .tsm-row { max-width: 222px; gap: 10px 6px; }
   }
 
   .tsm-card {
