@@ -15,7 +15,7 @@
   joined: "2026-03-10"
   photo: "/assets/images/averkiev.png"
 
-- id: kotov_nikita
+- id: kotov2002
   name: "Никита Котов"
   first_name: "Никита"
   last_name: "Котов"
@@ -23,13 +23,13 @@
   position_group: "Вратари"
   number: 33
   number_int: 33
-  url: "/players/kotov_nikita/"
+  url: "/players/kotov2002/"
   birthdate: "2002-05-11"
   height: "187"
   weight: "75"
   academy: false
   joined: "2026-03-24"
-  photo: "/assets/images/kotov_nikita.png"
+  photo: "/assets/images/kotov2002.png"
 
 - id: zemskov
   name: "Павел Земсков"
