@@ -1,4 +1,0 @@
----
-permalink: /data/matches.json
----
-{{ site.matches | jsonify }}
