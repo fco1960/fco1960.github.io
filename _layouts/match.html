@@ -9,48 +9,65 @@
     body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f7faf7; color: #222; }
     .m-hero { background: linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%); color: #fff; padding: 50px 8vw; font-family: 'Russo One', Impact, sans-serif; }
     .m-hero .m-date { font-family: system-ui, sans-serif; font-size: 0.9em; opacity: 0.85; margin-bottom: 10px; }
-    .m-hero .m-score { font-size: 2.4em; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .m-hero .m-score { font-size: 2.2em; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .m-hero .m-score span.sep { opacity: 0.6; }
     .m-hero .m-meta { margin-top: 14px; font-family: system-ui, sans-serif; font-size: 0.9em; opacity: 0.9; }
     .m-wrap { max-width: 900px; margin: 0 auto; padding: 30px 16px 60px; }
     .m-section-title { font-family: 'Russo One', Impact, sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 1.1em; color: #333; margin: 30px 0 14px; }
-    .m-events { list-style: none; margin: 0; padding: 0; border: 1px solid #d8e8d8; border-radius: 10px; overflow: hidden; background: #fff; }
-    .m-event { display: flex; gap: 14px; padding: 10px 14px; border-top: 1px solid #e3efe3; font-size: 0.92em; }
-    .m-event:first-child { border-top: none; }
-    .m-event .min { width: 46px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
-    .m-event.goal { background: #f1f8f1; }
-    .m-event.yellow { border-left: 4px solid #f2c94c; }
-    .m-event.red { border-left: 4px solid #d32f2f; }
-    .m-event.sub { border-left: 4px solid #2d9cdb; }
-    .m-event.penalty { background: #fff8e1; }
-    .m-event.team-opponent { background: #f7f7f7; }
-    .m-event.team-orel { background: #f1f8f1; }
-    .m-event .team-tag { font-size: 0.78em; color: #777; margin-left: 6px; }
-    .m-notes { margin-top: 24px; font-size: 0.92em; color: #444; background: #fff; border: 1px solid #d8e8d8; border-radius: 10px; padding: 16px; }
-    .m-back { display: inline-block; margin-bottom: 16px; color: #1b5e20; text-decoration: none; font-weight: 600; }
-    .m-back:hover { text-decoration: underline; }
-    .m-protocol { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 18px; background: #fff; color: #1b5e20; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.9em; border: 1px solid #c8e6c9; }
-    .m-protocol:hover { background: #1b5e20; color: #fff; }
-    .m-lineup { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
-    .m-line-tag { font-size: 0.72em; letter-spacing: 1px; text-transform: uppercase; color: #888; width: 44px; flex-shrink: 0; font-weight: 600; }
-    .m-player { padding: 6px 12px; border: 1px solid #d8e8d8; border-radius: 999px; background: #fff; font-size: 0.88em; color: #333; text-decoration: none; }
+    .m-lineup { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .m-line-tag { font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase; color: #888; font-weight: 600; }
+    .m-line-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .m-player { display: inline-flex; align-items: center; padding: 6px 14px; border: 1px solid #d8e8d8; border-radius: 999px; background: #fff; font-size: 0.9em; color: #333; text-decoration: none; }
     a.m-player:hover { border-color: #1b5e20; color: #1b5e20; }
-    .m-player b { color: #1b5e20; margin-right: 2px; }
+    .m-player b { color: #1b5e20; margin-right: 5px; }
+    .m-cap { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; margin-left: 7px; border-radius: 50%; background: #1b5e20; color: #fff; font-size: 0.68em; font-weight: 700; font-family: 'Russo One', Impact, sans-serif; }
     .m-subs { list-style: none; margin: 0; padding: 0; border: 1px solid #d8e8d8; border-radius: 10px; overflow: hidden; background: #fff; }
     .m-sub { display: flex; gap: 14px; padding: 10px 14px; border-top: 1px solid #e3efe3; font-size: 0.92em; }
     .m-sub:first-child { border-top: none; }
     .m-sub .min { width: 46px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
     .m-sub a { color: inherit; text-decoration: none; }
     .m-sub a:hover { color: #1b5e20; }
+    .m-evcols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .m-evcol { border: 1px solid #d8e8d8; border-radius: 10px; background: #fff; overflow: hidden; }
+    .m-evhead { font-family: 'Russo One', Impact, sans-serif; text-align: center; padding: 10px 8px; font-size: 0.88em; letter-spacing: 1px; text-transform: uppercase; background: #f4fbf4; color: #1b5e20; border-bottom: 1px solid #d8e8d8; }
+    .m-ev { display: flex; gap: 10px; padding: 9px 12px; border-top: 1px solid #e3efe3; font-size: 0.88em; }
+    .m-ev:first-child { border-top: none; }
+    .m-ev .min { width: 48px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .m-ev.goal { background: #f1f8f1; font-weight: 600; }
+    .m-ev.yellow { border-left: 3px solid #f2c94c; }
+    .m-ev.red { border-left: 3px solid #d32f2f; }
+    .m-ev.sub { border-left: 3px solid #2d9cdb; }
+    .m-ev.penalty { background: #fff8e1; }
+    .m-ev a { color: inherit; }
+    .m-ev-empty { padding: 16px 12px; color: #aaa; text-align: center; font-size: 0.85em; }
+    .m-notes { margin-top: 24px; font-size: 0.92em; color: #444; background: #fff; border: 1px solid #d8e8d8; border-radius: 10px; padding: 16px; }
+    .m-back { display: inline-block; margin-bottom: 16px; color: #1b5e20; text-decoration: none; font-weight: 600; }
+    .m-back:hover { text-decoration: underline; }
     .m-rating { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .m-rating-badge { background: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 999px; padding: 6px 14px; font-size: 0.85em; font-weight: 600; color: #1b5e20; }
     .m-best-player { background: #fff8e1; border: 1px solid #f0e0a0; border-radius: 999px; padding: 6px 14px; font-size: 0.85em; font-weight: 600; color: #8a6d00; }
     .m-best-player a { color: inherit; text-decoration: none; }
-    .m-telegram { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 8px 16px; background: #e8f5e9; color: #1b5e20; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.85em; border: 1px solid #c8e6c9; }
+    .m-protocol { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 18px; background: #fff; color: #1b5e20; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.9em; border: 1px solid #c8e6c9; }
+    .m-protocol:hover { background: #1b5e20; color: #fff; }
+    .m-telegram { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 18px; background: #e8f5e9; color: #1b5e20; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.9em; border: 1px solid #c8e6c9; }
     .m-telegram:hover { background: #1b5e20; color: #fff; }
+    @media (max-width: 600px) {
+      .m-hero { padding: 40px 6vw; }
+      .m-hero .m-score { font-size: 1.6em; gap: 10px; }
+      .m-ev { font-size: 0.8em; padding: 8px 9px; }
+      .m-ev .min { width: 42px; }
+    }
   </style>
 </head>
 <body>
+
+  {% if page.home %}
+    {% assign home_n = "Орёл" %}
+    {% assign away_n = page.opponent_name | default: page.opponent_id %}
+  {% else %}
+    {% assign home_n = page.opponent_name | default: page.opponent_id %}
+    {% assign away_n = "Орёл" %}
+  {% endif %}
 
   <div class="m-hero">
     <div class="m-date">
@@ -59,17 +76,14 @@
       {% if page.stage %} · {{ page.stage }}{% endif %}
     </div>
     <div class="m-score">
-      <span>{% if page.home %}Дома{% else %}В гостях{% endif %}</span>
+      <span>{{ home_n }}</span>
       <span class="sep">·</span>
       <span>{{ page.goals_for }} : {{ page.goals_against }}</span>
       <span class="sep">·</span>
-      <span>{{ page.opponent_id }}</span>
+      <span>{{ away_n }}</span>
     </div>
-    {% if page.attendance or page.notes %}
-    <div class="m-meta">
-      {% if page.attendance %}Зрителей: {{ page.attendance }}{% endif %}
-      {% if page.notes %} · {{ page.notes }}{% endif %}
-    </div>
+    {% if page.attendance %}
+    <div class="m-meta">Зрителей: {{ page.attendance }}</div>
     {% endif %}
   </div>
 
@@ -95,33 +109,37 @@
     {% if page.start %}
       {% for grp in page.start %}
       <div class="m-lineup">
-        <span class="m-line-tag">{{ grp[0] }}</span>
-        {% for pid in grp[1] %}
-          {% assign chip = false %}{% assign chip_url = false %}{% assign chip_num = false %}
-          {% for pl in site.data.players %}
-            {% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}
+        {% if grp[0] %}<span class="m-line-tag">{{ grp[0] }}</span>{% endif %}
+        <div class="m-line-row">
+          {% for pid in grp[1] %}
+            {% assign chip = false %}{% assign chip_url = false %}{% assign chip_num = false %}
+            {% for pl in site.data.players %}
+              {% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}
+            {% endfor %}
+            {% if chip %}
+              <a class="m-player" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}{% if pid == page.captain %}<span class="m-cap">К</span>{% endif %}</a>
+            {% else %}
+              <span class="m-player">{{ pid }}{% if pid == page.captain %}<span class="m-cap">К</span>{% endif %}</span>
+            {% endif %}
           {% endfor %}
-          {% if chip %}
-            <a class="m-player" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}</a>
-          {% else %}
-            <span class="m-player">{{ pid }}</span>
-          {% endif %}
-        {% endfor %}
+        </div>
       </div>
       {% endfor %}
     {% else %}
       <div class="m-lineup">
-        {% for pid in page.lineup %}
-          {% assign chip = false %}{% assign chip_url = false %}{% assign chip_num = false %}
-          {% for pl in site.data.players %}
-            {% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}
+        <div class="m-line-row">
+          {% for pid in page.lineup %}
+            {% assign chip = false %}{% assign chip_url = false %}{% assign chip_num = false %}
+            {% for pl in site.data.players %}
+              {% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}
+            {% endfor %}
+            {% if chip %}
+              <a class="m-player" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}{% if pid == page.captain %}<span class="m-cap">К</span>{% endif %}</a>
+            {% else %}
+              <span class="m-player">{{ pid }}{% if pid == page.captain %}<span class="m-cap">К</span>{% endif %}</span>
+            {% endif %}
           {% endfor %}
-          {% if chip %}
-            <a class="m-player" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}</a>
-          {% else %}
-            <span class="m-player">{{ pid }}</span>
-          {% endif %}
-        {% endfor %}
+        </div>
       </div>
     {% endif %}
 
@@ -145,37 +163,44 @@
 
     {% if page.events %}
     <h2 class="m-section-title">События</h2>
-    <ul class="m-events">
-      {% for e in page.events %}
-        {% assign en = e.player %}{% assign en_url = false %}
-        {% assign an = e.assist %}
-        {% if e.team != 'opponent' %}
-          {% for pl in site.data.players %}
-            {% if pl.id == e.player %}{% assign en = pl.name %}{% assign en_url = pl.url %}{% endif %}
-            {% if e.assist %}{% if pl.id == e.assist %}{% assign an = pl.name %}{% endif %}{% endif %}
-          {% endfor %}
+
+    {% assign ev_home = "" %}
+    {% assign ev_away = "" %}
+    {% for e in page.events %}
+      {% assign en = e.player %}{% assign en_url = false %}
+      {% assign an = e.assist %}
+      {% if e.team != 'opponent' %}
+        {% for pl in site.data.players %}
+          {% if pl.id == e.player %}{% assign en = pl.name %}{% assign en_url = pl.url %}{% endif %}
+          {% if e.assist %}{% if pl.id == e.assist %}{% assign an = pl.name %}{% endif %}{% endif %}
+        {% endfor %}
+      {% endif %}
+      {% capture item %}<div class="m-ev {{ e.type }}"><span class="min">{{ e.minute }}'</span><span>{% if e.type == 'goal' %}Гол: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.assist %} (ассист: {{ an }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}{% elsif e.type == 'yellow' %}Жёлтая: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% elsif e.type == 'red' %}Красная: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail == 'second_yellow' %} (вторая жёлтая){% elsif e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'substitution' %}Замена: {{ en }} → {{ e.player_in }}{% elsif e.type == 'penalty_won' %}Заработан пенальти: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% else %}{{ e.type }}: {{ en }}{% endif %}</span></div>{% endcapture %}
+      {% if e.team == 'orel' %}
+        {% if page.home %}
+          {% assign ev_home = ev_home | append: item %}
+        {% else %}
+          {% assign ev_away = ev_away | append: item %}
         {% endif %}
-        <li class="m-event {{ e.type }} {% if e.team == 'opponent' %}team-opponent{% else %}team-orel{% endif %}">
-          <span class="min">{{ e.minute }}'</span>
-          <span>
-            {% if e.type == 'goal' %}
-              Гол: {% if en_url %}<a style="color:inherit;" href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.assist %} (ассист: {{ an }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}
-            {% elsif e.type == 'yellow' %}
-              Жёлтая: {% if en_url %}<a style="color:inherit;" href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}
-            {% elsif e.type == 'red' %}
-              Красная: {{ en }}{% if e.detail %} ({{ e.detail }}){% endif %}
-            {% elsif e.type == 'substitution' %}
-              Замена: {{ en }} → {{ e.player_in }}
-            {% elsif e.type == 'penalty_won' %}
-              Заработан пенальти: {% if en_url %}<a style="color:inherit;" href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}
-            {% else %}
-              {{ e.type }}: {{ en }}
-            {% endif %}
-            {% if e.team == 'opponent' %}<span class="team-tag">(соперник)</span>{% endif %}
-          </span>
-        </li>
-      {% endfor %}
-    </ul>
+      {% else %}
+        {% if page.home %}
+          {% assign ev_away = ev_away | append: item %}
+        {% else %}
+          {% assign ev_home = ev_home | append: item %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="m-evcols">
+      <div class="m-evcol">
+        <div class="m-evhead">{{ home_n }}</div>
+        {{ ev_home | default: '<div class="m-ev-empty">Нет событий</div>' }}
+      </div>
+      <div class="m-evcol">
+        <div class="m-evhead">{{ away_n }}</div>
+        {{ ev_away | default: '<div class="m-ev-empty">Нет событий</div>' }}
+      </div>
+    </div>
     {% else %}
     <p>Протокол матча пока не заполнен — известен только результат.</p>
     {% endif %}
