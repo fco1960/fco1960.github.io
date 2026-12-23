@@ -1,7 +1,9 @@
 ---
+layout: null
+permalink: /data/matches.json
 ---
 [
-{% assign ms = site.matches | where_exp: "item", "item.opponent_id != nil" %}
+{% assign ms = site.matches | where_exp: "m", "m.opponent_id != nil" %}
 {% for m in ms %}{
   "date": "{{ m.date | date: "%Y-%m-%d" }}",
   "season": "{{ m.season }}",
