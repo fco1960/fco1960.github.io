@@ -1,0 +1,19 @@
+- title: "Главная"
+  url: /
+- title: "Состав"
+  url: /team/
+- title: "Матчи"
+  url: /matches/
+- title: "Сезоны"
+  url: /seasons/
+- title: "Соперники"
+  url: /opponents/
+- title: "История и статистика"
+  url: /stats/
+- title: "Рекорды"
+  url: /records/
+- title: "Реестр игроков"
+  url: /players/all/
+- title: "Академия"
+  url: /academy/
+  
