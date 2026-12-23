@@ -180,6 +180,25 @@ sidebar: false
     line-height: 1;
     color: #1b5e20;
     opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .tsm-cap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #f2c94c;
+    color: #6b4d00;
+    font-size: 0.62em;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    cursor: help;
   }
 
   .tsm-name {
@@ -285,7 +304,7 @@ sidebar: false
 
   {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
-    {% assign group_players = site.data.players | where: "position_group", group | sort: "number_int" %}
+    {% assign group_players = site.data.players | where: "position_group", group | sort: "number" %}
     {% if group_players.size > 0 %}
     <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
@@ -300,7 +319,7 @@ sidebar: false
               {% if p.photo %}
                 <img class="tsm-photo" src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.style.display='none';">
               {% endif %}
-              <div class="tsm-number">{{ p.number }}</div>
+              <div class="tsm-number">{{ p.number }}{% if p.captain %}<span class="tsm-cap" title="Капитан команды">К</span>{% endif %}</div>
 
               {% if p.status %}
                 {% assign st = site.data.statuses[p.status] %}
@@ -325,7 +344,7 @@ sidebar: false
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>
     <div class="tsm-row">
-      {% assign ungrouped_sorted = ungrouped | sort: "number_int" %}
+      {% assign ungrouped_sorted = ungrouped | sort: "number" %}
       {% for p in ungrouped_sorted %}
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
@@ -333,7 +352,7 @@ sidebar: false
             <span class="tsm-first">{{ p.first_name }}</span>
             <span class="tsm-last">{{ p.last_name }}</span>
           </div>
-          <div class="tsm-number">{{ p.number }}</div>
+          <div class="tsm-number">{{ p.number }}{% if p.captain %}<span class="tsm-cap" title="Капитан команды">К</span>{% endif %}</div>
           {% if p.status %}
             {% assign st = site.data.statuses[p.status] %}
             {% if st %}
