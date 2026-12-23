@@ -36,6 +36,7 @@ sidebar: false
   var OPP = {{ page.opponent_id | jsonify }};
   var ALL = [];
   function res(m) { if (m.gf === m.ga) return ['d', 'Н']; if (m.home ? m.gf > m.ga : m.gf < m.ga) return ['w', 'В']; return ['l', 'П']; }
+
   function ptsFor(m) {
     var y = +m.date.slice(0, 4);
     if (res(m)[1] === 'В') return y < 1995 ? 2 : 3;
