@@ -62,7 +62,10 @@ sidebar: false
   {% for p in site.data.players %}PLAYERS["{{ p.id }}"] = { name: "{{ p.name }}", url: "{{ p.url }}" };{% endfor %}
 
   var ALL = [];
-  function res(m) { if (m.gf === m.ga) return ['d', 'Н']; if (m.gf > m.ga) return ['w', 'В']; return ['l', 'П']; }
+  function res(m) {
+  if (m.gf === m.ga) return 'Н';
+  return m.gf > m.ga ? 'В' : 'П';
+}
 
   function ptsFor(m) {
     var y = +m.date.slice(0, 4);
