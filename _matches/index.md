@@ -104,7 +104,8 @@ permalink: /matches/
           {{ m.opponent_id }}
           {% if m.tournament %}<div class="ml-tournament">{{ m.tournament }}{% if m.stage %} · {{ m.stage }}{% endif %}</div>{% endif %}
         </div>
-        <div class="ml-score">{{ m.goals_for }} : {{ m.goals_against }}</div>
+        <div class="ml-score">{% if m.home %}{{ m.goals_for }} : {{ m.goals_against }}{% else %}{{ m.goals_against }} : {{ m.goals_for }}{% endif %}</div>
+
       </a>
       {% if m.protocol_url %}
       <a class="ml-protocol" href="{{ m.protocol_url }}" target="_blank" rel="noopener" title="Официальный протокол">↗</a>
