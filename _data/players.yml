@@ -307,13 +307,13 @@
   name: "Максим Фатеев"
   first_name: "Максим"
   last_name: "Фатеев"
-  position: "Нападающий"
+  position: "Центральный нападающий"
   position_group: "Нападающие"
   number: 17
   url: "/players/fateev/"
   birthdate: "2008-10-22"
-  height: ""
-  weight: ""
+  height: "182"
+  weight: "75"
   academy: true
   joined: "2026-01-15"
   photo: "/assets/images/fateev.jpg"
@@ -322,15 +322,15 @@
   name: "Игорь Бугаенко"
   first_name: "Игорь"
   last_name: "Бугаенко"
-  position: "Нападающий"
+  position: "Центральный нападающий"
   position_group: "Нападающие"
   number: 31
   url: "/players/bugaenko/"
-  birthdate: ""
-  height: ""
-  weight: ""
-  academy: true
-  joined: "2026-01-15"
+  birthdate: "1994-08-05"
+  height: "184"
+  weight: "83"
+  academy: false
+  joined: "2025-08-21"
   photo: "/assets/images/bugaenko.jpg"
 
 - id: arsentjev
@@ -341,11 +341,11 @@
   position_group: "Нападающие"
   number: 7
   url: "/players/arsentjev/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2002-02-25"
+  height: "170"
+  weight: "68"
   academy: false
-  joined: ""
+  joined: "2026-02-26"
   photo: ""
 
 - id: dryaev
@@ -356,11 +356,11 @@
   position_group: "Нападающие"
   number: 61
   url: "/players/dryaev/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2004-05-10"
+  height: "170"
+  weight: "70"
   academy: false
-  joined: ""
+  joined: "2026-09-07"
   photo: ""
 
 - id: borisov_georgiy
