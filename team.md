@@ -220,7 +220,7 @@ sidebar: false
   .tsm-first { font-weight: 400; display: block; }
   .tsm-last { font-weight: 700; display: block; }
 
-    .tsm-photo {
+  .tsm-photo {
     position: absolute;
     left: 0;
     right: 0;
@@ -232,7 +232,6 @@ sidebar: false
     z-index: 1;
   }
 
-  /* Статус-бейдж */
   .tsm-status-wrap {
     position: absolute;
     top: 4px;
@@ -306,7 +305,7 @@ sidebar: false
 
   {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
-    {% assign group_players = site.data.players | where: "position_group", group | sort: "number" %}
+    {% assign group_players = site.data.players | where: "position_group", group | sort: "number_int" %}
     {% if group_players.size > 0 %}
     <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
@@ -346,7 +345,7 @@ sidebar: false
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>
     <div class="tsm-row">
-      {% assign ungrouped_sorted = ungrouped | sort: "number" %}
+      {% assign ungrouped_sorted = ungrouped | sort: "number_int" %}
       {% for p in ungrouped_sorted %}
       <a class="tsm-card" href="{{ p.url | default: '#' }}">
         <div class="tsm-shield">
