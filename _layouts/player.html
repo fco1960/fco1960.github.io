@@ -14,13 +14,13 @@ layout: single
   .fco-hero { position: relative; width: 100vw; left: 50%; transform: translateX(-50%); box-sizing: border-box; margin-bottom: 40px; padding: 70px 8vw; min-height: 340px; display: flex; flex-direction: column; justify-content: center; color: #fff; font-family: 'Russo One', 'Anton', 'Impact', sans-serif; background: radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%), radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%), linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%); }
 
   .fco-top { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; }
-  .fco-left { display: flex; align-items: stretch; gap: 16px; flex: 1; min-width: 0; }
+  .fco-identity { display: flex; align-items: stretch; gap: 16px; flex: 1; min-width: 0; }
   .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; display: flex; align-items: center; }
   .fco-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; }
 
-  .fco-marks { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 6px; margin-left: 10px; flex-shrink: 0; }
+  .fco-marks { display: flex; flex-direction: column; justify-content: space-between; align-items: center; flex-shrink: 0; margin-left: 10px; }
   .fco-mf-wrap { position: relative; display: inline-block; }
   .fco-mf { font-size: 0.95em; letter-spacing: 1px; color: #9ff0c8; line-height: 1; cursor: default; outline: none; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
   .fco-mf:hover, .fco-mf:focus { color: #fff; }
@@ -68,7 +68,7 @@ layout: single
 
   .fco-mrow { display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-top: 1px solid #e3efe3; text-decoration: none; color: #333; font-size: 0.9em; }
   .fco-mrow:hover { background: #f4fbf4; }
-  .fco-mrow .d { width: 78px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .fco-mrow .d { width: 96px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
   .fco-mrow .o { flex: 1; font-weight: 600; color: #1b5e20; min-width: 0; }
   .fco-mrow .t { font-size: 0.8em; color: #888; font-weight: 400; }
   .fco-mrow .sc { font-family: 'Russo One', Impact, sans-serif; flex-shrink: 0; }
@@ -88,7 +88,7 @@ layout: single
   @media (max-width: 600px) {
     .fco-hero { padding: 45px 8vw; min-height: 250px; }
     .fco-top { gap: 10px; }
-    .fco-left { gap: 10px; }
+    .fco-identity { gap: 10px; }
     .fco-num { font-size: 3.6em; }
     .fco-first { font-size: 1.1em; }
     .fco-last { font-size: 1.9em; }
@@ -106,7 +106,7 @@ layout: single
 
 <div class="fco-hero">
   <div class="fco-top">
-    <div class="fco-left">
+    <div class="fco-identity">
       <div class="fco-num">{{ p.number }}</div>
       <div class="fco-name">
         <div class="fco-first">{{ p.first_name }}</div>
@@ -323,7 +323,7 @@ layout: single
 
       function res(m) {
         if (m.gf === m.ga) return ['d', 'Н'];
-        if (m.home ? m.gf > m.ga : m.gf < m.ga) return ['w', 'В'];
+        if (m.gf > m.ga) return ['w', 'В'];
         return ['l', 'П'];
       }
       function row(m) {
