@@ -87,7 +87,10 @@ permalink: /records/
 (function () {
   var ALL = [];
 
-  function res(m) { if (m.gf === m.ga) return ['d', 'Н']; if (m.gf > m.ga) return ['w', 'В']; return ['l', 'П']; }
+  function res(m) {
+  if (m.gf === m.ga) return 'Н';
+  return m.gf > m.ga ? 'В' : 'П';
+}
 
   function ds(m) { return m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4); }
   function pl(n, f) {
