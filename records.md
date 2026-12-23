@@ -30,7 +30,7 @@ permalink: /records/
   .rc-row .o { flex: 1; font-weight: 600; color: #1b5e20; min-width: 0; }
   .rc-row .t { font-size: 0.82em; color: #888; font-weight: 400; }
   .rc-row .sc { font-family: 'Russo One', Impact, sans-serif; color: #222; flex-shrink: 0; }
-  .rc-row .b { width: 58px; text-align: right; font-weight: 700; color: #1b5e20; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .rc-row .b { width: 78px; text-align: right; font-weight: 700; color: #1b5e20; font-variant-numeric: tabular-nums; flex-shrink: 0; }
   .rc-empty { color: #888; padding: 10px 0; font-size: 0.9em; }
 </style>
 
@@ -43,11 +43,14 @@ permalink: /records/
       <option value="home">Только дома</option>
       <option value="away">Только в гостях</option>
     </select>
-    <select id="f-era">
-      <option value="all">Все эпохи</option>
-      <option value="ussr">СССР</option>
-      <option value="russia">Россия 1992–2023</option>
-      <option value="modern">Новейшая история (с 2024)</option>
+    <select id="f-period">
+      <option value="all">Все периоды</option>
+      <option value="ussr">СССР (1960–1991)</option>
+      <option value="russia">Россия (с 1992, включая новейшую)</option>
+    </select>
+    <select id="f-modern">
+      <option value="all">Все годы</option>
+      <option value="on">Только новейшая история (с 2024)</option>
     </select>
     <select id="f-century">
       <option value="all">Все века</option>
@@ -102,7 +105,8 @@ permalink: /records/
     ALL = (data || []).filter(function (m) { return m.status === 'played'; });
     ALL.forEach(function (m) {
       var y = +m.date.slice(0, 4);
-      m._era = y < 1992 ? 'ussr' : (y < 2024 ? 'russia' : 'modern');
+      m._period = y < 1992 ? 'ussr' : 'russia';
+      m._modern = y >= 2024;
       m._cent = y < 2000 ? '20' : '21';
     });
     var seen = {};
@@ -113,7 +117,7 @@ permalink: /records/
       o.value = t; o.textContent = t;
       sel.appendChild(o);
     });
-    ['f-side', 'f-era', 'f-century', 'f-tournament', 'f-level'].forEach(function (id) {
+    ['f-side', 'f-period', 'f-modern', 'f-century', 'f-tournament', 'f-level'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', render);
     });
     render();
@@ -121,14 +125,16 @@ permalink: /records/
 
   function current() {
     var side = document.getElementById('f-side').value;
-    var era = document.getElementById('f-era').value;
+    var period = document.getElementById('f-period').value;
+    var modern = document.getElementById('f-modern').value;
     var cent = document.getElementById('f-century').value;
     var tour = document.getElementById('f-tournament').value;
     var level = document.getElementById('f-level').value;
     return ALL.filter(function (m) {
       if (side === 'home' && !m.home) return false;
       if (side === 'away' && m.home) return false;
-      if (era !== 'all' && m._era !== era) return false;
+      if (period !== 'all' && m._period !== period) return false;
+      if (modern === 'on' && !m._modern) return false;
       if (cent !== 'all' && m._cent !== cent) return false;
       if (tour !== 'all' && m.tournament !== tour) return false;
       if (level !== 'all' && m.level !== level) return false;
@@ -188,7 +194,7 @@ permalink: /records/
     document.getElementById('rc-streaks').innerHTML = out || '<div class="rc-empty">Матчей в этом фильтре пока нет.</div>';
   }
 
-  function topList(elId, list, valueFn) {
+  function topList(elId, list, valueFn, suffix) {
     var sorted = list.slice().sort(function (a, b) { return valueFn(b) - valueFn(a); }).slice(0, 5);
     var el = document.getElementById(elId);
     if (!sorted.length || valueFn(sorted[0]) <= 0) { el.innerHTML = '<div class="rc-empty">Пока нет данных.</div>'; return; }
@@ -199,7 +205,7 @@ permalink: /records/
         '<span class="d">' + ds(m) + '</span>' +
         '<span class="o">' + m.opponent + '<br><span class="t">' + (m.tournament || '') + '</span></span>' +
         '<span class="sc">' + m.gf + ' : ' + m.ga + '</span>' +
-        '<span class="b">' + (elId === 'rc-attendance' ? v : v) + '</span></a>';
+        '<span class="b">' + v + (suffix ? ' ' + suffix : '') + '</span></a>';
     }).join('') || '<div class="rc-empty">Пока нет данных.</div>';
   }
 
@@ -210,7 +216,7 @@ permalink: /records/
     topList('rc-wins', list.filter(function (m) { return m.gf > m.ga; }), function (m) { return m.gf - m.ga; });
     topList('rc-losses', list.filter(function (m) { return m.ga > m.gf; }), function (m) { return m.ga - m.gf; });
     topList('rc-scoring', list, function (m) { return m.gf + m.ga; });
-    topList('rc-attendance', list.filter(function (m) { return m.attendance; }), function (m) { return m.attendance; });
+    topList('rc-attendance', list.filter(function (m) { return m.attendance; }), function (m) { return m.attendance; }, 'зрит.');
   }
 })();
 </script>
