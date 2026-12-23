@@ -6,13 +6,14 @@
   position: "Вратарь"
   position_group: "Вратари"
   number: 57
+  number_int: 57
   url: "/players/averkiev/"
-  birthdate: ""
-  height: ""
+  birthdate: "1997-06-01"
+  height: "190"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-03-10"
+  photo: "/assets/images/averkiev.png"
 
 - id: kotov_nikita
   name: "Никита Котов"
@@ -21,13 +22,14 @@
   position: "Вратарь"
   position_group: "Вратари"
   number: 33
+  number_int: 33
   url: "/players/kotov_nikita/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2002-05-11"
+  height: "187"
+  weight: "75"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-03-24"
+  photo: "/assets/images/kotov_nikita.png"
 
 - id: zemskov
   name: "Павел Земсков"
@@ -36,13 +38,14 @@
   position: "Вратарь"
   position_group: "Вратари"
   number: 75
+  number_int: 75
   url: "/players/zemskov/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2002-11-26"
+  height: "185"
+  weight: "79"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2023-07-01"
+  photo: "/assets/images/zemskov.png"
 
 # ЗАЩИТНИКИ
 - id: agakhanov
@@ -52,13 +55,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 70
+  number_int: 70
   url: "/players/agakhanov/"
-  birthdate: ""
-  height: ""
+  birthdate: "2002-03-25"
+  height: "189"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-02-24"
+  photo: "/assets/images/agakhanov.png"
 
 - id: sokol
   name: "Данила Сокол"
@@ -67,13 +71,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 97
+  number_int: 97
   url: "/players/sokol/"
-  birthdate: ""
-  height: ""
+  birthdate: "2005-02-13"
+  height: "186"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2025-07-23"
+  photo: "/assets/images/sokol.png"
 
 - id: khmelevskoy
   name: "Сергей Хмелевской"
@@ -82,13 +87,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 2
+  number_int: 2
   url: "/players/khmelevskoy/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "1995-08-17"
+  height: "175"
+  weight: "65"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2024-01-27"
+  photo: "/assets/images/khmelevskoy.png"
 
 - id: polyakov_dmitry
   name: "Дмитрий Поляков"
@@ -97,13 +103,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 15
+  number_int: 15
   url: "/players/polyakov/"
-  birthdate: ""
-  height: ""
+  birthdate: "2007-04-09"
+  height: "185"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-04-08"
+  photo: "/assets/images/polyakov.png"
 
 - id: pyatin
   name: "Степан Пятин"
@@ -112,13 +119,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 45
+  number_int: 45
   url: "/players/pyatin/"
-  birthdate: ""
-  height: ""
+  birthdate: "2006-10-11"
+  height: "197"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2025-07-01"
+  photo: "/assets/images/pyatin.png"
 
 - id: kopylov
   name: "Дмитрий Копылов"
@@ -127,13 +135,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 55
+  number_int: 55
   url: "/players/kopylov/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "1998-07-09"
+  height: "191"
+  weight: "77"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2017-01-01"
+  photo: "/assets/images/kopylov.png"
 
 - id: grezev
   name: "Кирилл Грезев"
@@ -142,13 +151,14 @@
   position: "Защитник"
   position_group: "Защитники"
   number: 77
+  number_int: 77
   url: "/players/grezev/"
-  birthdate: ""
-  height: ""
+  birthdate: "2009-12-05"
+  height: "180"
   weight: ""
-  academy: false
-  joined: ""
-  photo: ""
+  academy: true
+  joined: "2026-08-27"
+  photo: "/assets/images/grezev.png"
 
 - id: gordienko
   name: "Вячеслав Гордиенко"
@@ -157,13 +167,14 @@
   position: "Фланговый защитник"
   position_group: "Защитники"
   number: 14
+  number_int: 14
   url: "/players/gordienko/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2003-11-29"
+  height: "182"
+  weight: "72"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2025-08-01"
+  photo: "/assets/images/gordienko.png"
 
 # ПОЛУЗАЩИТНИКИ
 - id: ushakov
@@ -173,13 +184,14 @@
   position: "Опорный полузащитник"
   position_group: "Полузащитники"
   number: 5
+  number_int: 5
   url: "/players/ushakov/"
-  birthdate: ""
-  height: ""
+  birthdate: "1992-09-26"
+  height: "176"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-01-12"
+  photo: "/assets/images/ushakov.png"
   captain: true
 
 - id: nabatov
@@ -189,13 +201,14 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 10
+  number_int: 10
   url: "/players/nabatov/"
-  birthdate: ""
-  height: ""
+  birthdate: "1998-07-14"
+  height: "173"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-01-12"
+  photo: "/assets/images/nabatov.png"
 
 - id: kiselev_aleksey
   name: "Алексей Киселёв"
@@ -204,13 +217,14 @@
   position: "Опорный полузащитник"
   position_group: "Полузащитники"
   number: 99
-  url: "/players/kiselev/"
-  birthdate: ""
-  height: ""
+  number_int: 99
+  url: "/players/kiselev_aleksey/"
+  birthdate: "2009-03-11"
+  height: "180"
   weight: ""
-  academy: false
-  joined: ""
-  photo: "/assets/images/kiselev.jpg"
+  academy: true
+  joined: "2026-03-03"
+  photo: "/assets/images/kiselev_aleksey.png"
 
 - id: tsygankov
   name: "Матвей Цыганков"
@@ -219,13 +233,14 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 24
+  number_int: 24
   url: "/players/tsygankov/"
-  birthdate: ""
-  height: ""
+  birthdate: "2008-10-06"
+  height: "182"
   weight: ""
-  academy: false
-  joined: ""
-  photo: ""
+  academy: true
+  joined: "2026-03-27"
+  photo: "/assets/images/tsygankov.png"
 
 - id: merkulov
   name: "Дмитрий Меркулов"
@@ -234,13 +249,14 @@
   position: "Атакующий полузащитник"
   position_group: "Полузащитники"
   number: 8
+  number_int: 8
   url: "/players/merkulov/"
-  birthdate: ""
-  height: ""
+  birthdate: "2001-02-17"
+  height: "182"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2022-01-01"
+  photo: "/assets/images/merkulov.png"
 
 - id: leonov
   name: "Архип Леонов"
@@ -249,13 +265,14 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 88
+  number_int: 88
   url: "/players/leonov/"
-  birthdate: ""
-  height: ""
+  birthdate: "2005-05-14"
+  height: "168"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2023-07-01"
+  photo: "/assets/images/leonov.png"
 
 - id: yakushin
   name: "Андрей Якушин"
@@ -264,13 +281,14 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 21
+  number_int: 21
   url: "/players/yakushin/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2003-08-15"
+  height: "180"
+  weight: "72"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2024-07-01"
+  photo: "/assets/images/yakushin.png"
 
 - id: bekoev
   name: "Давид Бекоев"
@@ -279,13 +297,14 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 66
+  number_int: 66
   url: "/players/bekoev/"
-  birthdate: ""
-  height: ""
+  birthdate: "2005-01-05"
+  height: "180"
   weight: ""
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2026-08-18"
+  photo: "/assets/images/bekoev.png"
 
 - id: oshkin
   name: "Артём Ошкин"
@@ -294,44 +313,47 @@
   position: "Полузащитник"
   position_group: "Полузащитники"
   number: 9
+  number_int: 9
   url: "/players/oshkin/"
-  birthdate: ""
-  height: ""
+  birthdate: "2007-07-01"
+  height: "181"
   weight: ""
-  academy: false
-  joined: ""
-  photo: ""
+  academy: true
+  joined: "2026-03-03"
+  photo: "/assets/images/oshkin.png"
 
 # НАПАДАЮЩИЕ
 - id: fateev
   name: "Максим Фатеев"
   first_name: "Максим"
   last_name: "Фатеев"
-  position: "Центральный нападающий"
+  position: "Нападающий"
   position_group: "Нападающие"
   number: 17
+  number_int: 17
   url: "/players/fateev/"
   birthdate: "2008-10-22"
   height: "182"
   weight: "75"
   academy: true
-  joined: "2026-01-15"
+  joined: "2026-03-02"
   photo: "/assets/images/fateev.png"
 
 - id: bugaenko
   name: "Игорь Бугаенко"
   first_name: "Игорь"
   last_name: "Бугаенко"
-  position: "Центральный нападающий"
+  position: "Нападающий"
   position_group: "Нападающие"
   number: 31
+  number_int: 31
   url: "/players/bugaenko/"
   birthdate: "1994-08-05"
-  height: "184"
+  height: "178"
   weight: "83"
   academy: false
   joined: "2025-08-21"
-  photo: "/assets/images/bugaenko.jpg"
+  photo: "/assets/images/bugaenko.png"
 
 - id: arsentjev
   name: "Даниил Арсентьев"
@@ -340,13 +362,14 @@
   position: "Левый вингер"
   position_group: "Нападающие"
   number: 7
+  number_int: 7
   url: "/players/arsentjev/"
   birthdate: "2002-02-25"
   height: "170"
   weight: "68"
   academy: false
   joined: "2026-02-26"
-  photo: ""
+  photo: "/assets/images/arsentjev.png"
 
 - id: dryaev
   name: "Арсен Дряев"
@@ -355,13 +378,14 @@
   position: "Левый вингер"
   position_group: "Нападающие"
   number: 61
+  number_int: 61
   url: "/players/dryaev/"
   birthdate: "2004-05-10"
   height: "170"
   weight: "70"
   academy: false
-  joined: "2026-09-07"
-  photo: ""
+  joined: "2026-09-04"
+  photo: "/assets/images/dryaev.png"
 
 - id: borisov_georgiy
   name: "Георгий Борисов"
@@ -370,10 +394,11 @@
   position: "Вингер"
   position_group: "Нападающие"
   number: 19
+  number_int: 19
   url: "/players/borisov_georgiy/"
-  birthdate: ""
-  height: ""
-  weight: ""
+  birthdate: "2004-11-19"
+  height: "174"
+  weight: "75"
   academy: false
-  joined: ""
-  photo: ""
+  joined: "2021-07-01"
+  photo: "/assets/images/borisov_georgiy.png"
