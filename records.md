@@ -8,164 +8,209 @@ permalink: /records/
 
 <style>
   .page__title { display: none; }
-  html, body { overflow-x: hidden; }
-
-  .rec-wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  .rec-section { margin-bottom: 40px; }
-  .rec-title { font-family: 'Russo One', 'Anton', Impact, sans-serif; font-size: 1.2em; letter-spacing: 3px; text-transform: uppercase; color: #333; margin: 0 0 16px; }
-  .rec-title::after { content: ""; display: block; width: 44px; height: 3px; background: #1b5e20; margin-top: 8px; border-radius: 2px; }
-  .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .rec-card { background: #fafcfa; border: 1px solid #d8e8d8; border-radius: 10px; padding: 16px 14px; }
-  .rec-card-label { font-size: 0.72em; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 6px; }
-  .rec-card-value { font-size: 1.5em; font-weight: 700; color: #1b5e20; line-height: 1.1; }
-  .rec-card-note { font-size: 0.78em; color: #555; margin-top: 6px; line-height: 1.3; }
-  .rec-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d8e8d8; border-radius: 10px; overflow: hidden; font-size: 0.9em; }
-  .rec-table th, .rec-table td { padding: 10px 12px; text-align: left; border-top: 1px solid #e3efe3; }
-  .rec-table th { background: #e8f5e9; font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; color: #555; border-top: none; }
-  .rec-table tr:first-child td { border-top: none; }
-  .rec-empty { color: #777; font-size: 0.9em; }
+  .rc-wrap { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; font-family: system-ui, sans-serif; }
+  .rc-title { font-family: 'Russo One', Impact, sans-serif; font-size: 1.5em; letter-spacing: 4px; text-transform: uppercase; color: #333; text-align: center; margin-bottom: 24px; }
+  .rc-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .rc-filters select { flex: 1 1 150px; padding: 10px 14px; border: 1px solid #c8e6c9; border-radius: 999px; background: #fff; font-size: 0.9em; outline: none; }
+  .rc-filters select:focus { border-color: #1b5e20; }
+  .rc-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .rc-sum { background: linear-gradient(160deg, #2e7d32 0%, #1b5e20 100%); color: #fff; border-radius: 8px; padding: 14px 10px; text-align: center; box-shadow: 0 2px 6px rgba(27,94,32,0.18); }
+  .rc-sum .n { font-family: 'Russo One', Impact, sans-serif; font-size: 1.7em; line-height: 1.1; }
+  .rc-sum .l { font-size: 0.72em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; margin-top: 3px; }
+  .rc-sec { font-family: 'Russo One', Impact, sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 1.05em; color: #1b5e20; margin: 30px 0 10px; border-bottom: 2px solid #c8e6c9; padding-bottom: 6px; }
+  .rc-streak { display: flex; align-items: baseline; gap: 14px; padding: 10px 4px; border-top: 1px solid #e3efe3; }
+  .rc-streak:first-child { border-top: none; }
+  .rc-streak .lb { flex: 1; font-size: 0.92em; color: #333; }
+  .rc-streak .val { font-family: 'Russo One', Impact, sans-serif; color: #1b5e20; font-size: 1.1em; white-space: nowrap; }
+  .rc-streak .per { font-size: 0.78em; color: #888; white-space: nowrap; }
+  .rc-row { display: flex; gap: 12px; align-items: center; padding: 9px 4px; border-top: 1px solid #e3efe3; font-size: 0.9em; text-decoration: none; color: #333; }
+  .rc-row:first-child { border-top: none; }
+  .rc-row:hover { background: #f4fbf4; }
+  .rc-row .d { width: 82px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .rc-row .o { flex: 1; font-weight: 600; color: #1b5e20; min-width: 0; }
+  .rc-row .t { font-size: 0.82em; color: #888; font-weight: 400; }
+  .rc-row .sc { font-family: 'Russo One', Impact, sans-serif; color: #222; flex-shrink: 0; }
+  .rc-row .b { width: 58px; text-align: right; font-weight: 700; color: #1b5e20; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .rc-empty { color: #888; padding: 10px 0; font-size: 0.9em; }
 </style>
 
-<div class="rec-wrap">
+<div class="rc-wrap">
+  <div class="rc-title">Рекорды и серии</div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Серии (все турниры)</h2>
-    <div class="rec-grid" id="rec-streaks-all"></div>
+  <div class="rc-filters">
+    <select id="f-side">
+      <option value="all">Все матчи</option>
+      <option value="home">Только дома</option>
+      <option value="away">Только в гостях</option>
+    </select>
+    <select id="f-era">
+      <option value="all">Все эпохи</option>
+      <option value="ussr">СССР</option>
+      <option value="russia">Россия 1992–2023</option>
+      <option value="modern">Новейшая история (с 2024)</option>
+    </select>
+    <select id="f-century">
+      <option value="all">Все века</option>
+      <option value="20">XX век</option>
+      <option value="21">XXI век</option>
+    </select>
+    <select id="f-tournament"><option value="all">Все турниры</option></select>
+    <select id="f-level">
+      <option value="all">Все уровни</option>
+      <option value="pro">Профессиональные</option>
+      <option value="amateur">Любительские</option>
+    </select>
   </div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Серии в чемпионате</h2>
-    <div class="rec-grid" id="rec-streaks-league"></div>
-  </div>
+  <div class="rc-summary" id="rc-summary"></div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Серии в Кубке</h2>
-    <div class="rec-grid" id="rec-streaks-cup"></div>
-  </div>
+  <div class="rc-sec">Серии</div>
+  <div id="rc-streaks"></div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Крупнейшие победы и поражения</h2>
-    <div class="rec-grid" id="rec-big"></div>
-  </div>
+  <div class="rc-sec">Крупнейшие победы</div>
+  <div id="rc-wins"></div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Бомбардиры</h2>
-    <div id="rec-scorers"></div>
-  </div>
+  <div class="rc-sec">Крупнейшие поражения</div>
+  <div id="rc-losses"></div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Ассистенты</h2>
-    <div id="rec-assists"></div>
-  </div>
+  <div class="rc-sec">Самые результативные матчи</div>
+  <div id="rc-scoring"></div>
 
-  <div class="rec-section">
-    <h2 class="rec-title">Лучшие игроки матчей (по голосованиям)</h2>
-    <div id="rec-awards"></div>
-  </div>
-
+  <div class="rc-sec">Рекорды посещаемости</div>
+  <div id="rc-attendance"></div>
 </div>
 
 <script>
-  (function () {
-    fetch('/data/matches.json')
-      .then(function (r) { return r.json(); })
-      .then(function (matches) {
-        if (!Array.isArray(matches) || matches.length === 0) return;
+(function () {
+  var ALL = [];
 
-        var played = matches.filter(function (m) {
-          return m.status !== 'canceled' && m.status !== 'technical';
-        }).sort(function (a, b) {
-          return (a.date || '').localeCompare(b.date || '');
-        });
+  function res(m) {
+    if (m.gf === m.ga) return 'Н';
+    if (m.home) return m.gf > m.ga ? 'В' : 'П';
+    return m.gf < m.ga ? 'В' : 'П';
+  }
+  function ds(m) { return m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4); }
+  function pl(n, f) {
+    var n1 = n % 10, n100 = n % 100;
+    if (n100 > 10 && n100 < 20) return f[2];
+    if (n1 === 1) return f[0];
+    if (n1 > 1 && n1 < 5) return f[1];
+    return f[2];
+  }
 
-        function streak(list, pred) {
-          var best = 0, cur = 0, bestStart = null, bestEnd = null, curStart = null;
-          list.forEach(function (m) {
-            if (pred(m)) {
-              if (cur === 0) curStart = m;
-              cur++;
-              if (cur > best) { best = cur; bestStart = curStart; bestEnd = m; }
-            } else { cur = 0; curStart = null; }
-          });
-          return { length: best, start: bestStart, end: bestEnd };
+  fetch('/data/matches.json').then(function (r) { return r.json(); }).then(function (data) {
+    ALL = (data || []).filter(function (m) { return m.status === 'played'; });
+    ALL.forEach(function (m) {
+      var y = +m.date.slice(0, 4);
+      m._era = y < 1992 ? 'ussr' : (y < 2024 ? 'russia' : 'modern');
+      m._cent = y < 2000 ? '20' : '21';
+    });
+    var seen = {};
+    ALL.forEach(function (m) { if (m.tournament) seen[m.tournament] = 1; });
+    var sel = document.getElementById('f-tournament');
+    Object.keys(seen).sort().forEach(function (t) {
+      var o = document.createElement('option');
+      o.value = t; o.textContent = t;
+      sel.appendChild(o);
+    });
+    ['f-side', 'f-era', 'f-century', 'f-tournament', 'f-level'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', render);
+    });
+    render();
+  });
+
+  function current() {
+    var side = document.getElementById('f-side').value;
+    var era = document.getElementById('f-era').value;
+    var cent = document.getElementById('f-century').value;
+    var tour = document.getElementById('f-tournament').value;
+    var level = document.getElementById('f-level').value;
+    return ALL.filter(function (m) {
+      if (side === 'home' && !m.home) return false;
+      if (side === 'away' && m.home) return false;
+      if (era !== 'all' && m._era !== era) return false;
+      if (cent !== 'all' && m._cent !== cent) return false;
+      if (tour !== 'all' && m.tournament !== tour) return false;
+      if (level !== 'all' && m.level !== level) return false;
+      return true;
+    }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+  }
+
+  function summary(list) {
+    var s = { w: 0, d: 0, l: 0, gf: 0, ga: 0, att: 0, attN: 0 };
+    list.forEach(function (m) {
+      var r = res(m);
+      if (r === 'В') s.w++; else if (r === 'Н') s.d++; else s.l++;
+      s.gf += m.gf; s.ga += m.ga;
+      if (m.attendance) { s.att += m.attendance; s.attN++; }
+    });
+    var avg = s.attN ? Math.round(s.att / s.attN) : '—';
+    var tiles = [
+      [list.length, 'матчей'], [s.w, 'побед'], [s.d, 'ничьих'], [s.l, 'поражений'],
+      [s.gf, 'забито'], [s.ga, 'пропущено'], [avg, 'ср. зрителей']
+    ];
+    document.getElementById('rc-summary').innerHTML = tiles.map(function (t) {
+      return '<div class="rc-sum"><div class="n">' + t[0] + '</div><div class="l">' + t[1] + '</div></div>';
+    }).join('');
+  }
+
+  function streaks(list) {
+    var types = [
+      ['Победная серия', function (m) { return res(m) === 'В'; }],
+      ['Без поражений', function (m) { return res(m) !== 'П'; }],
+      ['Серия поражений', function (m) { return res(m) === 'П'; }],
+      ['Без побед', function (m) { return res(m) !== 'В'; }],
+      ['Матчей с голами подряд', function (m) { return m.gf > 0; }],
+      ['Без забитых голов', function (m) { return m.gf === 0; }],
+      ['Матчей на ноль подряд', function (m) { return m.ga === 0; }],
+      ['С пропущенными голами', function (m) { return m.ga > 0; }],
+      ['Серия ничьих', function (m) { return res(m) === 'Н'; }],
+      ['Без ничьих', function (m) { return res(m) !== 'Н'; }]
+    ];
+    var out = '';
+    types.forEach(function (t) {
+      var best = null, cur = null;
+      list.forEach(function (m) {
+        if (t[1](m)) {
+          if (!cur) cur = { n: 0, from: m, to: m };
+          cur.n++; cur.to = m;
+        } else {
+          if (cur && (!best || cur.n > best.n)) best = cur;
+          cur = null;
         }
+      });
+      if (cur && (!best || cur.n > best.n)) best = cur;
+      if (best) {
+        var per = best.n === 1 ? ds(best.from) : ds(best.from) + ' — ' + ds(best.to);
+        out += '<div class="rc-streak"><span class="lb">' + t[0] + '</span><span class="per">' + per + '</span><span class="val">' + best.n + ' ' + pl(best.n, ['матч', 'матча', 'матчей']) + '</span></div>';
+      }
+    });
+    document.getElementById('rc-streaks').innerHTML = out || '<div class="rc-empty">Матчей в этом фильтре пока нет.</div>';
+  }
 
-        function fmtStreak(s, label) {
-          var note = s.start && s.end ? (s.start.date + ' — ' + s.end.date) : '—';
-          return '<div class="rec-card"><div class="rec-card-label">' + label + '</div>' +
-            '<div class="rec-card-value">' + (s.length || '—') + '</div>' +
-            '<div class="rec-card-note">' + note + '</div></div>';
-        }
+  function topList(elId, list, valueFn) {
+    var sorted = list.slice().sort(function (a, b) { return valueFn(b) - valueFn(a); }).slice(0, 5);
+    var el = document.getElementById(elId);
+    if (!sorted.length || valueFn(sorted[0]) <= 0) { el.innerHTML = '<div class="rc-empty">Пока нет данных.</div>'; return; }
+    el.innerHTML = sorted.map(function (m) {
+      var v = valueFn(m);
+      if (v <= 0) return '';
+      return '<a class="rc-row" href="' + m.url + '">' +
+        '<span class="d">' + ds(m) + '</span>' +
+        '<span class="o">' + m.opponent + '<br><span class="t">' + (m.tournament || '') + '</span></span>' +
+        '<span class="sc">' + m.gf + ' : ' + m.ga + '</span>' +
+        '<span class="b">' + (elId === 'rc-attendance' ? v : v) + '</span></a>';
+    }).join('') || '<div class="rc-empty">Пока нет данных.</div>';
+  }
 
-        function renderStreaks(targetId, list) {
-          var win = streak(list, function (m) { return m.goals_for > m.goals_against; });
-          var unbeaten = streak(list, function (m) { return m.goals_for >= m.goals_against; });
-          var noWin = streak(list, function (m) { return m.goals_for <= m.goals_against; });
-          var noGoal = streak(list, function (m) { return m.goals_for === 0; });
-          var scoring = streak(list, function (m) { return m.goals_for > 0; });
-          document.getElementById(targetId).innerHTML =
-            fmtStreak(win, 'Серия побед') +
-            fmtStreak(unbeaten, 'Серия без поражений') +
-            fmtStreak(noWin, 'Серия без побед') +
-            fmtStreak(noGoal, 'Серия без голов') +
-            fmtStreak(scoring, 'Голевая серия');
-        }
-
-        renderStreaks('rec-streaks-all', played);
-        renderStreaks('rec-streaks-league', played.filter(function (m) { return m.tournament_level === 'league'; }));
-        renderStreaks('rec-streaks-cup', played.filter(function (m) { return m.tournament_level === 'cup'; }));
-
-        // --- крупные ---
-        function topBy(list, fn, n) {
-          return list.slice().sort(function (a, b) { return fn(b) - fn(a); }).slice(0, n);
-        }
-        var bigWins = topBy(played.filter(function (m) { return m.goals_for > m.goals_against; }),
-          function (m) { return m.goals_for - m.goals_against; }, 3);
-        var bigLosses = topBy(played.filter(function (m) { return m.goals_for < m.goals_against; }),
-          function (m) { return m.goals_against - m.goals_for; }, 3);
-
-        function fmtBig(arr, label) {
-          return arr.map(function (m) {
-            return '<div class="rec-card"><div class="rec-card-label">' + label + '</div>' +
-              '<div class="rec-card-value">' + m.goals_for + ' : ' + m.goals_against + '</div>' +
-              '<div class="rec-card-note">' + (m.date || '') + ' · ' + (m.opponent_id || '') + '</div></div>';
-          }).join('');
-        }
-        document.getElementById('rec-big').innerHTML =
-          fmtBig(bigWins, 'Крупная победа') + fmtBig(bigLosses, 'Крупное поражение');
-
-        // --- бомбардиры/ассистенты/награды ---
-        var scorers = {}, assists = {}, awards = {};
-        played.forEach(function (m) {
-          if (Array.isArray(m.events)) {
-            m.events.forEach(function (e) {
-              if (e.type === 'goal' && e.team !== 'opponent' && e.player) {
-                scorers[e.player] = (scorers[e.player] || 0) + 1;
-              }
-              if (e.type === 'goal' && e.assist) {
-                assists[e.assist] = (assists[e.assist] || 0) + 1;
-              }
-            });
-          }
-          if (m.best_player) {
-            awards[m.best_player] = (awards[m.best_player] || 0) + 1;
-          }
-        });
-
-        function fmtMap(map, label) {
-          var entries = Object.keys(map).map(function (k) { return { k: k, v: map[k] }; })
-            .sort(function (a, b) { return b.v - a.v; });
-          if (entries.length === 0) return '<p class="rec-empty">Пока нет данных.</p>';
-          return '<table class="rec-table"><thead><tr><th>#</th><th>' + label + '</th><th>Значение</th></tr></thead><tbody>' +
-            entries.map(function (e, i) {
-              return '<tr><td>' + (i + 1) + '</td><td>' + e.k + '</td><td>' + e.v + '</td></tr>';
-            }).join('') +
-            '</tbody></table>';
-        }
-        document.getElementById('rec-scorers').innerHTML = fmtMap(scorers, 'Игрок');
-        document.getElementById('rec-assists').innerHTML = fmtMap(assists, 'Игрок');
-        document.getElementById('rec-awards').innerHTML = fmtMap(awards, 'Игрок');
-      })
-      .catch(function () {});
-  })();
+  function render() {
+    var list = current();
+    summary(list);
+    streaks(list);
+    topList('rc-wins', list.filter(function (m) { return m.gf > m.ga; }), function (m) { return m.gf - m.ga; });
+    topList('rc-losses', list.filter(function (m) { return m.ga > m.gf; }), function (m) { return m.ga - m.gf; });
+    topList('rc-scoring', list, function (m) { return m.gf + m.ga; });
+    topList('rc-attendance', list.filter(function (m) { return m.attendance; }), function (m) { return m.attendance; });
+  }
+})();
 </script>
