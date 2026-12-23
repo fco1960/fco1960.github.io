@@ -224,7 +224,7 @@ permalink: /
         <div class="hm-card-title">Персонал</div>
         <div class="hm-card-desc">Тренерский штаб, администрация и медицина клуба</div>
       </a>
-      <a class="hm-card" href="/history/">
+      <a class="hm-card" href="/stats/">
         <div class="hm-card-title">История и статистика</div>
         <div class="hm-card-desc">Эпохи, очки по системам лет, рекордные серии и сводные цифры</div>
       </a>
@@ -301,8 +301,8 @@ permalink: /
         var goals = 0;
         played.forEach(function (m) {
           if (m.season) seasons[m.season] = true;
-          if (m.goals_for > m.goals_against) wins++;
-          goals += (m.goals_for || 0);
+          if (m.gf > m.ga) wins++;
+          goals += (m.gf || 0);
         });
         var seasonsCount = Object.keys(seasons).length;
         document.getElementById('fact-seasons').textContent = seasonsCount || '—';
