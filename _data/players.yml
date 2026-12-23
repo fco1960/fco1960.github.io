@@ -316,7 +316,7 @@
   weight: ""
   academy: true
   joined: "2026-01-15"
-  photo: ""
+  photo: "/assets/images/fateev.jpg"
 
 - id: bugaenko
   name: "Игорь Бугаенко"
