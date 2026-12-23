@@ -4,7 +4,7 @@
 - ["Выходы на замену", "fs-subs", false]
 - ["Голы", "fs-goals", true]
 - ["Ассисты", "fs-assists", true]
-- ["Результативыне действия", "fs-gp", true]
+- ["Результативные действия", "fs-gp", true]
 - ["Жёлтые", "fs-yellows", true]
 - ["Вторые жёлтые", "fs-second-yellows", false]
 - ["Прямые красные", "fs-direct-reds", false]
