@@ -6,66 +6,101 @@ layout: single
 <style>
   .page__title { display: none; }
   html, body { overflow-x: hidden; }
+
   .fco-nav { max-width: 900px; margin: 0 auto 18px; padding: 0 16px; font-family: system-ui, sans-serif; }
-  .fco-nav a { color: #1b5e20; text-decoration: none; font-weight: 600; font-size: 0.9em; padding: 6px 12px; border-radius: 999px; border: 1px solid #c8e6c9; background: #f4fbf4; }
+  .fco-nav a { display: inline-flex; align-items: center; gap: 6px; color: #1b5e20; text-decoration: none; font-size: 0.9em; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 1px solid #c8e6c9; background: #f4fbf4; transition: background 0.2s, color 0.2s; }
   .fco-nav a:hover { background: #1b5e20; color: #fff; }
+
   .fco-hero { position: relative; width: 100vw; left: 50%; transform: translateX(-50%); box-sizing: border-box; margin-bottom: 40px; padding: 70px 8vw; min-height: 340px; display: flex; flex-direction: column; justify-content: center; color: #fff; font-family: 'Russo One', 'Anton', 'Impact', sans-serif; background: radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%), radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%), linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%); }
-  .fco-top { display: flex; align-items: stretch; gap: 16px; }
+
+  .fco-top { display: flex; align-items: stretch; gap: 16px; position: relative; z-index: 2; }
   .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; display: flex; align-items: center; }
-  .fco-name { display: flex; flex-direction: column; justify-content: center; }
+  .fco-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; }
+
+  .fco-marks { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-left: 10px; flex-shrink: 0; }
+  .fco-mf-wrap { position: relative; display: inline-block; }
+  .fco-mf { font-size: 0.95em; letter-spacing: 1px; color: #9ff0c8; line-height: 1; cursor: default; outline: none; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+  .fco-mf:hover, .fco-mf:focus { color: #fff; }
+  .fco-mf-tip { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 10px; width: 320px; max-width: 76vw; padding: 12px 14px; background: #fff; color: #222; border: 1px solid #c8e6c9; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 400; line-height: 1.45; text-align: left; z-index: 50; }
+  .fco-mf-tip strong { color: #1b5e20; }
+  .fco-mf-wrap:hover .fco-mf-tip, .fco-mf-wrap:focus-within .fco-mf-tip { display: block; }
+  .fco-academy-logo { display: block; height: 30px; width: auto; object-fit: contain; opacity: 0.95; margin-top: 2px; }
+
   .fco-photo { width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.4); margin-left: auto; display: flex; align-items: center; justify-content: center; font-size: 2.6em; flex-shrink: 0; overflow: hidden; }
   .fco-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .fco-sub, .fco-age { font-family: sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 6px; }
+
+  .fco-sub { font-family: system-ui, sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 14px; position: relative; z-index: 2; }
+  .fco-age { font-family: system-ui, sans-serif; font-size: 0.95em; opacity: 0.85; margin-top: 4px; position: relative; z-index: 2; }
+
   .fco-stats-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 900px; margin: 0 auto 18px; font-family: system-ui, sans-serif; }
-  .fco-stat-tile { background: linear-gradient(160deg, #2e7d32 0%, #1b5e20 100%); color: #fff; border-radius: 6px; padding: 14px 10px 12px; text-align: center; min-height: 78px; box-shadow: 0 2px 6px rgba(27,94,32,0.18); }
+  .fco-stat-tile { background: linear-gradient(160deg, #2e7d32 0%, #1b5e20 100%); color: #fff; border-radius: 6px; padding: 14px 10px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 78px; box-shadow: 0 2px 6px rgba(27,94,32,0.18); }
   .fco-stat-tile-label { font-size: 0.66em; text-transform: uppercase; letter-spacing: 1.2px; opacity: 0.85; margin-bottom: 4px; }
   .fco-stat-tile-num { font-family: 'Russo One', Impact, sans-serif; font-size: 1.9em; line-height: 1; }
+
   .fco-sec { max-width: 900px; margin: 0 auto 28px; font-family: system-ui, sans-serif; font-size: 0.9em; }
-  .fco-sec-title { font-family: 'Russo One', Impact, sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 1em; color: #1b5e20; margin: 26px 0 12px; }
   .fco-fs-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 4px; border-top: 1px solid #e3efe3; }
+  .fco-fs-row:first-child { border-top: none; }
   .fco-fs-row b { color: #1b5e20; font-variant-numeric: tabular-nums; }
-  .fco-fs-row small { color: #666; font-size: 0.85em; }
+  .fco-fs-row small { color: #666; font-weight: 400; font-size: 0.85em; }
+  .fco-fs-head { padding: 8px 4px 6px; color: #1b5e20; font-weight: 700; }
+
   .fco-info { max-width: 900px; margin: 0 auto; border: 1px solid #d8e8d8; background: #fafcfa; border-radius: 10px; padding: 22px 26px; }
   .fco-info-row { display: flex; gap: 40px; flex-wrap: wrap; }
   .fco-info-item { flex: 1 1 140px; padding-right: 20px; border-right: 1px solid #e3efe3; }
   .fco-info-item:last-child { border-right: none; padding-right: 0; }
   .fco-label { font-size: 0.7em; letter-spacing: 2px; text-transform: uppercase; color: #777; margin-bottom: 4px; }
   .fco-value { font-size: 1.15em; font-weight: bold; color: #222; }
-  .fco-joined-box { margin-top: 18px; padding: 14px 18px; background: linear-gradient(135deg, #e8f5e9 0%, #f4fbf4 100%); border: 1px solid #c8e6c9; border-radius: 10px; display: flex; align-items: center; gap: 14px; }
+
+  .fco-joined-box { margin-top: 18px; padding: 14px 18px; background: linear-gradient(135deg, #e8f5e9 0%, #f4fbf4 100%); border: 1px solid #c8e6c9; border-radius: 10px; display: flex; align-items: center; gap: 14px; font-family: system-ui, sans-serif; }
   .fco-joined-icon { width: 36px; height: 36px; border-radius: 50%; background: #1b5e20; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Russo One', Impact, sans-serif; flex-shrink: 0; }
   .fco-joined-date { font-size: 0.78em; text-transform: uppercase; letter-spacing: 1px; color: #777; }
   .fco-joined-value { font-size: 0.95em; font-weight: 700; color: #1b5e20; }
   .fco-joined-days { font-size: 0.8em; color: #555; }
-  details.fco-fold { max-width: 900px; margin: 0 auto 18px; border: 1px solid #d8e8d8; border-radius: 10px; background: #fff; overflow: hidden; font-family: system-ui, sans-serif; }
+
+  details.fco-fold { max-width: 900px; margin: 0 auto 12px; border: 1px solid #d8e8d8; border-radius: 10px; background: #fff; overflow: hidden; font-family: system-ui, sans-serif; }
   details.fco-fold summary { cursor: pointer; padding: 13px 18px; font-family: 'Russo One', Impact, sans-serif; font-size: 0.95em; letter-spacing: 1px; text-transform: uppercase; color: #1b5e20; list-style: none; }
   details.fco-fold summary::-webkit-details-marker { display: none; }
   details.fco-fold summary::after { content: "▾"; float: right; color: #1b5e20; }
   details.fco-fold[open] summary::after { content: "▴"; }
   details.fco-fold .fco-fold-body { padding: 4px 18px 16px; }
+
   .fco-mrow { display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-top: 1px solid #e3efe3; text-decoration: none; color: #333; font-size: 0.9em; }
   .fco-mrow:hover { background: #f4fbf4; }
-  .fco-mrow .d { width: 62px; color: #777; font-variant-numeric: tabular-nums; }
-  .fco-mrow .o { flex: 1; font-weight: 600; color: #1b5e20; }
-  .fco-mrow .t { font-size: 0.8em; color: #888; }
-  .fco-mrow .sc { font-family: 'Russo One', Impact, sans-serif; }
-  .fco-res { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85em; color: #fff; }
+  .fco-mrow .d { width: 78px; color: #777; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .fco-mrow .o { flex: 1; font-weight: 600; color: #1b5e20; min-width: 0; }
+  .fco-mrow .t { font-size: 0.8em; color: #888; font-weight: 400; }
+  .fco-mrow .sc { font-family: 'Russo One', Impact, sans-serif; flex-shrink: 0; }
+  .fco-res { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85em; color: #fff; flex-shrink: 0; }
   .fco-res.w { background: #1b5e20; } .fco-res.d { background: #8a8a8a; } .fco-res.l { background: #c62828; }
+
   .fco-links { max-width: 900px; margin: 24px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-family: system-ui, sans-serif; }
-  .fco-links a { padding: 8px 18px; border: 1px solid #c8e6c9; border-radius: 999px; color: #1b5e20; text-decoration: none; font-size: 0.88em; font-weight: 600; background: #fff; }
+  .fco-links a { padding: 8px 18px; border: 1px solid #c8e6c9; border-radius: 999px; color: #1b5e20; text-decoration: none; font-size: 0.88em; font-weight: 600; background: #fff; transition: background 0.2s, color 0.2s; }
   .fco-links a:hover { background: #1b5e20; color: #fff; }
+
+  @media (max-width: 900px) {
+    .fco-hero { padding: 55px 8vw; min-height: 300px; }
+    .fco-num { font-size: 4.2em; }
+    .fco-first { font-size: 1.2em; }
+    .fco-last { font-size: 2.1em; }
+  }
   @media (max-width: 600px) {
     .fco-hero { padding: 45px 8vw; min-height: 250px; }
-    .fco-top { gap: 10px; } .fco-num { font-size: 3.6em; }
-    .fco-first { font-size: 1.2em; } .fco-last { font-size: 2.1em; }
+    .fco-top { gap: 10px; }
+    .fco-num { font-size: 3.6em; }
+    .fco-first { font-size: 1.1em; }
+    .fco-last { font-size: 1.9em; }
+    .fco-marks { margin-left: 8px; }
     .fco-photo { width: 110px; height: 110px; }
     .fco-stats-group { grid-template-columns: repeat(2, 1fr); }
     .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
   }
 </style>
 
-<div class="fco-nav"><a href="/team/">← Состав команды</a></div>
+<div class="fco-nav">
+  <a href="/team/">← Состав команды</a>
+</div>
 
 <div class="fco-hero">
   <div class="fco-top">
@@ -74,8 +109,33 @@ layout: single
       <div class="fco-first">{{ p.first_name }}</div>
       <div class="fco-last">{{ p.last_name }}</div>
     </div>
+
+    {% if p.academy or p.birthdate %}
+    <div class="fco-marks">
+      {% if p.birthdate %}
+      <span class="fco-mf-wrap">
+        <span class="fco-mf" id="mf-badge" style="display:none;" tabindex="0"
+              data-birthyear="{{ p.birthdate | slice: 0, 4 }}"
+              data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
+        <span class="fco-mf-tip" role="tooltip">
+          <strong>Молодой футболист («лимитчик»)</strong> — игрок, которому в год проведения турнира исполняется не более 22 лет и который имеет право выступать за сборные России. В сезоне {{ site.data.site.season }} Второй лиги «Б» — футболист не старше {{ site.data.site.season | minus: 22 }} года рождения. На протяжении всего матча на поле должно находиться не менее 2 игроков с этим статусом.
+        </span>
+      </span>
+      {% endif %}
+      {% if p.academy %}
+      <a href="/academy/" title="Академия им. Ю.П. Сёмина">
+        <img class="fco-academy-logo" src="/assets/images/afs.png" alt="Академия им. Ю.П. Сёмина" onerror="this.style.display='none';">
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
     <div class="fco-photo">
-      {% if p.photo %}<img src="{{ p.photo }}" alt="{{ p.name }}">{% else %}{{ p.number }}{% endif %}
+      {% if p.photo %}
+        <img src="{{ p.photo }}" alt="{{ p.name }}" onerror="this.outerHTML='<span>{{ p.number }}</span>';">
+      {% else %}
+        <span>{{ p.number }}</span>
+      {% endif %}
     </div>
   </div>
   <div class="fco-sub">{{ p.position }}</div>
@@ -91,7 +151,10 @@ layout: single
 
 <div class="fco-sec" id="fco-fullstats">
   {% for row in site.data.fullstats_rows %}
-  <div class="fco-fs-row"><span>{{ row[0] }}</span><b>{% if row[2] %}<span id="{{ row[1] }}">—</span> <small>(<span id="{{ row[1] }}-avg">—</span>)</small>{% else %}<span id="{{ row[1] }}">—</span>{% endif %}</b></div>
+  <div class="fco-fs-row">
+    <span>{{ row[0] }}</span>
+    <b>{% if row[2] %}<span id="{{ row[1] }}">—</span> <small>(<span id="{{ row[1] }}-avg">—</span>)</small>{% else %}<span id="{{ row[1] }}">—</span>{% endif %}</b>
+  </div>
   {% endfor %}
 </div>
 
@@ -99,10 +162,14 @@ layout: single
   <summary>Карьера в клубе — за всё время</summary>
   <div class="fco-fold-body">
     <div class="fco-fs-row"><span>Матчей за клуб</span><b id="cr-matches">—</b></div>
+    <div class="fco-fs-row"><span>В старте</span><b id="cr-starts">—</b></div>
+    <div class="fco-fs-row"><span>На замену</span><b id="cr-subs">—</b></div>
     <div class="fco-fs-row"><span>Голы</span><b><span id="cr-goals">—</span> <small>(<span id="cr-goals-avg">—</span>)</small></b></div>
     <div class="fco-fs-row"><span>Ассисты</span><b><span id="cr-assists">—</span> <small>(<span id="cr-assists-avg">—</span>)</small></b></div>
     <div class="fco-fs-row"><span>Г+П</span><b><span id="cr-gp">—</span> <small>(<span id="cr-gp-avg">—</span>)</small></b></div>
-    <div class="fco-fs-row"><span>Жёлтые / красные</span><b id="cr-cards">—</b></div>
+    <div class="fco-fs-row"><span>Жёлтые</span><b><span id="cr-yellows">—</span> <small>(<span id="cr-yellows-avg">—</span>)</small></b></div>
+    <div class="fco-fs-row"><span>Вторые жёлтые</span><b id="cr-second-yellows">—</b></div>
+    <div class="fco-fs-row"><span>Прямые красные</span><b id="cr-direct-reds">—</b></div>
   </div>
 </details>
 
@@ -118,10 +185,20 @@ layout: single
 
 <div class="fco-sec fco-info">
   <div class="fco-info-row">
-    <div class="fco-info-item"><div class="fco-label">Дата рождения</div><div class="fco-value">{{ p.birthdate | date: "%d.%m.%Y" | default: "—" }}</div></div>
-    <div class="fco-info-item"><div class="fco-label">Вес</div><div class="fco-value">{{ p.weight | default: "—" }}{% if p.weight %} кг{% endif %}</div></div>
-    <div class="fco-info-item"><div class="fco-label">Рост</div><div class="fco-value">{{ p.height | default: "—" }}{% if p.height %} см{% endif %}</div></div>
+    <div class="fco-info-item">
+      <div class="fco-label">Дата рождения</div>
+      <div class="fco-value">{{ p.birthdate | date: "%d.%m.%Y" | default: "—" }}</div>
+    </div>
+    <div class="fco-info-item">
+      <div class="fco-label">Вес</div>
+      <div class="fco-value">{{ p.weight | default: "—" }}{% if p.weight %} кг{% endif %}</div>
+    </div>
+    <div class="fco-info-item">
+      <div class="fco-label">Рост</div>
+      <div class="fco-value">{{ p.height | default: "—" }}{% if p.height %} см{% endif %}</div>
+    </div>
   </div>
+
   {% if p.joined %}
   <div class="fco-joined-box">
     <div class="fco-joined-icon">⏱</div>
@@ -135,20 +212,34 @@ layout: single
 </div>
 
 <div class="fco-links">
-  <a href="/">Главная</a><a href="/team/">Состав</a><a href="/players/all/">Реестр игроков</a><a href="/matches/">Матчи</a><a href="/seasons/">Сезоны</a><a href="/records/">Рекорды</a>
+  <a href="/">Главная</a>
+  <a href="/team/">Состав</a>
+  <a href="/players/all/">Реестр игроков</a>
+  <a href="/matches/">Матчи</a>
+  <a href="/records/">Рекорды</a>
 </div>
 
 <script>
   (function () {
+    var badge = document.getElementById('mf-badge');
+    if (!badge) return;
+    var by = parseInt(badge.getAttribute('data-birthyear'), 10);
+    var cut = parseInt(badge.getAttribute('data-cutoff'), 10);
+    if (by && cut && by >= cut) badge.style.display = 'inline-block';
+  })();
+
+  (function () {
     var bd = "{{ p.birthdate }}";
     if (!bd) return;
     var parts = bd.split('-');
+    if (parts.length < 3) return;
     var b = new Date(+parts[0], +parts[1] - 1, +parts[2]);
     var now = new Date();
     var age = now.getFullYear() - b.getFullYear();
     var m = now.getMonth() - b.getMonth();
     if (m < 0 || (m === 0 && now.getDate() < b.getDate())) age--;
-    var n = age % 100, n1 = n % 10, f = (n > 10 && n < 20) ? 'лет' : (n1 === 1 ? 'год' : (n1 > 1 && n1 < 5 ? 'года' : 'лет'));
+    var n = age % 100, n1 = n % 10;
+    var f = (n > 10 && n < 20) ? 'лет' : (n1 === 1 ? 'год' : (n1 > 1 && n1 < 5 ? 'года' : 'лет'));
     var el = document.getElementById('fco-age');
     if (el) el.textContent = age + ' ' + f;
   })();
@@ -157,11 +248,13 @@ layout: single
     var jd = "{{ p.joined }}";
     if (!jd) return;
     var parts = jd.split('-');
+    if (parts.length < 3) return;
     var el1 = document.getElementById('fco-joined-date');
     if (el1) el1.textContent = parts[2] + '.' + parts[1] + '.' + parts[0];
     var days = Math.floor((Date.now() - new Date(+parts[0], +parts[1] - 1, +parts[2]).getTime()) / 86400000);
     if (days < 0) days = 0;
-    var l = days % 100, l1 = l % 10, f = (l > 10 && l < 20) ? 'дней' : (l1 === 1 ? 'день' : (l1 > 1 && l1 < 5 ? 'дня' : 'дней'));
+    var l = days % 100, l1 = l % 10;
+    var f = (l > 10 && l < 20) ? 'дней' : (l1 === 1 ? 'день' : (l1 > 1 && l1 < 5 ? 'дня' : 'дней'));
     var el2 = document.getElementById('fco-joined-days');
     if (el2) el2.textContent = days + ' ' + f + ' в команде';
   })();
@@ -171,9 +264,11 @@ layout: single
     var SEASON = "{{ site.data.site.season }}";
     fetch('/data/matches.json').then(function (r) { return r.json(); }).then(function (games) {
       games = (games || []).filter(function (m) { return m.status !== 'canceled' && m.status !== 'technical'; });
+
       var mine = games.filter(function (m) {
         return (m.lineup || []).indexOf(ID) > -1 || (m.subs || []).some(function (s) { return s.player === ID; });
-      });
+      }).sort(function (a, b) { return a.date.localeCompare(b.date); });
+
       function agg(arr) {
         var r = { g: 0, a: 0, y: 0, sy: 0, dr: 0 };
         arr.forEach(function (m) {
@@ -188,47 +283,53 @@ layout: single
         });
         return r;
       }
+
       function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
       function avg(a, n) { return n > 0 ? (a / n).toFixed(2) : '—'; }
-      function show(prefix, arr, withAvg) {
-        var s = agg(arr);
-        var starts = arr.filter(function (m) { return (m.lineup || []).indexOf(ID) > -1; }).length;
-        var subs = arr.length - starts;
-        set(prefix + '-matches', arr.length || '—');
-        set(prefix + '-goals', s.g || '—');
-        set(prefix + '-assists', s.a || '—');
-        if (withAvg) {
-          set(prefix + '-starts', starts || '—');
-          set(prefix + '-subs', subs || '—');
-          set(prefix + '-goals-avg', avg(s.g, arr.length));
-          set(prefix + '-assists-avg', avg(s.a, arr.length));
-          set(prefix + '-gp', (s.g + s.a) || '—');
-          set(prefix + '-gp-avg', avg(s.g + s.a, arr.length));
-          set(prefix + '-yellows', s.y || '—');
-          set(prefix + '-yellows-avg', avg(s.y, arr.length));
-          set(prefix + '-second-yellows', s.sy || '—');
-          set(prefix + '-direct-reds', s.dr || '—');
-        }
-        if (prefix === 'cr') {
-          set('cr-gp', s.g + s.a || '—');
-          set('cr-gp-avg', avg(s.g + s.a, arr.length));
-          set('cr-cards', s.y + ' / ' + (s.sy + s.dr));
-        }
-      }
-      var season = mine.filter(function (m) { return String(m.season) === SEASON; });
-      var st = agg(season);
-      set('st-matches', season.length || '—');
-      set('st-goals', st.g || '—');
-      set('st-assists', st.a || '—');
-      set('st-yellows', st.y || '—');
-      show('fs', season, true);
-      show('cr', mine, false);
+      function startsOf(arr) { return arr.filter(function (m) { return (m.lineup || []).indexOf(ID) > -1; }).length; }
 
-      function row(m) {
-        var res = m.gf === m.ga ? ['d', 'Н'] : ((m.home ? m.gf > m.ga : m.gf < m.ga) ? ['w', 'В'] : ['l', 'П']);
-        return '<a class="fco-mrow" href="' + m.url + '"><span class="d">' + m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4) + '</span><span class="o">' + m.opponent + '<br><span class="t">' + (m.tournament || '') + '</span></span><span class="sc">' + m.gf + ' : ' + m.ga + '</span><span class="fco-res ' + res[0] + '">' + res[1] + '</span></a>';
+      function show(prefix, arr) {
+        var s = agg(arr);
+        var st = startsOf(arr);
+        set(prefix + '-matches', arr.length || '—');
+        set(prefix + '-starts', st || '—');
+        set(prefix + '-subs', (arr.length - st) || '—');
+        set(prefix + '-goals', s.g || '—');
+        set(prefix + '-goals-avg', avg(s.g, arr.length));
+        set(prefix + '-assists', s.a || '—');
+        set(prefix + '-assists-avg', avg(s.a, arr.length));
+        set(prefix + '-gp', (s.g + s.a) || '—');
+        set(prefix + '-gp-avg', avg(s.g + s.a, arr.length));
+        set(prefix + '-yellows', s.y || '—');
+        set(prefix + '-yellows-avg', avg(s.y, arr.length));
+        set(prefix + '-second-yellows', s.sy || '—');
+        set(prefix + '-direct-reds', s.dr || '—');
       }
-      var desc = mine.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+      var season = mine.filter(function (m) { return String(m.season) === SEASON; });
+      var sS = agg(season);
+      set('st-matches', season.length || '—');
+      set('st-goals', sS.g || '—');
+      set('st-assists', sS.a || '—');
+      set('st-yellows', sS.y || '—');
+      show('fs', season);
+      show('cr', mine);
+
+      function res(m) {
+        if (m.gf === m.ga) return ['d', 'Н'];
+        if (m.home ? m.gf > m.ga : m.gf < m.ga) return ['w', 'В'];
+        return ['l', 'П'];
+      }
+      function row(m) {
+        var r = res(m);
+        return '<a class="fco-mrow" href="' + m.url + '">' +
+          '<span class="d">' + m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4) + '</span>' +
+          '<span class="o">' + m.opponent + '<br><span class="t">' + (m.tournament || '') + '</span></span>' +
+          '<span class="sc">' + m.gf + ' : ' + m.ga + '</span>' +
+          '<span class="fco-res ' + r[0] + '">' + r[1] + '</span></a>';
+      }
+
+      var desc = mine.slice().reverse();
       var rec = document.getElementById('fco-recent');
       if (rec) rec.innerHTML = desc.slice(0, 5).map(row).join('') || '<p style="color:#777;">Матчей пока нет.</p>';
       var all = document.getElementById('fco-allmatches');
