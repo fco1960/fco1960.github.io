@@ -79,72 +79,69 @@
 
     {% if page.lineup and page.lineup.size > 0 %}
     <h2 class="m-section-title">Состав «Орла»</h2>
-    <div class="m-lineup">
-      {% for p in page.lineup %}
-        <span class="m-player">{{ p }}</span>
-      {% endfor %}
-    </div>
-    {% endif %}
+{% assign PL = site.data.players %}
+{% assign best = "" %}
+{% for pl in PL %}{% if pl.id == page.best_player %}{% assign best = pl %}{% endif %}{% endfor %}
+{% if best != "" %}
+<div class="m-rating">
+  {% if page.rating %}<span class="m-rating-badge">Рейтинг: {{ page.rating }}</span>{% endif %}
+  <span class="m-best-player">★ Лучший игрок: <a style="color:inherit;" href="{{ best.url }}">{{ best.name }}</a></span>
+</div>
+{% endif %}
 
-    {% if page.subs and page.subs.size > 0 %}
-    <h2 class="m-section-title">Замены</h2>
-    <ul class="m-subs">
-      {% for s in page.subs %}
-      <li class="m-sub">
-        <span class="min">{{ s.minute }}'</span>
-        <span>{{ s.player_out }} → {{ s.player }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+<h2 class="m-section-title">Состав «Орла»{% if page.formation %} · {{ page.formation }}{% endif %}</h2>
 
-    {% if page.events and page.events.size > 0 %}
-    <h2 class="m-section-title">События</h2>
-    <ul class="m-events">
-      {% for e in page.events %}
-      <li class="m-event {{ e.type }} {% if e.team == 'opponent' %}team-opponent{% else %}team-orel{% endif %}">
-        <span class="min">{{ e.minute }}'</span>
-        <span>
-          {% if e.type == "goal" %}
-            Гол: {{ e.player }}{% if e.assist %} (ассист: {{ e.assist }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}
-          {% elsif e.type == "yellow" %}
-            Жёлтая: {{ e.player }}
-          {% elsif e.type == "red" %}
-            Красная: {{ e.player }}{% if e.detail %} ({{ e.detail }}){% endif %}
-          {% elsif e.type == "substitution" %}
-            Замена: {{ e.player_out }} → {{ e.player_in }}
-          {% elsif e.type == "penalty_won" %}
-            Заработан пенальти: {{ e.player }}
-          {% else %}
-            {{ e.type }}: {{ e.player }}
-          {% endif %}
-          {% if e.team == "opponent" %}<span class="team-tag">(соперник)</span>{% endif %}
-        </span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% else %}
-    <p>Протокол матча пока не заполнен — известен только результат.</p>
-    {% endif %}
-
-    {% if page.protocol_url %}
-    <a class="m-protocol" href="{{ page.protocol_url }}" target="_blank" rel="noopener">
-      Официальный протокол ↗
-    </a>
-    {% endif %}
-
-    {% if page.telegram_post_url %}
-    <a class="m-telegram" href="{{ page.telegram_post_url }}" target="_blank" rel="noopener">
-      Пост с голосованием в Telegram ↗
-    </a>
-    {% endif %}
-
-    {% if page.notes %}
-    <div class="m-notes">
-      <strong>Примечание:</strong> {{ page.notes }}
-    </div>
-    {% endif %}
+{% if page.start %}
+  {% for grp in page.start %}
+  <div class="m-lineup" style="margin-bottom:6px;">
+    <span style="font-size:0.75em; color:#777; width:44px; flex-shrink:0;">{{ grp[0] }}</span>
+    {% for pid in grp[1] %}
+      {% assign chip = "" %}{% assign chip_url = "" %}
+      {% for pl in PL %}{% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}{% endfor %}
+      {% if chip == "" %}
+        <span class="m-player">{{ pid }}</span>
+      {% else %}
+        <a class="m-player" style="text-decoration:none; color:#1b5e20;" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}</a>
+      {% endif %}
+    {% endfor %}
   </div>
+  {% endfor %}
+{% else %}
+  <div class="m-lineup">{% for pid in page.lineup %}{% assign chip = "" %}{% for pl in PL %}{% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}{% endfor %}<a class="m-player" style="text-decoration:none; color:#1b5e20;" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}</a>{% endfor %}</div>
+{% endif %}
 
-</body>
-</html>
+{% if page.subs %}
+<h2 class="m-section-title">Замены</h2>
+<ul class="m-subs">
+  {% for s in page.subs %}
+  {% assign out_n = s.player_out %}{% assign in_n = s.player %}
+  {% for pl in PL %}{% if pl.id == s.player_out %}{% assign out_n = pl.name %}{% endif %}{% if pl.id == s.player %}{% assign in_n = pl.name %}{% endif %}{% endfor %}
+  <li class="m-sub"><span class="min">{{ s.minute }}'</span><span><a style="color:inherit; text-decoration:none;" href="/players/{{ s.player_out }}/" >{{ out_n }}</a> → <a style="color:inherit; text-decoration:none; font-weight:600;" href="/players/{{ s.player }}/">{{ in_n }}</a></span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if page.events %}
+<h2 class="m-section-title">События</h2>
+<ul class="m-events">
+  {% for e in page.events %}
+  {% assign en = e.player %}
+  {% if e.team != "opponent" %}{% for pl in PL %}{% if pl.id == e.player %}{% assign en = pl.name %}{% endif %}{% endfor %}{% endif %}
+  <li class="m-event {{ e.type }} {% if e.team == 'opponent' %}team-opponent{% else %}team-orel{% endif %}">
+    <span class="min">{{ e.minute }}'</span>
+    <span>
+      {% if e.type == "goal" %}Гол: {{ en }}{% if e.assist %}{% assign as_n = e.assist %}{% for pl in PL %}{% if pl.id == e.assist %}{% assign as_n = pl.name %}{% endif %}{% endfor %} (ассист: {{ as_n }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}
+      {% elsif e.type == "yellow" %}Жёлтая: {{ en }}
+      {% elsif e.type == "red" %}Красная: {{ en }}{% if e.detail %} ({{ e.detail }}){% endif %}
+      {% elsif e.type == "substitution" %}Замена: {{ en }} → {{ e.player_in }}
+      {% elsif e.type == "penalty_won" %}Заработан пенальти: {{ en }}
+      {% else %}{{ e.type }}: {{ en }}
+      {% endif %}
+      {% if e.team == "opponent" %}<span class="team-tag">(соперник)</span>{% endif %}
+    </span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Протокол матча пока не заполнен — известен только результат.</p>
+{% endif %}
