@@ -13,21 +13,21 @@ layout: single
 
   .fco-hero { position: relative; width: 100vw; left: 50%; transform: translateX(-50%); box-sizing: border-box; margin-bottom: 40px; padding: 70px 8vw; min-height: 340px; display: flex; flex-direction: column; justify-content: center; color: #fff; font-family: 'Russo One', 'Anton', 'Impact', sans-serif; background: radial-gradient(circle at 82% 25%, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0) 28%), radial-gradient(circle at 60% 90%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 22%), linear-gradient(100deg, #0f3d16 0%, #1b5e20 45%, #2e7d32 80%, #388e3c 100%); }
 
-  .fco-top { display: flex; align-items: stretch; gap: 16px; position: relative; z-index: 2; }
+  .fco-top { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; }
+  .fco-left { display: flex; align-items: stretch; gap: 16px; flex: 1; min-width: 0; }
   .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; display: flex; align-items: center; }
   .fco-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; }
 
-  .fco-marks { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; margin-left: 10px; flex-shrink: 0; align-self: stretch; }
-
+  .fco-marks { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 6px; margin-left: 10px; flex-shrink: 0; }
   .fco-mf-wrap { position: relative; display: inline-block; }
   .fco-mf { font-size: 0.95em; letter-spacing: 1px; color: #9ff0c8; line-height: 1; cursor: default; outline: none; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
   .fco-mf:hover, .fco-mf:focus { color: #fff; }
   .fco-mf-tip { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 10px; width: 320px; max-width: 76vw; padding: 12px 14px; background: #fff; color: #222; border: 1px solid #c8e6c9; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 400; line-height: 1.45; text-align: left; z-index: 50; }
   .fco-mf-tip strong { color: #1b5e20; }
   .fco-mf-wrap:hover .fco-mf-tip, .fco-mf-wrap:focus-within .fco-mf-tip { display: block; }
-  .fco-academy-logo { display: block; height: 30px; width: auto; object-fit: contain; opacity: 0.95; margin-top: 2px; }
+  .fco-academy-logo { display: block; height: 30px; width: auto; object-fit: contain; opacity: 0.95; }
 
   .fco-photo { width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 3px solid rgba(255,255,255,0.4); margin-left: auto; display: flex; align-items: center; justify-content: center; font-size: 2.6em; flex-shrink: 0; overflow: hidden; }
   .fco-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -45,7 +45,6 @@ layout: single
   .fco-fs-row:first-child { border-top: none; }
   .fco-fs-row b { color: #1b5e20; font-variant-numeric: tabular-nums; }
   .fco-fs-row small { color: #666; font-weight: 400; font-size: 0.85em; }
-  .fco-fs-head { padding: 8px 4px 6px; color: #1b5e20; font-weight: 700; }
 
   .fco-info { max-width: 900px; margin: 0 auto; border: 1px solid #d8e8d8; background: #fafcfa; border-radius: 10px; padding: 22px 26px; }
   .fco-info-row { display: flex; gap: 40px; flex-wrap: wrap; }
@@ -89,10 +88,12 @@ layout: single
   @media (max-width: 600px) {
     .fco-hero { padding: 45px 8vw; min-height: 250px; }
     .fco-top { gap: 10px; }
+    .fco-left { gap: 10px; }
     .fco-num { font-size: 3.6em; }
     .fco-first { font-size: 1.1em; }
     .fco-last { font-size: 1.9em; }
-    .fco-marks { margin-left: 8px; }
+    .fco-marks { margin-left: 6px; }
+    .fco-academy-logo { height: 22px; }
     .fco-photo { width: 110px; height: 110px; }
     .fco-stats-group { grid-template-columns: repeat(2, 1fr); }
     .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
@@ -105,31 +106,33 @@ layout: single
 
 <div class="fco-hero">
   <div class="fco-top">
-    <div class="fco-num">{{ p.number }}</div>
-    <div class="fco-name">
-      <div class="fco-first">{{ p.first_name }}</div>
-      <div class="fco-last">{{ p.last_name }}</div>
-    </div>
+    <div class="fco-left">
+      <div class="fco-num">{{ p.number }}</div>
+      <div class="fco-name">
+        <div class="fco-first">{{ p.first_name }}</div>
+        <div class="fco-last">{{ p.last_name }}</div>
+      </div>
 
-    {% if p.academy or p.birthdate %}
-    <div class="fco-marks">
-      {% if p.birthdate %}
-      <span class="fco-mf-wrap">
-        <span class="fco-mf" id="mf-badge" style="display:none;" tabindex="0"
-              data-birthyear="{{ p.birthdate | slice: 0, 4 }}"
-              data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
-        <span class="fco-mf-tip" role="tooltip">
-          <strong>Молодой футболист («лимитчик»)</strong> — игрок, которому в год проведения турнира исполняется не более 22 лет и который имеет право выступать за сборные России. В сезоне {{ site.data.site.season }} Второй лиги «Б» — футболист не старше {{ site.data.site.season | minus: 22 }} года рождения. На протяжении всего матча на поле должно находиться не менее 2 игроков с этим статусом.
+      {% if p.academy or p.birthdate %}
+      <div class="fco-marks">
+        {% if p.birthdate %}
+        <span class="fco-mf-wrap">
+          <span class="fco-mf" id="mf-badge" style="display:none;" tabindex="0"
+                data-birthyear="{{ p.birthdate | slice: 0, 4 }}"
+                data-cutoff="{{ site.data.site.season | minus: 22 }}">МФ</span>
+          <span class="fco-mf-tip" role="tooltip">
+            <strong>Молодой футболист («лимитчик»)</strong> — игрок, которому в год проведения турнира исполняется не более 22 лет и который имеет право выступать за сборные России. В сезоне {{ site.data.site.season }} Второй лиги «Б» — футболист не старше {{ site.data.site.season | minus: 22 }} года рождения. На протяжении всего матча на поле должно находиться не менее 2 игроков с этим статусом.
+          </span>
         </span>
-      </span>
-      {% endif %}
-      {% if p.academy %}
-      <a href="/academy/" title="Академия им. Ю.П. Сёмина">
-        <img class="fco-academy-logo" src="/assets/images/afs.png" alt="Академия им. Ю.П. Сёмина" onerror="this.style.display='none';">
-      </a>
+        {% endif %}
+        {% if p.academy %}
+        <a href="/academy/" title="Академия им. Ю.П. Сёмина">
+          <img class="fco-academy-logo" src="/assets/images/afs.png" alt="Академия им. Ю.П. Сёмина" onerror="this.style.display='none';">
+        </a>
+        {% endif %}
+      </div>
       {% endif %}
     </div>
-    {% endif %}
 
     <div class="fco-photo">
       {% if p.photo %}
@@ -293,6 +296,7 @@ layout: single
         var s = agg(arr);
         var st = startsOf(arr);
         set(prefix + '-matches', arr.length || '—');
+        set(prefix + '-squad', arr.length || '—');
         set(prefix + '-starts', st || '—');
         set(prefix + '-subs', (arr.length - st) || '—');
         set(prefix + '-goals', s.g || '—');
@@ -315,6 +319,7 @@ layout: single
       set('st-yellows', sS.y || '—');
       show('fs', season);
       show('cr', mine);
+      set('fs-team-matches', games.filter(function (m) { return String(m.season) === SEASON; }).length || '—');
 
       function res(m) {
         if (m.gf === m.ga) return ['d', 'Н'];
