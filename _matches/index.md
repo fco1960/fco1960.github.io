@@ -93,7 +93,7 @@ permalink: /matches/
 <div class="ml-wrap">
   <div class="ml-title">Матчи</div>
 
-  {% assign matches = site.matches | sort: "date" | reverse %}
+  {% assign matches = site.matches | where_exp: "m", "m.opponent_id != nil" | sort: "date" | reverse %}
   {% if matches.size > 0 %}
   <div class="ml-list">
     {% for m in matches %}
