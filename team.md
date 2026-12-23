@@ -220,14 +220,16 @@ sidebar: false
   .tsm-first { font-weight: 400; display: block; }
   .tsm-last { font-weight: 700; display: block; }
 
-  .tsm-photo {
-    position: relative;
-    z-index: 1;
+    .tsm-photo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     width: 100%;
-    height: 62px;
+    height: 74px;
     object-fit: cover;
-    object-position: top center;
-    margin-top: auto;
+    object-position: center top;
+    z-index: 1;
   }
 
   /* Статус-бейдж */
