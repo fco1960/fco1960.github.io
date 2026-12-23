@@ -180,6 +180,7 @@
   academy: false
   joined: ""
   photo: ""
+  captain: true
 
 - id: nabatov
   name: "Эмрах Набатов"
