@@ -3,10 +3,11 @@ permalink: /data/matches.json
 layout: null
 ---
 [
+{% assign played = site.matches | where: "status", "played" %}
 {% for m in site.matches %}{
   "date": "{{ m.date | date: "%Y-%m-%d" }}",
   "season": "{{ m.season }}",
-  "era": "{{ m.era | default: "modern" }}",
+  "level": {{ m.level | jsonify }},
   "tournament": {{ m.tournament | jsonify }},
   "stage": {{ m.stage | jsonify }},
   "opponent": {{ m.opponent_id | jsonify }},
