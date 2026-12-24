@@ -63,9 +63,9 @@ sidebar: false
 
   var ALL = [];
   function res(m) {
-  if (m.gf === m.ga) return 'Н';
-  return m.gf > m.ga ? 'В' : 'П';
-}
+    if (m.gf === m.ga) return 'Н';
+    return m.gf > m.ga ? 'В' : 'П';
+  }
 
   function ptsFor(m) {
     var y = +m.date.slice(0, 4);
