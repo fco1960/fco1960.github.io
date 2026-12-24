@@ -48,6 +48,7 @@ permalink: /records/
       <option value="ussr">СССР (1960–1991)</option>
       <option value="russia">Россия (с 1992, включая новейшую)</option>
     </select>
+    <select id="f-season"><option value="all">Все сезоны</option></select>
     <select id="f-modern">
       <option value="all">Все годы</option>
       <option value="on">Только новейшая история (с 2024)</option>
@@ -76,11 +77,20 @@ permalink: /records/
   <div class="rc-sec">Крупнейшие поражения</div>
   <div id="rc-losses"></div>
 
+  <div class="rc-sec">Больше всего забитых за матч</div>
+  <div id="rc-gf"></div>
+
+  <div class="rc-sec">Больше всего пропущенных за матч</div>
+  <div id="rc-ga"></div>
+
   <div class="rc-sec">Самые результативные матчи</div>
   <div id="rc-scoring"></div>
 
   <div class="rc-sec">Рекорды посещаемости</div>
   <div id="rc-attendance"></div>
+
+  <div class="rc-sec">Топ по рейтингу матча</div>
+  <div id="rc-rating"></div>
 </div>
 
 <script>
@@ -88,9 +98,9 @@ permalink: /records/
   var ALL = [];
 
   function res(m) {
-  if (m.gf === m.ga) return 'Н';
-  return m.gf > m.ga ? 'В' : 'П';
-}
+    if (m.gf === m.ga) return 'Н';
+    return m.gf > m.ga ? 'В' : 'П';
+  }
 
   function ds(m) { return m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4); }
   function pl(n, f) {
@@ -109,6 +119,7 @@ permalink: /records/
       m._modern = y >= 2024;
       m._cent = y < 2000 ? '20' : '21';
     });
+
     var seen = {};
     ALL.forEach(function (m) { if (m.tournament) seen[m.tournament] = 1; });
     var sel = document.getElementById('f-tournament');
@@ -117,7 +128,17 @@ permalink: /records/
       o.value = t; o.textContent = t;
       sel.appendChild(o);
     });
-    ['f-side', 'f-period', 'f-modern', 'f-century', 'f-tournament', 'f-level'].forEach(function (id) {
+
+    var seasons = {};
+    ALL.forEach(function (m) { if (m.season) seasons[m.season] = 1; });
+    var selS = document.getElementById('f-season');
+    Object.keys(seasons).sort().reverse().forEach(function (s) {
+      var o = document.createElement('option');
+      o.value = s; o.textContent = 'Сезон ' + s;
+      selS.appendChild(o);
+    });
+
+    ['f-side', 'f-period', 'f-season', 'f-modern', 'f-century', 'f-tournament', 'f-level'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', render);
     });
     render();
@@ -126,6 +147,7 @@ permalink: /records/
   function current() {
     var side = document.getElementById('f-side').value;
     var period = document.getElementById('f-period').value;
+    var season = document.getElementById('f-season').value;
     var modern = document.getElementById('f-modern').value;
     var cent = document.getElementById('f-century').value;
     var tour = document.getElementById('f-tournament').value;
@@ -134,6 +156,7 @@ permalink: /records/
       if (side === 'home' && !m.home) return false;
       if (side === 'away' && m.home) return false;
       if (period !== 'all' && m._period !== period) return false;
+      if (season !== 'all' && String(m.season) !== season) return false;
       if (modern === 'on' && !m._modern) return false;
       if (cent !== 'all' && m._cent !== cent) return false;
       if (tour !== 'all' && m.tournament !== tour) return false;
@@ -215,8 +238,11 @@ permalink: /records/
     streaks(list);
     topList('rc-wins', list.filter(function (m) { return m.gf > m.ga; }), function (m) { return m.gf - m.ga; });
     topList('rc-losses', list.filter(function (m) { return m.ga > m.gf; }), function (m) { return m.ga - m.gf; });
+    topList('rc-gf', list, function (m) { return m.gf; });
+    topList('rc-ga', list, function (m) { return m.ga; });
     topList('rc-scoring', list, function (m) { return m.gf + m.ga; });
     topList('rc-attendance', list.filter(function (m) { return m.attendance; }), function (m) { return m.attendance; }, 'зрит.');
+    topList('rc-rating', list.filter(function (m) { return m.rating; }), function (m) { return m.rating; }, 'рейтинг');
   }
 })();
 </script>
