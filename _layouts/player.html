@@ -15,22 +15,24 @@ layout: single
 
   .fco-top { display: flex; align-items: center; gap: 16px; position: relative; z-index: 2; }
   .fco-identity { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; }
-  .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; }
+  .fco-num { font-size: 5.2em; line-height: 0.72; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
   .fco-name-marks { display: flex; align-items: stretch; gap: 14px; flex: 1; min-width: 0; }
-.fco-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-
-  .fco-marks {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;  /* МФ к верху, лого к низу */
-  align-items: center;
-  flex-shrink: 0;
-  padding: 0;
-}
-  .fco-mf-wrap { position: relative; display: inline-block; line-height: 1; }
-  .fco-mf { font-size: 1.15em; letter-spacing: 1px; color: #9ff0c8; line-height: 1; cursor: default; outline: none; text-shadow: 0 1px 2px rgba(0,0,0,0.15); display: block; }
+  .fco-name { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 2px 0; }
   .fco-first { font-size: 1.4em; line-height: 0.95; text-transform: uppercase; letter-spacing: 2px; }
   .fco-last { font-size: 2.9em; line-height: 0.92; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* МФ сверху, лого снизу — по всей высоте имени+фамилии */
+  .fco-marks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0;
+    margin-left: 14px;
+  }
+  .fco-mf-wrap { position: relative; display: inline-block; line-height: 1; }
+  .fco-mf { font-size: 1.15em; letter-spacing: 1px; color: #9ff0c8; line-height: 1; cursor: default; outline: none; text-shadow: 0 1px 2px rgba(0,0,0,0.15); display: block; }
   .fco-mf:hover, .fco-mf:focus { color: #fff; }
   .fco-mf-tip { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 10px; width: 320px; max-width: 76vw; padding: 12px 14px; background: #fff; color: #222; border: 1px solid #c8e6c9; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.18); font-family: system-ui, sans-serif; font-size: 0.78rem; font-weight: 400; line-height: 1.45; text-align: left; z-index: 50; }
   .fco-mf-tip strong { color: #1b5e20; }
@@ -84,8 +86,27 @@ layout: single
   .fco-mrow .o { flex: 1; font-weight: 600; color: #1b5e20; min-width: 0; }
   .fco-mrow .t { font-size: 0.8em; color: #888; font-weight: 400; }
   .fco-mrow .sc { font-family: 'Russo One', Impact, sans-serif; flex-shrink: 0; }
-  .fco-res { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85em; color: #fff; flex-shrink: 0; }
-  .fco-res.w { background: #1b5e20; } .fco-res.d { background: #8a8a8a; } .fco-res.l { background: #c62828; }
+
+  /* Кружок результата — жёстко круглый */
+  .fco-res {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    line-height: 1;
+    color: #fff;
+  }
+  .fco-res.w { background: #1b5e20; }
+  .fco-res.d { background: #8a8a8a; }
+  .fco-res.l { background: #c62828; }
 
   .fco-links { max-width: 900px; margin: 24px auto 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-family: system-ui, sans-serif; }
   .fco-links a { padding: 8px 18px; border: 1px solid #c8e6c9; border-radius: 999px; color: #1b5e20; text-decoration: none; font-size: 0.88em; font-weight: 600; background: #fff; transition: background 0.2s, color 0.2s; }
@@ -106,7 +127,8 @@ layout: single
     .fco-first { font-size: 1.1em; }
     .fco-last { font-size: 1.9em; }
     .fco-marks { padding: 0; gap: 0; }
-    .fco-academy-logo { height: 22px; margin-top: -1px; }
+    .fco-mf { font-size: 1em; }
+    .fco-academy-logo { height: 26px; }
     .fco-photo { width: 110px; height: 110px; }
     .fco-stats-group { grid-template-columns: repeat(2, 1fr); }
     .fco-info-item { border-right: none; flex: 1 1 100%; padding-right: 0; }
@@ -360,7 +382,7 @@ layout: single
         if (m.gf > m.ga) return ['w', 'В'];
         return ['l', 'П'];
       }
-            function row(m) {
+      function row(m) {
         var r = res(m);
         return '<a class="fco-mrow" href="' + m.url + '">' +
           '<span class="d">' + m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4) + '</span>' +
