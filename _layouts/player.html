@@ -353,9 +353,20 @@ layout: single
         if (m.gf > m.ga) return ['w', 'В'];
         return ['l', 'П'];
       }
-      function row(m) {
+            function row(m) {
         var r = res(m);
         return '<a class="fco-mrow" href="' + m.url + '">' +
           '<span class="d">' + m.date.slice(8, 10) + '.' + m.date.slice(5, 7) + '.' + m.date.slice(0, 4) + '</span>' +
           '<span class="o">' + m.opponent + '<br><span class="t">' + (m.tournament || '') + '</span></span>' +
- 
+          '<span class="sc">' + m.gf + ' : ' + m.ga + '</span>' +
+          '<span class="fco-res ' + r[0] + '">' + r[1] + '</span></a>';
+      }
+
+      var desc = mine.slice().reverse();
+      var rec = document.getElementById('fco-recent');
+      if (rec) rec.innerHTML = desc.slice(0, 5).map(row).join('') || '<p style="color:#777;">Матчей пока нет.</p>';
+      var all = document.getElementById('fco-allmatches');
+      if (all) all.innerHTML = desc.map(row).join('') || '<p style="color:#777;">Матчей пока нет.</p>';
+    });
+  })();
+</script>
