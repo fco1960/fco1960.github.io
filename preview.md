@@ -65,7 +65,7 @@ permalink: /preview/
           <a class="ontvf-text-link" href="{{ '/team/' | relative_url }}">Весь состав →</a>
         </div>
         {% if featured_player %}
-        <a class="ontvf-player-feature" href="{{ featured_player.url | relative_url }}">
+        <article class="ontvf-player-feature">
           <div class="ontvf-player-photo">
             <img src="{{ featured_player.photo | relative_url }}" alt="{{ featured_player.name }}" onerror="this.style.display='none';">
             <span class="ontvf-player-number">{{ featured_player.number }}</span>
@@ -76,15 +76,15 @@ permalink: /preview/
               {% assign player_birthyear = featured_player.birthdate | slice: 0, 4 | plus: 0 %}
               {% if player_birthyear >= mf_cutoff %}<span class="ontvf-tag ontvf-tag--mf">МФ · статус ФНЛ</span>{% endif %}
               {% if featured_player.academy %}
-                <span class="ontvf-academy-mark"><img src="{{ '/assets/images/afs.png' | relative_url }}" alt=""> Воспитанник Академии им. Ю.П. Сёмина</span>
+                <a class="ontvf-academy-mark" href="{{ '/academy/' | relative_url }}" title="Перейти в раздел Академии им. Ю.П. Сёмина"><img src="{{ '/assets/images/afs.png' | relative_url }}" alt=""> Воспитанник Академии им. Ю.П. Сёмина</a>
               {% endif %}
             </div>
-            <div class="ontvf-player-name">{{ featured_player.first_name }}<strong>{{ featured_player.last_name }}</strong></div>
+            <a class="ontvf-player-name ontvf-player-name-link" href="{{ featured_player.url | relative_url }}">{{ featured_player.first_name }}<strong>{{ featured_player.last_name }}</strong></a>
             <p>Профиль футболиста, статистика, матчи и личная история в составе «Орла».</p>
-            <span class="ontvf-player-link">Открыть профиль →</span>
+            <a class="ontvf-player-link" href="{{ featured_player.url | relative_url }}">Открыть профиль →</a>
           </div>
           <div class="ontvf-player-crest"><img src="{{ '/FC_Orel_Logo.svg' | relative_url }}" alt=""></div>
-        </a>
+        </article>
         {% endif %}
       </div>
     </section>
