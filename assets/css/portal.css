@@ -22,7 +22,7 @@
 .ontvf-hero{
  position:relative;isolation:isolate;padding:clamp(48px,8vw,100px) 0 64px;
  background-color:#176b3a;
- background-image:linear-gradient(90deg,rgba(5,35,19,.78),rgba(8,55,29,.46)),url('/assets/images/eagles_pattern_green.png');
+ background-image:linear-gradient(90deg,rgba(5,35,19,.80),rgba(8,55,29,.42)),url('/assets/images/eagles-pattern-large.png');
  background-size:cover;background-position:center;
 }
 .ontvf-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 82% 18%,#62c78944,transparent 35%),linear-gradient(120deg,#06261655,transparent 70%)}
@@ -41,7 +41,7 @@
 .ontvf-hero-aside p{margin:0;font-size:.85rem}
 .ontvf-section{padding:50px 0;background:#0d2d1d}
 .ontvf-section--paper{background:var(--paper);color:var(--ink)}
-.ontvf-section--green{background-color:#176b3a;background-image:linear-gradient(90deg,#0b4828d9,#176b3ad9),url('/assets/images/eagles_pattern_green.png');background-size:cover;background-position:center}
+.ontvf-section--green{background-color:#176b3a;background-image:linear-gradient(90deg,#0b4828d9,#176b3ad9),url('/assets/images/eagles-pattern-small.png');background-size:cover;background-position:center}
 .ontvf-section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
 .ontvf-section-head h2{margin:5px 0 0;font:clamp(1.7rem,4vw,2.7rem)/1.05 'Russo One',sans-serif;text-transform:uppercase}
 .ontvf-section-head p{margin:0;color:#7a877d;font-size:.85rem}
@@ -75,7 +75,7 @@
 .ontvf-player-crest img{width:100%;height:auto;object-fit:contain}
 .ontvf-editorial-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
 .ontvf-editorial-card{min-height:220px;padding:24px;border:1px solid #ffffff35;border-radius:14px;background:#062c1c99;display:flex;flex-direction:column;align-items:flex-start}
-.ontvf-editorial-card--main{background-image:linear-gradient(110deg,#082e1edc,#176b3acc),url('/assets/images/eagles_pattern_green.png');background-size:cover;background-position:center}
+.ontvf-editorial-card--main{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(110deg,#082e1edc,#176b3acc),url('/assets/images/eagles-pattern-small.png');background-size:cover;background-position:center}\n.ontvf-editorial-card--main:after{content:'';position:absolute;inset:0;z-index:-1;background:url('/assets/images/eagles-pattern-large-no-fone.png') no-repeat 95% 50%/auto 115%;opacity:.18;pointer-events:none}
 .ontvf-editorial-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#b9efc9;font-weight:800}
 .ontvf-editorial-card h3{margin:18px 0 8px;font:clamp(1.4rem,3vw,2.3rem)/1.1 'Russo One',sans-serif;text-transform:uppercase}
 .ontvf-editorial-card p{color:#d1e5d6;line-height:1.55;font-size:.87rem}
@@ -92,3 +92,24 @@
 @media(max-width:800px){.ontvf-header{flex-wrap:wrap}.ontvf-brand{flex:1}.ontvf-menu{display:block}.ontvf-nav{display:none;width:100%;padding:5px 0}.ontvf-nav.is-open{display:flex}.ontvf-hero-grid{grid-template-columns:1fr}.ontvf-hero-aside{max-width:440px}.ontvf-player-feature{grid-template-columns:150px 1fr}.ontvf-player-photo{height:190px}.ontvf-player-crest{display:none}.ontvf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ontvf-shell{width:calc(100% - 28px)}.ontvf-section{padding:38px 0}.ontvf-section-head{align-items:flex-start;flex-direction:column}.ontvf-match-main{gap:8px;padding:20px 10px}.ontvf-match-team{flex-direction:column;text-align:center;font-size:.78rem;gap:7px}.ontvf-match-team:last-child{text-align:center}.ontvf-match-team img,.ontvf-opponent-mark{width:48px;height:48px}.ontvf-match-foot{flex-direction:column}.ontvf-player-feature{grid-template-columns:100px 1fr;gap:13px;padding:13px}.ontvf-player-photo{height:145px}.ontvf-player-name{font-size:1.55rem}.ontvf-academy-mark{font-size:.65rem}.ontvf-academy-mark img{width:23px;height:23px}.ontvf-editorial-grid,.ontvf-grid{grid-template-columns:1fr}.ontvf-editorial-card{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.ontvf-preview *{transition:none!important}}
+
+
+/* Авторские варианты паттерна: прозрачные орлы можно накладывать на любые фирменные цвета. */
+.ontvf-hero,
+.ontvf-section--green,
+.ontvf-editorial-card--main {
+  background-repeat: no-repeat, repeat;
+}
+.ontvf-hero {
+  background-size: cover, cover;
+}
+.ontvf-section--green {
+  background-size: cover, cover;
+}
+@media (max-width: 700px) {
+  .ontvf-editorial-card--main:after {
+    background-position: 100% 100%;
+    background-size: auto 82%;
+    opacity: .13;
+  }
+}
