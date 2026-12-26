@@ -29,7 +29,7 @@ permalink: /preview/
   <section class="ontvf-hero">
     <div class="ontvf-shell ontvf-hero-grid">
       <div>
-        <div class="ontvf-kicker">Орлы не только во Франкфурте · с 16 марта 2024</div>
+        <div class="ontvf-kicker">ОНТВФ · независимое фанатское медиа</div>
         <h1>ОРЁЛ.<br><em>НАША ИСТОРИЯ.</em></h1>
         <p>Матчи, люди, цифры и большая футбольная история Орла — с 1960 года. Независимый взгляд болельщиков, архив и статистика в одном месте.</p>
         <div class="ontvf-actions">
@@ -106,7 +106,7 @@ permalink: /preview/
             <div class="ontvf-editorial-label">Публикация ОНТВФ</div>
             <h3>Матчевый архив</h3>
             <p>Протоколы и публикации канала связаны с матчами в базе сайта.</p>
-            <a href="https://t.me/eagles_in_Orel/5659" target="_blank" rel="noopener">Открыть публикацию №5659 ↗</a>
+            <a href="https://t.me/eagles_in_Orel" target="_blank" rel="noopener">Открыть Telegram ОНТВФ ↗</a>
           </article>
         </div>
       </div>
