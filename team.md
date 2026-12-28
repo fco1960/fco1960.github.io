@@ -342,7 +342,7 @@ sidebar: false
     {% endif %}
   {% endfor %}
 
-  {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == '' and p.active != false" %}
+  {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == ''" %}
   {% if ungrouped.size > 0 %}
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>
