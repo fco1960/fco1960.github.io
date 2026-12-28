@@ -305,12 +305,13 @@ sidebar: false
 
   {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
-    {% assign group_players = site.data.players | where_exp: "p", "p.position_group == group and p.active != false" | sort: "number_int" %}
+    {% assign group_players = site.data.players | where: "position_group", group | sort: "number_int" %}
     {% if group_players.size > 0 %}
     <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
       <div class="tsm-row">
         {% for p in group_players %}
+          {% unless p.active == false %}
           <a class="tsm-card" href="{{ p.url | default: '#' }}">
             <div class="tsm-shield">
               <div class="tsm-name">
@@ -334,6 +335,7 @@ sidebar: false
 
             </div>
           </a>
+          {% endunless %}
         {% endfor %}
       </div>
     </div>
