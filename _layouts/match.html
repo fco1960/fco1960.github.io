@@ -82,8 +82,13 @@
       <span class="sep">·</span>
       <span>{{ away_n }}</span>
     </div>
-    {% if page.attendance %}
-    <div class="m-meta">Зрителей: {{ page.attendance }}</div>
+    {% if page.kickoff_time or page.stadium or page.referee or page.attendance or page.attendance_label %}
+    <div class="m-meta">
+      {% if page.kickoff_time %}Начало: {{ page.kickoff_time }}{% endif %}
+      {% if page.stadium %}{% if page.kickoff_time %} · {% endif %}Стадион: {{ page.stadium }}{% endif %}
+      {% if page.referee %} · Главный арбитр: {{ page.referee }}{% endif %}
+      {% if page.attendance_label or page.attendance %} · Зрителей: {{ page.attendance_label | default: page.attendance }}{% endif %}
+    </div>
     {% endif %}
   </div>
 
@@ -142,6 +147,23 @@
         </div>
       </div>
     {% endif %}
+
+
+    {% unless page.lineup and page.lineup.size > 0 %}
+      <p>Стартовый состав «Орла» не восстановлен по доступной транскрипции.</p>
+    {% endunless %}
+    <h2 class="m-section-title">Запасные «Орла»</h2>
+    {% if page.bench %}
+    <div class="m-line-row">
+      {% for pid in page.bench %}
+        {% assign chip = false %}{% assign chip_url = false %}{% assign chip_num = false %}
+        {% for pl in site.data.players %}
+          {% if pl.id == pid %}{% assign chip = pl.name %}{% assign chip_url = pl.url %}{% assign chip_num = pl.number %}{% endif %}
+        {% endfor %}
+        {% if chip %}<a class="m-player" href="{{ chip_url }}"><b>{{ chip_num }}</b> {{ chip }}</a>{% else %}<span class="m-player">{{ pid }}</span>{% endif %}
+      {% endfor %}
+    </div>
+    {% else %}<p>Список запасных в доступной транскрипции отсутствует.</p>{% endif %}
 
     {% if page.subs %}
     <h2 class="m-section-title">Замены</h2>

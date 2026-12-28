@@ -305,7 +305,7 @@ sidebar: false
 
   {% assign groups = "Вратари|Защитники|Полузащитники|Нападающие" | split: "|" %}
   {% for group in groups %}
-    {% assign group_players = site.data.players | where: "position_group", group | sort: "number_int" %}
+    {% assign group_players = site.data.players | where_exp: "p", "p.position_group == group and p.active != false" | sort: "number_int" %}
     {% if group_players.size > 0 %}
     <div class="tsm-group">
       <h2 class="tsm-group-title">{{ group }}</h2>
@@ -340,7 +340,7 @@ sidebar: false
     {% endif %}
   {% endfor %}
 
-  {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == ''" %}
+  {% assign ungrouped = site.data.players | where_exp: "p", "p.position_group == '' and p.active != false" %}
   {% if ungrouped.size > 0 %}
   <div class="tsm-group">
     <h2 class="tsm-group-title">Остальные</h2>

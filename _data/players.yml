@@ -402,3 +402,355 @@
   academy: false
   joined: "2021-07-01"
   photo: "/assets/images/borisov_georgiy.png"
+
+# Архивные игроки, участвовавшие в матчах сезона 2025
+- id: "cherepanov_semen_archive"
+  name: "Семён Черепанов"
+  first_name: "Семён"
+  last_name: "Черепанов"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 69
+  number_int: 69
+  url: "/players/cherepanov_semen_archive/"
+  birthdate: "2002-07-05"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%A1%D0%B5%D0%BC%D1%91%D0%BD%20%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%B0%D0%BD%D0%BE%D0%B2"
+  aliases:
+    - "Семен Черепанов"
+    - "Черепанов Семен Евгеньевич"
+    - "Семён Черепанов"
+
+- id: "stavtsev_ivan_archive"
+  name: "Иван Ставцев"
+  first_name: "Иван"
+  last_name: "Ставцев"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 22
+  number_int: 22
+  url: "/players/stavtsev_ivan_archive/"
+  birthdate: "2003-01-08"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%98%D0%B2%D0%B0%D0%BD%20%D0%A1%D1%82%D0%B0%D0%B2%D1%86%D0%B5%D0%B2"
+  aliases:
+    - "Ставцев Иван Алексеевич"
+    - "Иван Ставцев"
+
+- id: "luzin_sergey_archive"
+  name: "Сергей Лузин"
+  first_name: "Сергей"
+  last_name: "Лузин"
+  position: "Левый защитник"
+  position_group: "Защитники"
+  number: 6
+  number_int: 6
+  url: "/players/luzin_sergey_archive/"
+  birthdate: "2004-11-04"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  joined: "2023-07-24"
+  left: "2026-07-08"
+  transfermarkt: "https://www.transfermarkt.world/sergey-luzin/profil/spieler/1118147"
+  aliases:
+    - "Сергей Лузин"
+    - "Лузин Сергей Сергеевич"
+
+- id: "peterson_sergey_archive"
+  name: "Сергей Петерсон"
+  first_name: "Сергей"
+  last_name: "Петерсон"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 28
+  number_int: 28
+  url: "/players/peterson_sergey_archive/"
+  birthdate: "2001-01-10"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D1%81%D0%BE%D0%BD"
+  aliases:
+    - "Петерсон Сергей Владиславович"
+    - "Сергей Петерсон"
+
+- id: "shcherbakov_ivan_archive"
+  name: "Иван Щербаков"
+  first_name: "Иван"
+  last_name: "Щербаков"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 77
+  number_int: 77
+  url: "/players/shcherbakov_ivan_archive/"
+  birthdate: "1999-07-02"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%98%D0%B2%D0%B0%D0%BD%20%D0%A9%D0%B5%D1%80%D0%B1%D0%B0%D0%BA%D0%BE%D0%B2"
+  aliases:
+    - "Щербаков Иван Сергеевич"
+    - "Иван Щербаков"
+
+- id: "tarasov_maksim_archive"
+  name: "Максим Тарасов"
+  first_name: "Максим"
+  last_name: "Тарасов"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 7
+  number_int: 7
+  url: "/players/tarasov_maksim_archive/"
+  birthdate: "2001-05-24"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  left: "2025-12-31"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC%20%D0%A2%D0%B0%D1%80%D0%B0%D1%81%D0%BE%D0%B2"
+  aliases:
+    - "Тарасов Максим Романович"
+    - "Максим Тарасов"
+
+- id: "luksha_artem_archive"
+  name: "Артем Лукша"
+  first_name: "Артем"
+  last_name: "Лукша"
+  position: "Нападающий"
+  position_group: "Нападающие"
+  number: 20
+  number_int: 20
+  url: "/players/luksha_artem_archive/"
+  birthdate: "1999-11-25"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  joined: "2023-02-09"
+  left: "2026-01-02"
+  transfermarkt: "https://www.transfermarkt.world/artem-luksha/profil/spieler/528231"
+  aliases:
+    - "Артем Лукша"
+    - "Артём Лукша"
+    - "Лукша Артем Андреевич"
+
+- id: "gogrichiani_gocha_archive"
+  name: "Гоча Гогричиани"
+  first_name: "Гоча"
+  last_name: "Гогричиани"
+  position: "Нападающий"
+  position_group: "Нападающие"
+  number: 9
+  number_int: 9
+  url: "/players/gogrichiani_gocha_archive/"
+  birthdate: "2000-05-05"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%93%D0%BE%D1%87%D0%B0%20%D0%93%D0%BE%D0%B3%D1%80%D0%B8%D1%87%D0%B8%D0%B0%D0%BD%D0%B8"
+  aliases:
+    - "Гогричиани Гоча Гочаевич"
+    - "Гоча Гогричиани"
+
+- id: "krasov_nikita_archive"
+  name: "Никита Красов"
+  first_name: "Никита"
+  last_name: "Красов"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 13
+  number_int: 13
+  url: "/players/krasov_nikita_archive/"
+  birthdate: "2000-07-23"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  left: "2025-12-31"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%20%D0%9A%D1%80%D0%B0%D1%81%D0%BE%D0%B2"
+  aliases:
+    - "Красов Никита Борисович"
+    - "Никита Красов"
+
+- id: "kuzmin_danil_archive"
+  name: "Данил Кузьмин"
+  first_name: "Данил"
+  last_name: "Кузьмин"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 99
+  number_int: 99
+  url: "/players/kuzmin_danil_archive/"
+  birthdate: "2002-11-04"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  left: "2025-12-31"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%94%D0%B0%D0%BD%D0%B8%D0%BB%20%D0%9A%D1%83%D0%B7%D1%8C%D0%BC%D0%B8%D0%BD"
+  aliases:
+    - "Кузьмин Данил Андреевич"
+    - "Данил Кузьмин"
+
+- id: "maltsev_lev_archive"
+  name: "Лев Мальцев"
+  first_name: "Лев"
+  last_name: "Мальцев"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 18
+  number_int: 18
+  url: "/players/maltsev_lev_archive/"
+  birthdate: "2005-07-01"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%9B%D0%B5%D0%B2%20%D0%9C%D0%B0%D0%BB%D1%8C%D1%86%D0%B5%D0%B2"
+  aliases:
+    - "Мальцев Лев Витальевич"
+    - "Лев Мальцев"
+
+- id: "simakov_evgeny_archive"
+  name: "Евгений Симаков"
+  first_name: "Евгений"
+  last_name: "Симаков"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: null
+  number_int: 999
+  url: "/players/simakov_evgeny_archive/"
+  birthdate: "1999-02-03"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  left: "2025-12-31"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%A1%D0%B8%D0%BC%D0%B0%D0%BA%D0%BE%D0%B2"
+  aliases:
+    - "Симаков Евгений Алексеевич"
+    - "Евгений Симаков"
+
+- id: "bobryshov_ilya_archive"
+  name: "Илья Бобрышов"
+  first_name: "Илья"
+  last_name: "Бобрышов"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 5
+  number_int: 5
+  url: "/players/bobryshov_ilya_archive/"
+  birthdate: "1997-07-22"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  left: "2025-12-31"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%98%D0%BB%D1%8C%D1%8F%20%D0%91%D0%BE%D0%B1%D1%80%D1%8B%D1%88%D0%BE%D0%B2"
+  aliases:
+    - "Бобрышов Илья Михайлович"
+    - "Илья Бобрышов"
+
+- id: "merzalcov_evgeny_archive"
+  name: "Евгений Мерцалов"
+  first_name: "Евгений"
+  last_name: "Мерцалов"
+  position: "Защитник"
+  position_group: "Защитники"
+  number: 4
+  number_int: 4
+  url: "/players/merzalcov_evgeny_archive/"
+  birthdate: "2002-12-13"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  left: "2025-12-31"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9%20%D0%9C%D0%B5%D1%80%D1%86%D0%B0%D0%BB%D0%BE%D0%B2"
+  aliases:
+    - "Мерцалов Евгений Александрович"
+    - "Евгений Мерцалов"
+
+- id: "korolev_nikita_archive"
+  name: "Никита Королёв"
+  first_name: "Никита"
+  last_name: "Королёв"
+  position: "Полузащитник"
+  position_group: "Полузащитники"
+  number: 27
+  number_int: 27
+  url: "/players/korolev_nikita_archive/"
+  birthdate: "2005-03-09"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  transfermarkt: "https://www.transfermarkt.com/schnellsuche/ergebnis/schnellsuche?query=%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%20%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D1%91%D0%B2"
+  aliases:
+    - "Королев Никита Сергеевич"
+    - "Никита Королёв"
+
+- id: "klimov_timofey_archive"
+  name: "Тимофей Климов"
+  first_name: "Тимофей"
+  last_name: "Климов"
+  position: "Нападающий"
+  position_group: "Нападающие"
+  number: 85
+  number_int: 85
+  url: "/players/klimov_timofey_archive/"
+  birthdate: "2003-01-17"
+  height: ""
+  weight: ""
+  academy: false
+  active: false
+  status: "Архивный игрок"
+  joined: "2023-03-01"
+  left: "2026-01-01"
+  transfermarkt: "https://www.transfermarkt.world/timofey-klimov/profil/spieler/825427"
+  aliases:
+    - "Тимофей Климов"
+    - "Климов Тимофей Валерьевич"
+
+- id: "izotov_pavel"
+  name: "Павел Изотов"
+  first_name: "Павел"
+  last_name: "Изотов"
+  position: "Нападающий"
+  position_group: "Нападающие"
+  number: 58
+  number_int: 58
+  url: "/players/izotov_pavel/"
+  birthdate: "2005-06-30"
+  height: "190"
+  weight: "80"
+  academy: false
+  active: false
+  status: "В аренде с лета 2026"
+  transfermarkt: "https://fnl.pro/team/zenit-2?tab=roster"
