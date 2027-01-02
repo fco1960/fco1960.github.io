@@ -197,7 +197,7 @@
           {% if e.assist %}{% if pl.id == e.assist %}{% assign an = pl.name %}{% endif %}{% endif %}
         {% endfor %}
       {% endif %}
-      {% capture item %}<div class="m-ev {{ e.type }}"><span class="min">{{ e.minute }}'</span><span>{% if e.type == 'goal' %}Гол: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.assist %} (ассист: {{ an }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}{% elsif e.type == 'yellow' %}Жёлтая: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% elsif e.type == 'red' %}Красная: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail == 'second_yellow' %} (вторая жёлтая){% elsif e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'substitution' %}Замена: {{ en }} → {{ e.player_in }}{% elsif e.type == 'penalty_won' %}Заработан пенальти: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% else %}{{ e.type }}: {{ en }}{% endif %}</span></div>{% endcapture %}
+      {% capture item %}<div class="m-ev {{ e.type }}"><span class="min">{{ e.minute }}'</span><span>{% if e.type == 'goal' %}Гол: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.assist %} (ассист: {{ an }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}{% elsif e.type == 'yellow' %}Жёлтая: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'red' %}Красная: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail == 'second_yellow' %} (вторая жёлтая){% elsif e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'substitution' %}Замена: {{ en }} → {{ e.player_in }}{% elsif e.type == 'penalty_won' %}Заработан пенальти: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% else %}{{ e.type }}: {{ en }}{% endif %}</span></div>{% endcapture %}
       {% if e.team == 'orel' %}
         {% if page.home %}
           {% assign ev_home = ev_home | append: item %}
@@ -230,6 +230,8 @@
     {% if page.protocol_completeness %}<p class="m-notes"><strong>Полнота транскрипции:</strong> {{ page.protocol_completeness | replace: "_", " " }}.</p>{% endif %}
     {% if page.protocol_url %}
     <a class="m-protocol" href="{{ page.protocol_url }}" target="_blank" rel="noopener">Официальный протокол ↗</a>
+    {% elsif page.source_url %}
+    <a class="m-protocol" href="{{ page.source_url }}" target="_blank" rel="noopener">Источник матча ↗</a>
     {% endif %}
 
     {% if page.telegram_post_url %}
