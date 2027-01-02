@@ -82,7 +82,7 @@
       <span class="sep">·</span>
       <span>{{ away_n }}</span>
     </div>
-    {% if page.kickoff_time or page.stadium or page.referee or page.attendance or page.attendance_label %}
+    {% if page.kickoff_time or page.stadium or page.referee or page.assistant_referee_1 or page.assistant_referee_2 or page.inspector or page.delegate or page.attendance or page.attendance_label or page.attendance_note %}
     <div class="m-meta">
       {% if page.kickoff_time %}Начало: {{ page.kickoff_time }}{% endif %}
       {% if page.stadium %}{% if page.kickoff_time %} · {% endif %}Стадион: {{ page.stadium }}{% endif %}
