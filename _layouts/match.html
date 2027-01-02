@@ -86,8 +86,8 @@
     <div class="m-meta">
       {% if page.kickoff_time %}Начало: {{ page.kickoff_time }}{% endif %}
       {% if page.stadium %}{% if page.kickoff_time %} · {% endif %}Стадион: {{ page.stadium }}{% endif %}
-      {% if page.referee %} · Главный арбитр: {{ page.referee }}{% endif %}{% if page.assistant_referee_1 %} · 1-й помощник: {{ page.assistant_referee_1 }}{% endif %}{% if page.assistant_referee_2 %} · 2-й помощник: {{ page.assistant_referee_2 }}{% endif %}
-      {% if page.attendance_label or page.attendance %} · Зрителей: {{ page.attendance_label | default: page.attendance }}{% endif %}
+      {% if page.referee %} · Главный арбитр: {{ page.referee }}{% endif %}{% if page.assistant_referee_1 %} · 1-й помощник: {{ page.assistant_referee_1 }}{% endif %}{% if page.assistant_referee_2 %} · 2-й помощник: {{ page.assistant_referee_2 }}{% endif %}{% if page.inspector %} · Инспектор: {{ page.inspector }}{% endif %}{% if page.delegate %} · Делегат: {{ page.delegate }}{% endif %}
+      {% if page.attendance_label or page.attendance %} · Зрителей: {{ page.attendance_label | default: page.attendance }}{% endif %}{% if page.attendance_note %} · {{ page.attendance_note }}{% endif %}
     </div>
     {% endif %}
   </div>
@@ -197,7 +197,7 @@
           {% if e.assist %}{% if pl.id == e.assist %}{% assign an = pl.name %}{% endif %}{% endif %}
         {% endfor %}
       {% endif %}
-      {% capture item %}<div class="m-ev {{ e.type }}"><span class="min">{{ e.minute }}'</span><span>{% if e.type == 'goal' %}Гол: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.assist %} (ассист: {{ an }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}{% elsif e.type == 'yellow' %}Жёлтая: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'red' %}Красная: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail == 'second_yellow' %} (вторая жёлтая){% elsif e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'substitution' %}Замена: {{ en }} → {{ e.player_in }}{% elsif e.type == 'penalty_won' %}Заработан пенальти: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% else %}{{ e.type }}: {{ en }}{% endif %}</span></div>{% endcapture %}
+      {% capture item %}<div class="m-ev {{ e.type }}"><span class="min">{{ e.minute }}{% unless e.minute == "не указана" %}'{% endunless %}</span><span>{% if e.type == 'goal' %}Гол: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.assist %} (ассист: {{ an }}){% endif %}{% if e.detail %} — {{ e.detail }}{% endif %}{% elsif e.type == 'yellow' %}Жёлтая: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'red' %}Красная: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% if e.detail == 'second_yellow' %} (вторая жёлтая){% elsif e.detail %} ({{ e.detail }}){% endif %}{% elsif e.type == 'substitution' %}Замена: {{ en }} → {{ e.player_in }}{% elsif e.type == 'penalty_won' %}Заработан пенальти: {% if en_url %}<a href="{{ en_url }}">{{ en }}</a>{% else %}{{ en }}{% endif %}{% else %}{{ e.type }}: {{ en }}{% endif %}</span></div>{% endcapture %}
       {% if e.team == 'orel' %}
         {% if page.home %}
           {% assign ev_home = ev_home | append: item %}
