@@ -78,7 +78,7 @@
     <div class="m-score">
       <span>{{ home_n }}</span>
       <span class="sep">·</span>
-      <span>{{ page.goals_for }} : {{ page.goals_against }}</span>
+      <span>{% if page.home %}{{ page.goals_for }} : {{ page.goals_against }}{% else %}{{ page.goals_against }} : {{ page.goals_for }}{% endif %}</span>
       <span class="sep">·</span>
       <span>{{ away_n }}</span>
     </div>
@@ -86,7 +86,7 @@
     <div class="m-meta">
       {% if page.kickoff_time %}Начало: {{ page.kickoff_time }}{% endif %}
       {% if page.stadium %}{% if page.kickoff_time %} · {% endif %}Стадион: {{ page.stadium }}{% endif %}
-      {% if page.referee %} · Главный арбитр: {{ page.referee }}{% endif %}
+      {% if page.referee %} · Главный арбитр: {{ page.referee }}{% endif %}{% if page.assistant_referee_1 %} · 1-й помощник: {{ page.assistant_referee_1 }}{% endif %}{% if page.assistant_referee_2 %} · 2-й помощник: {{ page.assistant_referee_2 }}{% endif %}
       {% if page.attendance_label or page.attendance %} · Зрителей: {{ page.attendance_label | default: page.attendance }}{% endif %}
     </div>
     {% endif %}
@@ -227,6 +227,7 @@
     <p>Протокол матча пока не заполнен — известен только результат.</p>
     {% endif %}
 
+    {% if page.protocol_completeness %}<p class="m-notes"><strong>Полнота транскрипции:</strong> {{ page.protocol_completeness | replace: "_", " " }}.</p>{% endif %}
     {% if page.protocol_url %}
     <a class="m-protocol" href="{{ page.protocol_url }}" target="_blank" rel="noopener">Официальный протокол ↗</a>
     {% endif %}
