@@ -233,6 +233,12 @@
     {% elsif page.source_url %}
     <a class="m-protocol" href="{{ page.source_url }}" target="_blank" rel="noopener">Источник матча ↗</a>
     {% endif %}
+    {% if page.press_report_url %}
+    <a class="m-protocol" href="{{ page.press_report_url }}" target="_blank" rel="noopener">Газетный отчёт ↗</a>
+    {% endif %}
+    {% if page.official_news_url %}
+    <a class="m-protocol" href="{{ page.official_news_url }}" target="_blank" rel="noopener">Новость УФФЦ ↗</a>
+    {% endif %}
 
     {% if page.telegram_post_url %}
     <a class="m-telegram" href="{{ page.telegram_post_url }}" target="_blank" rel="noopener">Пост с голосованием в Telegram ↗</a>
