@@ -17,7 +17,7 @@ assistant_referee_1: "Сисюта Дмитрий (Белгород)"
 assistant_referee_2: "Тарасевич Андрей (Белгород)"
 inspector: "Чвякин Леонид Дмитриевич (Орёл)"
 attendance: 0
-local_detail_status: "partial_transcription"
+local_detail_status: "complete_transcription"
 source_url: "https://uffc.ru/tournaments/games/111579/"
 lineup:
   - "Михаил Моисеев"
@@ -85,4 +85,4 @@ events:
     detail: "Грубая игра"
 ---
 
-Официальная карточка протокола: [источник](https://uffc.ru/tournaments/games/111579/). Составы и замены не добавлены, если они не транскрибированы из доступного источника.
+Официальная карточка протокола: [источник](https://uffc.ru/tournaments/games/111579/). Состав, запасные, замены, голевые события, карточки и судейские данные транскрибированы из официального протокола.
