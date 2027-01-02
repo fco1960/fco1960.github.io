@@ -72,14 +72,17 @@ events:
     type: "yellow"
     player: "Никита Новиков"
     team: "orel"
+    detail: "Грубая игра"
   - minute: "51"
     type: "yellow"
     player: "Георгий Борисов"
     team: "orel"
+    detail: "Неспортивное поведение"
   - minute: "86"
     type: "yellow"
     player: "Роман Друшляков"
     team: "orel"
+    detail: "Грубая игра"
 ---
 
 Официальная карточка протокола: [источник](https://uffc.ru/tournaments/games/111579/). Составы и замены не добавлены, если они не транскрибированы из доступного источника.
