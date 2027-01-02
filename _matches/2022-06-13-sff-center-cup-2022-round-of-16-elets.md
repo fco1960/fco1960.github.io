@@ -37,7 +37,7 @@ events:
     detail: "пенальти"
   - minute: "30"
     type: "goal"
-    player: "Михей Друшляков"
+    player: "Друшляков"
     team: "orel"
   - minute: "77"
     type: "goal"
