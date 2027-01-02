@@ -10,7 +10,6 @@ home: false
 goals_for: 2
 goals_against: 1
 status: "played"
-protocol_url: "https://uffc.ru/tournaments/calendar/?tournament=3209"
 protocol_completeness: "result_from_official_cup_calendar"
 local_detail_status: "result_only"
 source_url: "https://uffc.ru/tournaments/calendar/?tournament=3209"
