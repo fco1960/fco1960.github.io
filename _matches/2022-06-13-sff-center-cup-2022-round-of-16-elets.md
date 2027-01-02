@@ -18,6 +18,7 @@ inspector: "Сухомлинов (Липецк)"
 attendance: 300
 protocol_completeness: "goals_cards_and_officials_from_dated_match_report"
 local_detail_status: "partial_report_transcription"
+press_report_url: "https://ok-gazeta.ru/46983-2/"
 source_url: "https://www.uffc.ru/tournaments/calendar/?tournament=126551"
 notes: 'Датированный отчёт от 16.06.2022 подтверждает счёт 4:2 (2:2), шесть голов, четыре предупреждения игроков «Ельца», судейскую бригаду и 300 зрителей. Официальный индивидуальный протокол УФФЦ не извлечён.'
 events:
