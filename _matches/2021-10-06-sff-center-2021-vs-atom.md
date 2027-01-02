@@ -16,7 +16,8 @@ referee: "Осипов Сергей (Смоленск)"
 assistant_referee_1: "Волков Павел (Тула)"
 assistant_referee_2: "Стародубов Иван (Тула)"
 inspector: "Беликов Георгий Владимирович (Брянск)"
-local_detail_status: "partial_transcription"
+attendance_note: "В протоколе число зрителей не указано"
+local_detail_status: "complete_transcription"
 source_url: "https://uffc.ru/tournaments/games/111594/"
 lineup:
   - "Михаил Моисеев"
@@ -137,4 +138,4 @@ events:
     detail: "нецензурная брань в адрес арбитра"
 ---
 
-Официальная карточка протокола: [источник](https://uffc.ru/tournaments/games/111594/). Составы и замены не добавлены, если они не транскрибированы из доступного источника.
+Официальная карточка протокола: [источник](https://uffc.ru/tournaments/games/111594/). Состав, запасные, замены, голевые события, карточки и судейские данные транскрибированы из официального протокола.
