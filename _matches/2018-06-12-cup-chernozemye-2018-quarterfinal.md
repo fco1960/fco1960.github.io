@@ -13,7 +13,7 @@ status: "played"
 stadium: "Старт (Нововоронеж)"
 protocol_url: "https://uffc.ru/tournaments/games/9581/"
 protocol_completeness: "lineups_and_events_partially_transcribed"
-local_detail_status: "partial_transcription"
+local_detail_status: "expanded_transcription"
 source_url: "https://uffc.ru/tournaments/games/9581/"
 lineup:
   - "Максим Сафонов"
@@ -71,4 +71,4 @@ events:
 notes: "Ничья 1:1; в серии пенальти «Атом» победил 5:3. Зафиксирован незабитый пенальти Окорокова на 111-й минуте."
 ---
 
-Протокол: [официальная карточка УФФЦ](https://uffc.ru/tournaments/games/9581/). Транскрипция содержит только поля, подтверждённые доступной публикацией; отсутствующие составы, запасные, замены и судейские данные не реконструировались предположительно.
+Протокол: [официальная карточка УФФЦ](https://uffc.ru/tournaments/games/9581/). Состав, запасные, замены и события транскрибированы из официального протокола. Главный арбитр в доступной карточке не подтверждён; указаны только доступные помощники и инспектор.
